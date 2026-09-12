@@ -73,7 +73,7 @@ IDIOMAS = [
 # e a explicação de uma linha do que o app faz).
 TEXTOS_UI = {
     "pt": {
-        "app": "Na Mesma Estória",
+        "app": "SameSTORY",
         "tagline": "Ler juntos, mesmo distantes.",
         "botao": "Baixar no Google Play",
         "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.",
@@ -87,7 +87,7 @@ TEXTOS_UI = {
         "politica": "Privacy policy",
     },
     "es": {
-        "app": "En la Misma Historia",
+        "app": "SameSTORY",
         "tagline": "Leer juntos, aunque estén lejos.",
         "botao": "Descargar en Google Play",
         "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.",
