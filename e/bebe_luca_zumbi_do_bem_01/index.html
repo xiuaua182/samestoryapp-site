@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<<<<<<< HEAD
 <title>Bebê Luca, o Zumbi do Bem · Na Mesma Estória</title>
 <meta name="description" content="Um zumbi do bem com poder da mente só queria curtir a praia, até que um tubarão apareceu.">
 
@@ -10,6 +11,15 @@
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
 <meta property="og:title" content="Bebê Luca, o Zumbi do Bem · Na Mesma Estória">
 <meta property="og:description" content="Um zumbi do bem com poder da mente só queria curtir a praia, até que um tubarão apareceu.">
+=======
+<title>Bebê Luca, o Zumbi do Bem · SameSTORY</title>
+<meta name="description" content="Um passeio na praia vira resgate quando o Bebê Luca usa seus poderes para salvar uma menina de um tubarão.">
+
+<!-- Estas 4 linhas "og:" controlam a PRÉVIA que aparece quando alguém
+     compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
+<meta property="og:title" content="Bebê Luca, o Zumbi do Bem · SameSTORY">
+<meta property="og:description" content="Um passeio na praia vira resgate quando o Bebê Luca usa seus poderes para salvar uma menina de um tubarão.">
+>>>>>>> 9c855262de7d8028cf02ecc0d0ac4726992687f1
 <meta property="og:image" content="https://samestoryapp.com/e/bebe_luca_zumbi_do_bem_01/cover.webp">
 <meta property="og:type" content="website">
 
@@ -69,7 +79,8 @@ body{
   margin:-40px auto 32px;   /* margem negativa = sobe e invade a faixa azul */
   overflow:hidden;
 }
-.cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+/* .capa vale tanto pra imagem quanto pra vídeo (capa animada) */
+.cartao .capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
 .selo-premium{
@@ -98,14 +109,16 @@ footer a{color:var(--azul-noite)}
 
 <!-- Faixa azul do topo: nome do app + frase + bandeiras -->
 <div class="ceu">
-  <div class="app" id="ui-app">Na Mesma Estória</div>
+  <div class="app" id="ui-app">SameSTORY</div>
   <div class="tagline" id="ui-tagline">Ler juntos, mesmo distantes.</div>
   <div class="bandeiras" id="bandeiras"></div>
 </div>
 
-<!-- Cartão com capa, título, descrição e botão -->
+<!-- Cartão com capa, título, descrição e botão.
+     A lacuna abaixo vira <video> (capa animada) quando a estória
+     tem movimento, ou <img> (capa parada) quando não tem. -->
 <div class="cartao">
-  <img class="capa" src="cover.webp" alt="" id="capa">
+  <video class="capa" id="capa" src="cover.mp4" poster="cover.webp" autoplay muted loop playsinline></video>
   <div class="conteudo">
     <span class="selo-premium">PREMIUM</span>
     <h1 id="titulo"></h1>
@@ -127,7 +140,11 @@ footer a{color:var(--azul-noite)}
    ============================================================ */
 
 // Todos os textos, já embutidos na página pelo script Python:
+<<<<<<< HEAD
 const DADOS = {"pt": {"titulo": "Bebê Luca, o Zumbi do Bem", "descricao": "Bebê Luca convence o papai a trocar a escola pela praia e a cadeira pelo lounge.\nMas o dia tranquilo acaba quando uma menina nada distraída bem na frente de um tubarão enorme.\nUm resgate atrapalhado, um susto no bicho e um sorvete de chocolate no fim.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "Baby Luca, the Good Zombie", "descricao": "Baby Luca talks Daddy into swapping school for the beach and the deckchair for a sun lounger.\nBut the quiet day ends when a girl swims, distracted, right in front of an enormous shark.\nA clumsy rescue, one very startled creature, and a chocolate ice cream at the end.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "Bebé Luca, el Zombi Bueno", "descricao": "Bebé Luca convence a papá de cambiar la escuela por la playa y la silla por la tumbona.\nPero el día tranquilo se acaba cuando una niña nada distraída justo delante de un tiburón enorme.\nUn rescate torpe, un buen susto para el bicho y un helado de chocolate al final.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "Bebè Luca, lo Zombi Buono", "descricao": "Bebè Luca convince papà a scambiare la scuola con la spiaggia e la sedia con il lettino.\nMa la giornata tranquilla finisce quando una bambina nuota distratta proprio davanti a uno squalo enorme.\nUn salvataggio maldestro, un bestione molto spaventato e un gelato al cioccolato alla fine.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Baby Luca, der gute Zombie", "descricao": "Baby Luca überredet Papa, die Schule gegen den Strand und den Strandstuhl gegen die Strandliege zu tauschen.\nDoch der ruhige Tag endet, als ein Mädchen unbekümmert direkt vor einem riesigen Hai schwimmt.\nEine ungeschickte Rettung, ein sehr erschrockenes Tier und zum Schluss ein Schokoladeneis.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "Bébé Luca, le Gentil Zombie", "descricao": "Bébé Luca convainc papa d'échanger l'école contre la plage et la chaise contre le transat.\nMais la journée tranquille s'arrête quand une fillette nage, distraite, juste devant un requin énorme.\nUn sauvetage maladroit, une bête bien effrayée et une glace au chocolat pour finir.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Baby Luca, de goede zombie", "descricao": "Baby Luca praat papa om: school wordt strand en de strandstoel wordt een ligbed.\nMaar de rustige dag is voorbij als een meisje afgeleid vlak voor een enorme haai zwemt.\nEen onhandige redding, een flink geschrokken beest en tot slot een chocolade-ijsje.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+=======
+const DADOS = {"pt": {"titulo": "Bebê Luca, o Zumbi do Bem", "descricao": "Conheça o Bebê Luca, o zumbi do bem que move tudo com a mente.\nNum dia de praia preguiçoso, ele teria que escolher entre o sossego do lounge e salvar uma menina em perigo.\nSerá que dá pra fazer as duas coisas?", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "Baby Luca, the Good Zombie", "descricao": "Meet Baby Luca, the good zombie who moves anything with his mind.\nOn a lazy beach day, he has to choose between lounging in peace and saving a girl in danger.\nCan he pull off both?", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "Bebé Luca, el Zombi Bueno", "descricao": "Conoce a Bebé Luca, el zombi bueno que mueve todo con la mente.\nEn un día de playa perezoso, tiene que elegir entre la tranquilidad del lounge y salvar a una niña en peligro.\n¿Podrá hacer las dos cosas?", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "Bebè Luca, lo Zombi Buono", "descricao": "Conosci Bebè Luca, lo zombi buono che muove tutto con la mente.\nIn una pigra giornata al mare, deve scegliere tra la pace del lounge e salvare una bambina in pericolo.\nRiuscirà a fare entrambe le cose?", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Baby Luca, der gute Zombie", "descricao": "Lerne Baby Luca kennen, den guten Zombie, der alles mit Gedanken bewegt.\nAn einem faulen Strandtag muss er sich entscheiden: in Ruhe in der Lounge liegen oder ein Mädchen in Not retten.\nSchafft er beides?", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "Bébé Luca, le Gentil Zombie", "descricao": "Rencontre Bébé Luca, le gentil zombie qui déplace tout par la pensée.\nLors d'une journée de plage paresseuse, il doit choisir entre le calme du lounge et sauver une fillette en danger.\nArrivera-t-il à faire les deux ?", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Baby Luca, de Goede Zombie", "descricao": "Maak kennis met Baby Luca, de goede zombie die alles met zijn gedachten beweegt.\nOp een luie stranddag moet hij kiezen tussen rust op de lounge en het redden van een meisje in nood.\nLukt het hem allebei?", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+>>>>>>> 9c855262de7d8028cf02ecc0d0ac4726992687f1
 
 // Lista de idiomas na ordem das bandeiras:
 const IDIOMAS = [{"cod": "pt", "bandeira": "🇧🇷"}, {"cod": "en", "bandeira": "🇺🇸"}, {"cod": "es", "bandeira": "🇪🇸"}, {"cod": "it", "bandeira": "🇮🇹"}, {"cod": "de", "bandeira": "🇩🇪"}, {"cod": "fr", "bandeira": "🇫🇷"}, {"cod": "nl", "bandeira": "🇳🇱"}];
@@ -145,7 +162,11 @@ function aplicarIdioma(cod){
   document.documentElement.lang = cod;              // avisa o navegador o idioma
   document.getElementById("titulo").textContent = d.titulo;
   document.getElementById("descricao").textContent = d.descricao;
-  document.getElementById("capa").alt = d.titulo;   // descrição da imagem (acessibilidade)
+  // Descrição da capa pro leitor de tela — setAttribute funciona
+  // tanto na <img> (alt) quanto no <video> (aria-label):
+  const capa = document.getElementById("capa");
+  capa.setAttribute("alt", d.titulo);
+  capa.setAttribute("aria-label", d.titulo);
   document.getElementById("ui-app").textContent = d.app;
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
