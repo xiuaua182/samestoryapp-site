@@ -4,23 +4,32 @@
 #
 # O QUE ESTE SCRIPT FAZ (em palavras simples):
 #   Ele lê o catalog.json (a lista de estórias do app) e, para cada estória,
-#   fabrica uma pequena página de internet (um arquivo index.html) com a capa,
-#   o título e a descrição — nos 7 idiomas, com bandeirinhas para trocar.
-#   Também copia a imagem da capa para junto da página.
+#   fabrica 7 pequenas páginas de internet — uma por idioma — com a capa,
+#   o título e a descrição já escritos. Também copia a imagem da capa.
 #
-#   O resultado vai direto para a pasta "e/" (de "estória") deste site.
-#   Confira com "git status" antes de publicar. A página final vai viver em:
-#       https://samestoryapp.com/e/<id_da_estoria>/
+#   Onde cada página vai parar (D-SITE-5):
+#       português  → e/<id>/index.html        (samestoryapp.com/e/<id>/)
+#       inglês     → e/<id>/en/index.html     (samestoryapp.com/e/<id>/en/)
+#       ... e assim por diante: es, it, de, fr, nl
 #
-#   O botão "Baixar no Google Play" já carrega um "bilhetinho" (o referrer)
-#   dizendo QUAL estória trouxe a pessoa. Hoje esse bilhetinho fica guardado
-#   pela Play Store; quando o app ganhar o código do Install Referrer
-#   (pós-lançamento), ele vai ler o bilhetinho e abrir a estória certa.
+#   O endereço em português é o que o app compartilha e o que vai nos QR
+#   das folhas de colorir: ele NUNCA muda. Quem chega nele vindo de fora
+#   (WhatsApp, QR, app) com o celular em outra das 7 línguas é levado
+#   sozinho para a versão dela. Robôs de busca não são levados.
+#
+#   Por que 7 páginas e não uma que troca o idioma? Porque o Google lê o
+#   texto que já vem escrito na página. Com uma página só, ele via um
+#   idioma no título e outro no texto, e as outras 6 línguas nem existiam
+#   para ele.
+#
+#   O botão "Baixar no Google Play" carrega um "bilhetinho" (o referrer)
+#   dizendo QUAL estória trouxe a pessoa. O formato dele nunca muda
+#   (D-LINK-5) e é o mesmo nas 7 versões.
 #
 # COMO RODAR (no Terminal do Mac, dentro da pasta do site):
 #   python3 gerar_paginas_estorias.py
 #   Depois rode também o gerar_home.py: ele monta a página principal com
-#   as capas que este script deixa em e/<id>/cover.webp.
+#   as capas e refaz o sitemap.xml com as 7 versões de cada estória.
 #
 # É IDEMPOTENTE: pode rodar quantas vezes quiser; ele sempre refaz as páginas
 # a partir do catálogo atual. Estória nova no catálogo = rodar de novo.
@@ -58,17 +67,19 @@ LINK_PLAY = (
     "%26utm_content%3D{id_estoria}"
 )
 
-# Os 7 idiomas do app. Cada linha diz: código, sufixo usado no catalog.json,
-# bandeirinha, e o nome do arquivo da política de privacidade nesse idioma.
+# Os 7 idiomas do site. Cada linha diz: código, sufixo usado no catalog.json,
+# bandeirinha, arquivo da política de privacidade nesse idioma, o código de
+# idioma que o Google entende, o "locale" da prévia do WhatsApp e o nome do
+# idioma escrito nele mesmo (para quem usa leitor de tela).
 IDIOMAS = [
-    # (código, sufixo no JSON, bandeira, arquivo da política)
-    ("pt", "",     "🇧🇷", "privacidade.html"),
-    ("en", "_en",  "🇺🇸", "privacy.html"),
-    ("es", "_es",  "🇪🇸", "privacidad.html"),
-    ("it", "_it",  "🇮🇹", "informativa-privacy.html"),
-    ("de", "_de",  "🇩🇪", "datenschutz.html"),
-    ("fr", "_fr",  "🇫🇷", "confidentialite.html"),
-    ("nl", "_nl",  "🇳🇱", "privacybeleid.html"),
+    # (código, sufixo, bandeira, política, idioma p/ Google, locale, nome)
+    ("pt", "",    "🇧🇷", "privacidade.html",         "pt-BR", "pt_BR", "Português"),
+    ("en", "_en", "🇺🇸", "privacy.html",             "en",    "en_US", "English"),
+    ("es", "_es", "🇪🇸", "privacidad.html",          "es",    "es_ES", "Español"),
+    ("it", "_it", "🇮🇹", "informativa-privacy.html", "it",    "it_IT", "Italiano"),
+    ("de", "_de", "🇩🇪", "datenschutz.html",         "de",    "de_DE", "Deutsch"),
+    ("fr", "_fr", "🇫🇷", "confidentialite.html",     "fr",    "fr_FR", "Français"),
+    ("nl", "_nl", "🇳🇱", "privacybeleid.html",       "nl",    "nl_NL", "Nederlands"),
 ]
 
 # Textos fixos da página em cada idioma (nome do app, frase de efeito, botão
@@ -84,6 +95,8 @@ TEXTOS_UI = {
         "gratis": "Grátis",
         "inicio": "Conheça o SameSTORY",
         "home": "/",
+        "marca": "Na Mesma Estória",   # o nome do app em português, no título da aba
+        "idiomas": "Idioma",
     },
     "en": {
         "app": "SameSTORY",
@@ -95,6 +108,8 @@ TEXTOS_UI = {
         "gratis": "Free",
         "inicio": "Discover SameSTORY",
         "home": "/en/",
+        "marca": "SameSTORY",
+        "idiomas": "Language",
     },
     "es": {
         "app": "SameSTORY",
@@ -106,6 +121,8 @@ TEXTOS_UI = {
         "gratis": "Gratis",
         "inicio": "Conoce SameSTORY",
         "home": "/es/",
+        "marca": "SameSTORY",
+        "idiomas": "Idioma",
     },
     "it": {
         "app": "SameSTORY",
@@ -117,6 +134,8 @@ TEXTOS_UI = {
         "gratis": "Gratis",
         "inicio": "Scopri SameSTORY",
         "home": "/it/",
+        "marca": "SameSTORY",
+        "idiomas": "Lingua",
     },
     "de": {
         "app": "SameSTORY",
@@ -128,6 +147,8 @@ TEXTOS_UI = {
         "gratis": "Kostenlos",
         "inicio": "SameSTORY entdecken",
         "home": "/de/",
+        "marca": "SameSTORY",
+        "idiomas": "Sprache",
     },
     "fr": {
         "app": "SameSTORY",
@@ -139,6 +160,8 @@ TEXTOS_UI = {
         "gratis": "Gratuit",
         "inicio": "Découvrir SameSTORY",
         "home": "/fr/",
+        "marca": "SameSTORY",
+        "idiomas": "Langue",
     },
     "nl": {
         "app": "SameSTORY",
@@ -150,6 +173,8 @@ TEXTOS_UI = {
         "gratis": "Gratis",
         "inicio": "Ontdek SameSTORY",
         "home": "/nl/",
+        "marca": "SameSTORY",
+        "idiomas": "Taal",
     },
 }
 
@@ -157,25 +182,35 @@ TEXTOS_UI = {
 # BLOCO 2 — O MOLDE DA PÁGINA (o HTML)
 #
 # Pense nisto como uma "forma de bolo": um texto grande com lacunas marcadas
-# assim: __LACUNA__. O script preenche as lacunas com os dados de cada estória.
-# As cores são as da marca (Bege, Azul Noite, Verde Pai) e a fonte é a Nunito,
-# a mesma do app — para a página parecer "da família".
+# assim: __LACUNA__. O script preenche as lacunas com os dados de cada estória,
+# uma vez para cada idioma. As cores são as da marca (Bege, Azul Noite, Verde
+# Pai) e a fonte é a Nunito, a mesma do app — para a página parecer "da família".
 # -----------------------------------------------------------------------------
 
 MOLDE_HTML = """<!DOCTYPE html>
-<html lang="pt">
+<!-- Gerado pelo gerar_paginas_estorias.py (D-SITE-5). Não edite à mão. -->
+<html lang="__HTML_LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITULO_PT__ · Na Mesma Estória</title>
-<meta name="description" content="__DESC_PT__">
+<title>__TITULO__ · __MARCA__</title>
+<meta name="description" content="__DESC_CURTA__">
 
-<!-- Estas 4 linhas "og:" controlam a PRÉVIA que aparece quando alguém
+<!-- O endereço "oficial" desta página e as versões dela nos outros idiomas.
+     É assim que o Google sabe qual mostrar para quem busca em cada língua. -->
+<link rel="canonical" href="__URL__">
+__HREFLANG__
+__IR_PARA_O_IDIOMA__
+<!-- Estas linhas "og:" controlam a PRÉVIA que aparece quando alguém
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
-<meta property="og:title" content="__TITULO_PT__ · Na Mesma Estória">
-<meta property="og:description" content="__DESC_PT__">
-<meta property="og:image" content="__URL_CAPA__">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="__OG_LOCALE__">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__TITULO__ · __MARCA__">
+<meta property="og:description" content="__DESC_CURTA__">
+<meta property="og:image" content="__URL_CAPA__">
+<link rel="icon" href="/favicon.png" type="image/png">
 
 <!-- Carrega a fonte Nunito (a mesma do app) direto do Google. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -214,15 +249,16 @@ body{
 .ceu .app{font-weight:800;font-size:1.15rem;letter-spacing:.02em}
 .ceu .tagline{opacity:.85;font-size:.9rem;margin-top:4px}
 
-/* Barra de bandeiras para trocar de idioma */
-.bandeiras{margin-top:14px}
-.bandeiras button{
-  background:none;border:none;font-size:1.35rem;cursor:pointer;
-  padding:4px 5px;border-radius:8px;line-height:1;
-  filter:grayscale(.55) opacity(.7);          /* apagadinha quando não escolhida */
+/* Bandeiras para trocar de idioma: cada uma é um link para a outra versão */
+.bandeiras{margin-top:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+.bandeiras a{
+  font-size:1.35rem;text-decoration:none;line-height:1;
+  min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:8px;
+  filter:grayscale(.55) opacity(.7);          /* apagadinha quando não é a atual */
   transition:filter .15s, transform .15s;
 }
-.bandeiras button.ativa{filter:none;transform:scale(1.18)}  /* acesa quando ativa */
+.bandeiras a.ativa{filter:none;transform:scale(1.18)}  /* acesa na versão atual */
 
 /* Cartão principal, "flutuando" sobre a faixa azul */
 .cartao{
@@ -233,17 +269,16 @@ body{
   margin:-40px auto 32px;   /* margem negativa = sobe e invade a faixa azul */
   overflow:hidden;
 }
-.cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.cartao img.capa{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-/* Selo verde "Grátis", só nas estórias gratuitas (D-SITE-4).
-   O selo "Em movimento" saiu dos cartões: toda estória tem movimento. */
+/* Selo verde "Grátis", só nas estórias gratuitas (D-SITE-4);
+   "Parte 1 de 3", só em estória dividida de verdade (D-CONT-3). */
 .selos{margin-bottom:8px}
 .selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
   padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
-.selo-gratis{display:__MOSTRA_GRATIS__;background:var(--verde-pai)}
-/* "Parte 1 de 3": só em estória dividida de verdade (D-CONT-3). */
-.selo-parte{display:__MOSTRA_PARTE__;background:var(--azul-noite)}
+.selo-gratis{background:var(--verde-pai)}
+.selo-parte{background:var(--azul-noite)}
 
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
@@ -265,93 +300,62 @@ footer a{color:var(--azul-noite)}
 <body>
 
 <!-- Faixa azul do topo: nome do app + frase + bandeiras -->
-<div class="ceu">
-  <div class="app" id="ui-app">Na Mesma Estória</div>
-  <div class="tagline" id="ui-tagline">Ler juntos, mesmo distantes.</div>
-  <div class="bandeiras" id="bandeiras"></div>
-</div>
+<header class="ceu">
+  <div class="app">__APP__</div>
+  <div class="tagline">__TAGLINE__</div>
+  <nav class="bandeiras" aria-label="__ROTULO_IDIOMAS__">
+__BANDEIRAS__
+  </nav>
+</header>
 
 <!-- Cartão com capa, título, descrição e botão -->
-<div class="cartao">
-  <img class="capa" src="cover.webp" alt="" id="capa">
+<main class="cartao">
+  <img class="capa" src="/e/__ID__/cover.webp" alt="__TITULO__" width="1024" height="1024">
   <div class="conteudo">
-    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-parte" id="ui-parte"></span></div>
-    <h1 id="titulo"></h1>
-    <p class="descricao" id="descricao"></p>
-    <p class="como" id="ui-como"></p>
-    <a class="botao-play" id="ui-botao" href="__LINK_PLAY__"></a>
+__SELOS__
+    <h1>__TITULO__</h1>
+    <p class="descricao">__DESCRICAO__</p>
+    <p class="como">__COMO__</p>
+    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>
   </div>
-</div>
+</main>
 
-<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
-
-<script>
-/* ============================================================
-   Parte "viva" da página (JavaScript):
-   1) guarda os textos da estória nos 7 idiomas;
-   2) descobre o idioma do navegador da pessoa;
-   3) preenche a página nesse idioma;
-   4) troca tudo na hora quando uma bandeira é tocada.
-   ============================================================ */
-
-// Todos os textos, já embutidos na página pelo script Python:
-const DADOS = __DADOS_JSON__;
-
-// Lista de idiomas na ordem das bandeiras:
-const IDIOMAS = __IDIOMAS_JSON__;
-
-// Descobre o idioma preferido do navegador (ex.: "pt-BR" vira "pt").
-// Se não for um dos 7, cai no inglês.
-function idiomaDoNavegador(){
-  const cod = (navigator.language || "en").slice(0,2).toLowerCase();
-  return DADOS[cod] ? cod : "en";
-}
-
-// Preenche a página inteira no idioma escolhido:
-function aplicarIdioma(cod){
-  const d = DADOS[cod];
-  document.documentElement.lang = cod;              // avisa o navegador o idioma
-  document.getElementById("titulo").textContent = d.titulo;
-  document.getElementById("descricao").textContent = d.descricao;
-  document.getElementById("capa").alt = d.titulo;   // descrição da imagem (acessibilidade)
-  document.getElementById("ui-app").textContent = d.app;
-  document.getElementById("ui-tagline").textContent = d.tagline;
-  document.getElementById("ui-como").textContent = d.como;
-  document.getElementById("ui-botao").textContent = d.botao;
-  document.getElementById("ui-gratis").textContent = d.gratis;
-  document.getElementById("ui-parte").textContent = d.parte;
-  const ini = document.getElementById("ui-inicio");   // volta à página principal
-  ini.textContent = d.inicio;
-  ini.href = d.home;
-  const pol = document.getElementById("ui-politica");
-  pol.textContent = d.politica;
-  pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma
-  // Acende a bandeira ativa e apaga as outras:
-  document.querySelectorAll(".bandeiras button").forEach(b =>
-    b.classList.toggle("ativa", b.dataset.cod === cod));
-}
-
-// Cria os botões de bandeira (um por idioma):
-const barra = document.getElementById("bandeiras");
-IDIOMAS.forEach(function(item){
-  const b = document.createElement("button");
-  b.textContent = item.bandeira;
-  b.dataset.cod = item.cod;
-  b.setAttribute("aria-label", item.cod);           // leitor de tela sabe o idioma
-  b.onclick = function(){ aplicarIdioma(item.cod); };
-  barra.appendChild(b);
-});
-
-// Ao abrir a página: aplica o idioma detectado.
-aplicarIdioma(idiomaDoNavegador());
-</script>
+<footer><a href="__HOME__">__INICIO__</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
 </body>
 </html>
+"""
+
+# Só na versão em português (o endereço que o app e o QR usam): leva quem
+# chega DE FORA do site para a versão no idioma do celular dele.
+#   · robôs de busca ficam aqui (o Google pede que não sejam desviados);
+#   · quem já está navegando no site também fica (assim a bandeira 🇧🇷
+#     funciona: ela vem de outra página do site).
+# Vai no <head> para a troca acontecer antes de a página aparecer.
+SCRIPT_IR_PARA_O_IDIOMA = """<script>
+(function () {
+  var versoes = __VERSOES_JSON__;
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
+  if (robo || veioDoSite) return;
+  var cod = (navigator.language || "").slice(0, 2).toLowerCase();   // "de-DE" vira "de"
+  if (versoes[cod]) location.replace(versoes[cod]);
+})();
+</script>
 """
 
 # -----------------------------------------------------------------------------
 # BLOCO 3 — FUNÇÕES DE APOIO (pedacinhos reutilizáveis)
 # -----------------------------------------------------------------------------
+
+def e(texto):
+    """Protege um texto antes de colocá-lo no HTML (aspas, < e > não quebram nada)."""
+    return html.escape(texto, quote=True)
+
+
+def caminho(id_estoria, cod):
+    """Endereço de uma versão: /e/<id>/ em português, /e/<id>/<cod>/ nas outras."""
+    return f"/e/{id_estoria}/" if cod == "pt" else f"/e/{id_estoria}/{cod}/"
+
 
 def texto_no_idioma(estoria, campo, sufixo):
     """Pega um texto do catálogo no idioma certo.
@@ -370,38 +374,85 @@ def texto_da_parte(estoria, modelo):
     return ""
 
 
-def montar_dados_da_estoria(estoria):
-    """Junta, para UMA estória, tudo que a página precisa nos 7 idiomas.
-    Devolve um 'dicionário' (uma tabelinha) que vira o DADOS do JavaScript."""
-    dados = {}
-    for cod, sufixo, _bandeira, arquivo_politica in IDIOMAS:
-        ui = TEXTOS_UI[cod]
-        dados[cod] = {
-            "titulo": texto_no_idioma(estoria, "title", sufixo),
-            # Usa a descrição LONGA (descriptionDetailed); se faltar, a curta:
-            "descricao": (texto_no_idioma(estoria, "descriptionDetailed", sufixo)
-                          or texto_no_idioma(estoria, "description", sufixo)),
-            "app": ui["app"],
-            "tagline": ui["tagline"],
-            "como": ui["como"],
-            "botao": ui["botao"],
-            "politica": ui["politica"],
-            "arquivoPolitica": arquivo_politica,
-            "gratis": ui["gratis"],
-            "parte": texto_da_parte(estoria, ui["parte_de"]),
-            "inicio": ui["inicio"],
-            "home": ui["home"],
-        }
-    return dados
+def montar_versao(estoria, idioma):
+    """Monta o HTML de UMA versão (um idioma) de UMA estória."""
+    cod, sufixo, _bandeira, arquivo_politica, html_lang, og_locale, _nome = idioma
+    ui = TEXTOS_UI[cod]
+    id_estoria = estoria["id"]
+
+    titulo = texto_no_idioma(estoria, "title", sufixo)
+    # A descrição LONGA (descriptionDetailed) vai no corpo; se faltar, a curta.
+    descricao = (texto_no_idioma(estoria, "descriptionDetailed", sufixo)
+                 or texto_no_idioma(estoria, "description", sufixo))
+    # A CURTA vai para o Google e para a prévia do WhatsApp.
+    desc_curta = texto_no_idioma(estoria, "description", sufixo)
+
+    # As 7 versões se apontam umas às outras; a portuguesa é a "padrão".
+    hreflang = "\n".join(
+        f'<link rel="alternate" hreflang="{i[4]}" href="{DOMINIO}{caminho(id_estoria, i[0])}">'
+        for i in IDIOMAS)
+    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}{caminho(id_estoria, "pt")}">'
+
+    # Bandeiras: links de verdade, a da versão atual acesa.
+    bandeiras = "\n".join(
+        f'    <a href="{caminho(id_estoria, i[0])}" hreflang="{i[4]}" lang="{i[4]}" aria-label="{i[6]}"'
+        + (' class="ativa" aria-current="page"' if i[0] == cod else "")
+        + f'>{i[2]}</a>'
+        for i in IDIOMAS)
+
+    # Selos: "Grátis" só nas gratuitas; "Parte X de Y" só em estória dividida.
+    selos = ""
+    if estoria.get("tier") == "free":
+        selos += f'<span class="selo selo-gratis">{e(ui["gratis"])}</span>'
+    parte = texto_da_parte(estoria, ui["parte_de"])
+    if parte:
+        selos += f'<span class="selo selo-parte">{e(parte)}</span>'
+    selos = f'    <div class="selos">{selos}</div>' if selos else ""
+
+    # O script de "ir para o idioma" só existe na versão em português.
+    ir = ""
+    if cod == "pt":
+        versoes = {i[0]: caminho(id_estoria, i[0]) for i in IDIOMAS if i[0] != "pt"}
+        ir = SCRIPT_IR_PARA_O_IDIOMA.replace("__VERSOES_JSON__", json.dumps(versoes))
+
+    trocas = {
+        "__HTML_LANG__": html_lang,
+        "__OG_LOCALE__": og_locale,
+        "__TITULO__": e(titulo),
+        "__MARCA__": e(ui["marca"]),
+        "__DESC_CURTA__": e(desc_curta),
+        "__URL__": DOMINIO + caminho(id_estoria, cod),
+        "__HREFLANG__": hreflang,
+        "__IR_PARA_O_IDIOMA__": ir,
+        "__URL_CAPA__": f"{DOMINIO}/e/{id_estoria}/cover.webp",
+        "__APP__": e(ui["app"]),
+        "__TAGLINE__": e(ui["tagline"]),
+        "__ROTULO_IDIOMAS__": e(ui["idiomas"]),
+        "__BANDEIRAS__": bandeiras,
+        "__ID__": id_estoria,
+        "__SELOS__": selos,
+        "__DESCRICAO__": e(descricao),
+        "__COMO__": e(ui["como"]),
+        "__LINK_PLAY__": e(LINK_PLAY.format(id_estoria=id_estoria)),
+        "__BOTAO__": e(ui["botao"]),
+        "__HOME__": ui["home"],
+        "__INICIO__": e(ui["inicio"]),
+        "__POLITICA_ARQ__": arquivo_politica,
+        "__POLITICA__": e(ui["politica"]),
+    }
+    pagina = MOLDE_HTML
+    for lacuna, valor in trocas.items():
+        pagina = pagina.replace(lacuna, valor)
+    return pagina
 
 
 def gerar_pagina(estoria):
-    """Fabrica a pasta e o index.html de UMA estória, e copia a capa."""
+    """Fabrica as 7 versões de UMA estória e copia a capa."""
     id_estoria = estoria["id"]
-    pasta = PASTA_SAIDA / id_estoria          # ex.: saida_site/e/dudu_03.../
+    pasta = PASTA_SAIDA / id_estoria          # ex.: e/dudu_03.../
     pasta.mkdir(parents=True, exist_ok=True)  # cria a pasta (se já existe, ok)
 
-    # --- 1) Copia a imagem da capa do projeto Flutter para a pasta da página ---
+    # --- 1) Copia a imagem da capa do projeto Flutter para a pasta da estória ---
     capa_origem = PASTA_ESTORIAS / estoria["folder"] / estoria.get("coverImage", "cover.webp")
     tem_capa = capa_origem.exists()
     if tem_capa:
@@ -410,33 +461,14 @@ def gerar_pagina(estoria):
         # Sem capa a página ainda funciona — só avisa para você resolver depois.
         print(f"  ⚠️  capa não encontrada: {capa_origem}")
 
-    # --- 2) Preenche as lacunas do molde HTML ---
-    dados = montar_dados_da_estoria(estoria)
-    titulo_pt = dados["pt"]["titulo"]
-    desc_curta_pt = estoria.get("description", "")
-    eh_gratis = estoria.get("tier") == "free"
+    # --- 2) Grava uma página por idioma ---
+    for idioma in IDIOMAS:
+        destino = pasta / "index.html" if idioma[0] == "pt" else pasta / idioma[0] / "index.html"
+        destino.parent.mkdir(exist_ok=True)
+        destino.write_text(montar_versao(estoria, idioma), encoding="utf-8")
 
-    # Lista de idiomas para o JavaScript desenhar as bandeiras:
-    idiomas_js = [{"cod": cod, "bandeira": band} for cod, _s, band, _p in IDIOMAS]
-
-    pagina = (MOLDE_HTML
-        # html.escape protege o HTML caso o título tenha aspas ou < >:
-        .replace("__TITULO_PT__", html.escape(titulo_pt, quote=True))
-        .replace("__DESC_PT__", html.escape(desc_curta_pt, quote=True))
-        .replace("__URL_CAPA__", f"{DOMINIO}/e/{id_estoria}/cover.webp")
-        .replace("__LINK_PLAY__", LINK_PLAY.format(id_estoria=id_estoria))
-        .replace("__MOSTRA_GRATIS__", "inline-block" if eh_gratis else "none")
-        .replace("__MOSTRA_PARTE__", "inline-block" if texto_da_parte(estoria, "x") else "none")
-        # ensure_ascii=False mantém acentos legíveis; o json.dumps já escapa
-        # aspas sozinho, então o texto entra seguro no JavaScript:
-        .replace("__DADOS_JSON__", json.dumps(dados, ensure_ascii=False))
-        .replace("__IDIOMAS_JSON__", json.dumps(idiomas_js, ensure_ascii=False))
-    )
-
-    # --- 3) Grava o arquivo ---
-    (pasta / "index.html").write_text(pagina, encoding="utf-8")
     aviso_capa = "" if tem_capa else "  (SEM CAPA)"
-    print(f"  ✅ /e/{id_estoria}/{aviso_capa}")
+    print(f"  ✅ /e/{id_estoria}/ (+6 idiomas){aviso_capa}")
 
 
 # -----------------------------------------------------------------------------
@@ -464,7 +496,14 @@ def main():
         gerar_pagina(estoria)
         geradas += 1
 
-    print(f"\nPronto: {geradas} página(s) gerada(s), {puladas} pulada(s).")
+    # Avisa de pasta em e/ que não é de nenhuma estória do catálogo
+    # (ex.: id antigo). O script não apaga nada sozinho: você decide.
+    ids = {s["id"] for s in catalogo["stories"]}
+    sobras = [p.name for p in PASTA_SAIDA.iterdir() if p.is_dir() and p.name not in ids]
+    if sobras:
+        print("\n⚠️  Pastas em e/ fora do catálogo:", ", ".join(sorted(sobras)))
+
+    print(f"\nPronto: {geradas} estória(s) × 7 idiomas, {puladas} pulada(s).")
     print(f"Resultado em: {PASTA_SAIDA}")
     print("Próximo passo: rodar o gerar_home.py e conferir com 'git status'.")
 

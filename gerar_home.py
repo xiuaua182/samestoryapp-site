@@ -19,7 +19,12 @@
 # COMO RODAR (no Terminal do Mac, dentro da pasta do site):
 #   python3 gerar_home.py
 #   Rode de novo sempre que: mudar um texto aqui, publicar estória nova
-#   (depois do gerar_paginas_estorias.py) ou mudar o desenho.
+#   (depois do gerar_paginas_estorias.py), mudar o desenho, trocar um vídeo
+#   (tabela VIDEOS) ou rodar o gerar_sobre_nos.py.
+#
+#   Ele também: (1) refaz o sitemap.xml; (2) carimba canônica e hreflang no
+#   <head> das páginas fixas (políticas, termos, exclusão de conta, crianças
+#   e "Sobre nós") — D-SITE-5.
 #
 # REGRAS DO TEXTO (D-PLAY-6 e D-SITE-2):
 #   · sem preço e sem número de minutos;
@@ -67,6 +72,38 @@ ARQ = {
 PERSONAGENS = ["bebe_luca", "veloz", "fernando_o_lobisomem_vegano", "dudu", "homem_catenga"]
 
 # =============================================================================
+# VÍDEOS — um por idioma (D-SITE-6). O mesmo vídeo da Play Store, no YouTube.
+# Idioma sem linha aqui usa o vídeo em português e mostra o aviso
+# "vid_outro_idioma" ("por enquanto, o vídeo é em português").
+#
+# PARA COLOCAR O VÍDEO DE OUTRO IDIOMA (ex.: inglês):
+#   1. publique o vídeo no YouTube como PÚBLICO e copie o código dele
+#      (em youtu.be/64I3shAXxiQ, o código é 64I3shAXxiQ);
+#   2. baixe a miniatura: https://i.ytimg.com/vi/<código>/maxresdefault.jpg
+#      e salve como img/video-en.jpg;
+#   3. copie a linha "pt" abaixo, troque "pt" por "en" e preencha os campos;
+#   4. rode: python3 gerar_home.py
+#
+# Os campos:
+#   id ......... o código do vídeo no YouTube
+#   titulo ..... o título do vídeo no YouTube (vai na ficha do Google)
+#   segundos ... a duração (aparece no título da faixa: "em 35 segundos")
+#   publicado .. data e hora da publicação no YouTube (o Google pede)
+#   idioma ..... a língua falada/escrita no vídeo
+# =============================================================================
+VIDEOS = {
+    "pt": dict(id="64I3shAXxiQ", titulo="SameSTORY: ler juntos", segundos=35,
+               publicado="2026-11-26T09:22:02-08:00", idioma="pt-BR"),
+}
+
+def video_de(cod):
+    """O vídeo da página de um idioma: o dele, se existir; senão, o português.
+    Devolve também se é o vídeo "do idioma" (para mostrar ou não o aviso)."""
+    if cod in VIDEOS:
+        return dict(VIDEOS[cod], miniatura=f"/img/video-{cod}.jpg"), True
+    return dict(VIDEOS["pt"], miniatura="/img/video-pt.jpg"), False
+
+# =============================================================================
 # TEXTOS — tudo o que aparece na tela, em cada idioma.
 # Nomes dos personagens: os mesmos dos títulos das estórias em cada idioma.
 # =============================================================================
@@ -88,6 +125,9 @@ TEXTOS = {
   btn_avisar="Avise-me quando lançar", btn_como="Ver como funciona",
   nota="Android · 3 estórias gratuitas · a criança não cria conta",
   heroi_alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele",
+  vid_sob='Veja como é', vid_h2='A hora da estória, mesmo de longe — em {seg} segundos.',
+  vid_play='Assistir ao vídeo', vid_nota='Ao tocar, o vídeo abre pelo YouTube.',
+  vid_outro_idioma='',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
   formas=[
     ('📱 Um aparelho', 'Lado a lado', 'No mesmo celular ou tablet, pertinho: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para você ler em voz alta. Não precisa vincular nada — é abrir e ler.', 'Pai e filho abraçados, lendo no mesmo celular'),
@@ -158,6 +198,9 @@ TEXTOS = {
   btn_avisar="Notify me at launch", btn_como="See how it works",
   nota="Android · 3 free stories · the child doesn't need an account",
   heroi_alt="A father reads a story on his phone and his son follows the illustrations on his",
+  vid_sob='Watch it', vid_h2='Story time, even from afar — in {seg} seconds.',
+  vid_play='Watch the video', vid_nota='Tapping plays the video from YouTube.',
+  vid_outro_idioma='For now, the video is in Portuguese.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="How it works", como_h2='Two ways to read together.',
   formas=[
     ('📱 One device', 'Side by side', 'On the same phone or tablet, snuggled up: the illustration fills the screen and the text appears below, like a subtitle, for you to read aloud. Nothing to link — just open and read.', 'Father and son cuddled up, reading on the same phone'),
@@ -228,6 +271,9 @@ TEXTOS = {
   btn_avisar="Avísame cuando se lance", btn_como="Ver cómo funciona",
   nota="Android · 3 cuentos gratuitos · el niño no crea cuenta",
   heroi_alt="Un padre lee un cuento en su móvil y su hijo sigue las ilustraciones en el suyo",
+  vid_sob='Míralo', vid_h2='La hora del cuento, aunque estén lejos — en {seg} segundos.',
+  vid_play='Ver el vídeo', vid_nota='Al tocar, el vídeo se abre desde YouTube.',
+  vid_outro_idioma='Por ahora, el vídeo está en portugués.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Cómo funciona", como_h2='Dos formas de leer juntos.',
   formas=[
     ('📱 Un dispositivo', 'Juntos', 'En el mismo móvil o tableta, bien cerquita: la ilustración ocupa la pantalla y el texto aparece abajo, como un subtítulo, para que lo leas en voz alta. No hay que vincular nada: abrir y leer.', 'Padre e hijo abrazados, leyendo en el mismo móvil'),
@@ -298,6 +344,9 @@ TEXTOS = {
   btn_avisar="Avvisami al lancio", btn_como="Scopri come funziona",
   nota="Android · 3 storie gratuite · il bambino non crea un account",
   heroi_alt="Un papà legge una storia sul telefono e il figlio segue le illustrazioni sul suo",
+  vid_sob='Guardalo', vid_h2="L'ora della storia, anche da lontano — in {seg} secondi.",
+  vid_play='Guarda il video', vid_nota='Toccando, il video si apre da YouTube.',
+  vid_outro_idioma='Per ora il video è in portoghese.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Come funziona", como_h2='Due modi di leggere insieme.',
   formas=[
     ('📱 Un dispositivo', 'Vicini', "Sullo stesso telefono o tablet, stretti stretti: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, da leggere ad alta voce. Niente da collegare: si apre e si legge.", 'Papà e figlio abbracciati che leggono sullo stesso telefono'),
@@ -368,6 +417,9 @@ TEXTOS = {
   btn_avisar="Zum Start benachrichtigen", btn_como="So funktioniert's",
   nota="Android · 3 kostenlose Geschichten · das Kind braucht kein Konto",
   heroi_alt="Ein Vater liest eine Geschichte auf dem Handy vor und sein Sohn verfolgt die Bilder auf seinem",
+  vid_sob='Ansehen', vid_h2='Vorlesezeit, auch aus der Ferne – in {seg} Sekunden.',
+  vid_play='Video ansehen', vid_nota='Beim Antippen wird das Video über YouTube abgespielt.',
+  vid_outro_idioma='Das Video ist vorerst auf Portugiesisch.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="So funktioniert's", como_h2='Zwei Arten, gemeinsam zu lesen.',
   formas=[
     ('📱 Ein Gerät', 'Nebeneinander', 'Auf demselben Handy oder Tablet, eng aneinandergekuschelt: Das Bild füllt den Bildschirm, der Text erscheint darunter wie ein Untertitel zum Vorlesen. Nichts zu koppeln – öffnen und lesen.', 'Vater und Sohn kuscheln sich aneinander und lesen auf demselben Handy'),
@@ -438,6 +490,9 @@ TEXTOS = {
   btn_avisar="Me prévenir au lancement", btn_como="Voir comment ça marche",
   nota="Android · 3 histoires gratuites · l'enfant ne crée pas de compte",
   heroi_alt="Un papa lit une histoire sur son téléphone et son fils suit les illustrations sur le sien",
+  vid_sob='En vidéo', vid_h2="L'heure de l'histoire, même à distance — en {seg} secondes.",
+  vid_play='Regarder la vidéo', vid_nota="En touchant, la vidéo s'ouvre depuis YouTube.",
+  vid_outro_idioma="Pour l'instant, la vidéo est en portugais.",   # aparece só quando o vídeo não é do idioma da página
   como_sob="Comment ça marche", como_h2='Deux façons de lire ensemble.',
   formas=[
     ('📱 Un appareil', 'Côte à côte', "Sur le même téléphone ou la même tablette, blottis l'un contre l'autre : l'illustration remplit l'écran et le texte s'affiche en dessous, comme un sous-titre, pour que vous le lisiez à voix haute. Rien à relier : on ouvre et on lit.", 'Un papa et son fils blottis, en train de lire sur le même téléphone'),
@@ -508,6 +563,9 @@ TEXTOS = {
   btn_avisar="Laat het me weten bij de lancering", btn_como="Zo werkt het",
   nota="Android · 3 gratis verhalen · het kind heeft geen account nodig",
   heroi_alt="Een vader leest een verhaal voor op zijn telefoon en zijn zoon volgt de illustraties op de zijne",
+  vid_sob='Bekijk het', vid_h2='Voorleestijd, ook op afstand — in {seg} seconden.',
+  vid_play='Bekijk de video', vid_nota='Als je tikt, wordt de video via YouTube afgespeeld.',
+  vid_outro_idioma='De video is voorlopig in het Portugees.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Zo werkt het", como_h2='Twee manieren om samen te lezen.',
   formas=[
     ('📱 Eén apparaat', 'Naast elkaar', 'Op dezelfde telefoon of tablet, dicht tegen elkaar aan: de illustratie vult het scherm en de tekst staat eronder, als ondertitel, zodat jij hardop kunt voorlezen. Niets te koppelen — openen en lezen.', 'Vader en zoon dicht tegen elkaar aan, lezend op dezelfde telefoon'),
@@ -601,7 +659,10 @@ def fileiras_de_estorias(cod, T, catalogo):
             selos = ""
             if s.get("tier") == "free":
                 selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
-            cartoes.append(f'''        <a class="capa-card" href="/e/{s["id"]}/">
+            # A capa leva à estória no MESMO idioma da página (D-SITE-5):
+            # /e/<id>/ em português, /e/<id>/en/ em inglês, e assim por diante.
+            destino = f'/e/{s["id"]}/' + ("" if cod == "pt" else f"{cod}/")
+            cartoes.append(f'''        <a class="capa-card" href="{destino}">
           <span class="capa-img"><img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">{('<span class="selos">' + selos + '</span>') if selos else ''}</span>
           <strong>{e(titulo)}</strong>{('<small>' + parte + '</small>') if parte else ''}
         </a>''')
@@ -627,8 +688,10 @@ def faixa_idiomas(cod):
         links.append(f'<a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}"{atual}>{NOME_IDIOMA[c]}</a>')
     return "\n  ".join(links)
 
-def json_ld(cod, T):
-    """Ficha para o Google. As perguntas são EXATAMENTE as da tela (o Google compara)."""
+def json_ld(cod, T, V):
+    """Ficha para o Google. As perguntas são EXATAMENTE as da tela (o Google compara).
+    V é o vídeo da página (D-SITE-6): a ficha "VideoObject" deixa o Google
+    mostrar o vídeo nos resultados de busca."""
     url = DOMINIO + CAMINHO[cod]
     dados = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": DOMINIO + "/#organizacao", "name": "SameSTORY",
@@ -646,6 +709,11 @@ def json_ld(cod, T):
          "inLanguage": ["pt-BR", "pt-PT", "en", "es", "it", "de", "fr", "nl"],
          "description": T["app_desc"], "url": url, "publisher": {"@id": DOMINIO + "/#organizacao"},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "description": T["offer_desc"]}},
+        {"@type": "VideoObject", "@id": url + "#video", "name": V["titulo"],
+         "description": T["og_desc"], "thumbnailUrl": DOMINIO + V["miniatura"],
+         "uploadDate": V["publicado"], "duration": f"PT{V['segundos']}S",
+         "embedUrl": f"https://www.youtube.com/embed/{V['id']}",
+         "inLanguage": V["idioma"], "publisher": {"@id": DOMINIO + "/#organizacao"}},
         {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in T["faq"]]},
     ]}
@@ -667,6 +735,7 @@ MOLDE = """<!DOCTYPE html>
   COMO A PÁGINA ESTÁ ORGANIZADA:
     1  <head> ............. o que o Google e o WhatsApp leem
     2  Herói ............... a ilustração do onboarding do app
+    2b Vídeo ............... o vídeo da Play; o YouTube só carrega no toque
     3  Como funciona ....... as duas formas: lado a lado ou à distância
     4  Em movimento ........ a mesma capa, parada e em vídeo
     5  Para quem é ......... 4 situações
@@ -771,6 +840,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
 .acoes {{ display:flex; flex-wrap:wrap; gap:12px; }}
 .nota-loja {{ font-size:13.5px; color:var(--texto-suave); margin-top:14px; }}
 .heroi-arte img {{ width:100%; filter:drop-shadow(0 18px 30px rgba(13,27,42,.14)); }}
+
+/* ---------- Vídeo (D-SITE-6) ---------- */
+/* Primeiro aparece só a miniatura com o botão ▶ (leve e sem YouTube);
+   o player de verdade entra no lugar dela quando a pessoa toca. */
+.video-faixa {{ text-align:center; border-bottom:1px solid var(--borda); }}
+.video-interno {{ max-width:820px; }}
+.video-caixa {{ position:relative; display:block; margin:26px auto 0; border-radius:var(--raio);
+  overflow:hidden; aspect-ratio:16/9; background:var(--azul-noite);
+  box-shadow:0 14px 34px rgba(13,27,42,.18); }}
+.video-caixa img, .video-caixa iframe {{ width:100%; height:100%; object-fit:cover; border:0; display:block; }}
+.video-play {{ position:absolute; inset:0; margin:auto; width:clamp(64px,12vw,84px); height:clamp(64px,12vw,84px);
+  border-radius:50%; background:var(--verde-pai); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 22px rgba(0,0,0,.35); transition:transform .15s ease; }}
+.video-play svg {{ width:38%; height:38%; fill:#fff; margin-left:8%; }}
+.video-caixa:hover .video-play {{ transform:scale(1.08); }}
+.video-nota {{ font-size:13.5px; color:var(--texto-suave); margin-top:12px; }}
 
 /* ---------- Cartões ---------- */
 .grade-3 {{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:32px; }}
@@ -928,6 +1013,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
 </header>
 
 <main>
+<!-- ===================== VÍDEO (D-SITE-6) =====================
+     O botão é um link comum para o vídeo no YouTube: funciona até sem
+     JavaScript. Com JavaScript, o toque troca a miniatura pelo player
+     (youtube-nocookie), sem sair da página. Antes do toque, nada do
+     YouTube é carregado: nem cookie, nem conexão. -->
+<section class="faixa video-faixa" id="video" aria-labelledby="video-titulo">
+  <div class="interno video-interno">
+    <p class="sobrancelha">{vid_sob}</p>
+    <h2 id="video-titulo">{vid_h2}</h2>
+    <a class="video-caixa" id="video-yt" href="https://www.youtube.com/watch?v={vid_id}"
+       data-id="{vid_id}" data-titulo="{vid_titulo}" target="_blank" rel="noopener" aria-label="{vid_play}">
+      <img src="{vid_miniatura}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17L20 12z"/></svg></span>
+    </a>
+    <p class="video-nota">{vid_nota_final}</p>
+  </div>
+</section>
+
 <!-- ===================== COMO FUNCIONA ===================== -->
 <section class="faixa" id="como-funciona" style="background:#fff; border-bottom:1px solid var(--borda)">
   <div class="interno">
@@ -1095,6 +1198,27 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     }});
   }}, {{ threshold: 0.35 }}).observe(video);
 }})();
+
+// 3) Vídeo da Play (D-SITE-6): no toque, a miniatura vira o player do
+//    YouTube, já tocando. Até o toque, nada do YouTube é carregado.
+(function () {{
+  var link = document.getElementById('video-yt');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {{
+    ev.preventDefault();                               // não abre o YouTube em outra aba
+    var player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.id +
+                 '?autoplay=1&rel=0&playsinline=1';    // rel=0: no fim, só vídeos do nosso canal
+    player.title = link.dataset.titulo;                // leitor de tela sabe o que é
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    var caixa = document.createElement('div');         // mesma caixa 16:9, agora sem link
+    caixa.className = 'video-caixa';
+    caixa.appendChild(player);
+    link.replaceWith(caixa);
+    player.focus();
+  }});
+}})();
 </script>
 </body>
 </html>
@@ -1135,9 +1259,17 @@ def montar(cod, catalogo):
     # textos que entram em atributos HTML precisam de escape
     for k in ("title", "description", "og_title", "og_desc", "og_alt", "heroi_alt", "mov_alt"):
         campos[k] = e(T[k])
+    # O vídeo desta página (D-SITE-6): o do idioma, ou o português com aviso.
+    V, do_idioma = video_de(cod)
+    nota_video = T["vid_nota"] if do_idioma else f'{T["vid_nota"]} {T["vid_outro_idioma"]}'
+    campos.update(
+        vid_id=V["id"], vid_titulo=e(V["titulo"]), vid_miniatura=V["miniatura"],
+        vid_h2=e(T["vid_h2"].format(seg=V["segundos"])), vid_play=e(T["vid_play"]),
+        vid_sob=e(T["vid_sob"]), vid_nota_final=e(nota_video),
+    )
     campos.update(
         nome_idioma=NOME_IDIOMA[cod], url=url, dominio=DOMINIO, hreflang=hreflang,
-        json_ld=json_ld(cod, T), faixa_idiomas=faixa_idiomas(cod),
+        json_ld=json_ld(cod, T, V), faixa_idiomas=faixa_idiomas(cod),
         passos="\n".join(passos), quem=quem, faq=faq,
         mov_lista="\n".join(f"        <li>{li}</li>" for li in T["mov_lista"]),
         fileiras=fileiras_de_estorias(cod, T, catalogo),
@@ -1149,16 +1281,70 @@ def montar(cod, catalogo):
     return MOLDE.format(**campos)
 
 
+def carimbar_paginas_fixas():
+    """Políticas, termos, exclusão de conta, crianças e "Sobre nós" (D-SITE-5).
+    Essas páginas não são geradas aqui, mas cada uma ganha, no <head>, um
+    "carimbo" entre <!-- seo:inicio --> e <!-- seo:fim --> com:
+      · a canônica: o endereço oficial dela (o GitHub também abre a mesma
+        página sem o .html, e sem canônica o Google acha que são duas);
+      · o hreflang: as 7 versões dela, uma por idioma.
+    A cada rodada o carimbo antigo sai e entra o novo, então rodar de novo
+    nunca duplica nada. Rodou o gerar_sobre_nos.py? Rode este depois."""
+    marca = re.compile(r"\n?<!-- seo:inicio.*?<!-- seo:fim -->\n?", re.S)
+    trocadas = 0
+    for tipo in ARQ["pt"]:                      # priv, termos, excluir, criancas, sobre
+        irmas = "\n".join(f'<link rel="alternate" hreflang="{TEXTOS[c]["html_lang"]}" href="{DOMINIO}/{ARQ[c][tipo]}">' for c in ORDEM)
+        irmas += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}/{ARQ["en"][tipo]}">'
+        for c in ORDEM:
+            arquivo = SITE / ARQ[c][tipo]
+            antes = arquivo.read_text(encoding="utf-8")
+            if antes.count("</head>") != 1:
+                print(f"  ⚠️  {arquivo.name}: não achei um </head> só; carimbo pulado")
+                continue
+            carimbo = (f'<!-- seo:inicio — posto pelo gerar_home.py (D-SITE-5); não edite à mão -->\n'
+                       f'<link rel="canonical" href="{DOMINIO}/{ARQ[c][tipo]}">\n{irmas}\n<!-- seo:fim -->\n')
+            # Tira o carimbo antigo (se houver) e põe o novo logo antes do </head>:
+            depois = marca.sub("\n", antes).replace("</head>", carimbo + "</head>")
+            if depois != antes:
+                arquivo.write_text(depois, encoding="utf-8")
+                trocadas += 1
+    print(f"  ✅ páginas fixas com canônica e hreflang ({trocadas} mudaram)")
+
+
+def data_da_ultima_mudanca(arquivo):
+    """A data em que o arquivo mudou de verdade, para o <lastmod> do sitemap.
+    Arquivo com mudança ainda fora do commit → hoje (vai mudar agora);
+    senão → a data do último commit que mexeu nele. Assim o Google confia
+    na data, em vez de ver "tudo mudou hoje" em toda rodada."""
+    import datetime, subprocess
+    hoje = datetime.date.today().isoformat()
+    rel = str(arquivo.relative_to(SITE))
+    pendente = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=SITE,
+                              capture_output=True, text=True).stdout.strip()
+    if pendente:
+        return hoje
+    data = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=SITE,
+                          capture_output=True, text=True).stdout.strip()
+    return data or hoje
+
+
 def gravar_sitemap(catalogo):
     """Mapa do site para o Google (o robots.txt aponta para ele): as 7 páginas
-    principais, as páginas de cada estória e as páginas fixas dos 7 idiomas."""
-    import datetime
-    hoje = datetime.date.today().isoformat()
-    urls = [DOMINIO + CAMINHO[c] for c in ORDEM]
-    urls += [f"{DOMINIO}/e/{s['id']}/" for s in catalogo]
+    principais, as 7 versões de cada estória (D-SITE-5) e as páginas fixas
+    dos 7 idiomas, cada uma com a data da última mudança de verdade."""
+    paginas = [(DOMINIO + CAMINHO[c], SITE / CAMINHO[c].lstrip("/") / "index.html") for c in ORDEM]
+    for s in catalogo:
+        for c in ORDEM:
+            sub = "" if c == "pt" else f"{c}/"
+            paginas.append((f"{DOMINIO}/e/{s['id']}/{sub}", SITE / "e" / s["id"] / sub / "index.html"))
     for c in ORDEM:
-        urls += [f"{DOMINIO}/{arq}" for arq in ARQ[c].values()]
-    linhas = "\n".join(f"  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls)
+        paginas += [(f"{DOMINIO}/{arq}", SITE / arq) for arq in ARQ[c].values()]
+    faltam = [str(a.relative_to(SITE)) for _u, a in paginas if not a.exists()]
+    if faltam:
+        print("  ⚠️  No sitemap, mas o arquivo não existe:", ", ".join(faltam))
+    urls = [u for u, _a in paginas]
+    linhas = "\n".join(f"  <url><loc>{u}</loc><lastmod>{data_da_ultima_mudanca(a)}</lastmod></url>"
+                       for u, a in paginas if a.exists())
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + linhas + "\n</urlset>\n",
@@ -1177,6 +1363,7 @@ def main():
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(montar(cod, catalogo), encoding="utf-8")
         print(f"  ✅ {CAMINHO[cod]:5} → {destino.relative_to(SITE)}")
+    carimbar_paginas_fixas()      # antes do sitemap: o sitemap olha se o arquivo mudou
     gravar_sitemap(catalogo)
     print(f"\nPronto: 7 páginas, {len(catalogo)} estórias em cada.")
 
