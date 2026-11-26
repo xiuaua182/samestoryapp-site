@@ -80,6 +80,7 @@ TEXTOS_UI = {
         "botao": "Baixar no Google Play",
         "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.",
         "politica": "Política de privacidade",
+        "parte_de": "Parte {p} de {t}",
         "gratis": "Grátis",
         "inicio": "Conheça o SameSTORY",
         "home": "/",
@@ -90,6 +91,7 @@ TEXTOS_UI = {
         "botao": "Get it on Google Play",
         "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.",
         "politica": "Privacy policy",
+        "parte_de": "Part {p} of {t}",
         "gratis": "Free",
         "inicio": "Discover SameSTORY",
         "home": "/en/",
@@ -100,6 +102,7 @@ TEXTOS_UI = {
         "botao": "Descargar en Google Play",
         "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.",
         "politica": "Política de privacidad",
+        "parte_de": "Parte {p} de {t}",
         "gratis": "Gratis",
         "inicio": "Conoce SameSTORY",
         "home": "/es/",
@@ -110,6 +113,7 @@ TEXTOS_UI = {
         "botao": "Scarica su Google Play",
         "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.",
         "politica": "Informativa sulla privacy",
+        "parte_de": "Parte {p} di {t}",
         "gratis": "Gratis",
         "inicio": "Scopri SameSTORY",
         "home": "/it/",
@@ -120,6 +124,7 @@ TEXTOS_UI = {
         "botao": "Bei Google Play laden",
         "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.",
         "politica": "Datenschutzerklärung",
+        "parte_de": "Teil {p} von {t}",
         "gratis": "Kostenlos",
         "inicio": "SameSTORY entdecken",
         "home": "/de/",
@@ -130,6 +135,7 @@ TEXTOS_UI = {
         "botao": "Télécharger sur Google Play",
         "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.",
         "politica": "Politique de confidentialité",
+        "parte_de": "Partie {p} sur {t}",
         "gratis": "Gratuit",
         "inicio": "Découvrir SameSTORY",
         "home": "/fr/",
@@ -140,6 +146,7 @@ TEXTOS_UI = {
         "botao": "Downloaden in Google Play",
         "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.",
         "politica": "Privacybeleid",
+        "parte_de": "Deel {p} van {t}",
         "gratis": "Gratis",
         "inicio": "Ontdek SameSTORY",
         "home": "/nl/",
@@ -235,6 +242,8 @@ h1{font-size:1.45rem;font-weight:800;line-height:1.25}
 .selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
   padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
 .selo-gratis{display:__MOSTRA_GRATIS__;background:var(--verde-pai)}
+/* "Parte 1 de 3": só em estória dividida de verdade (D-CONT-3). */
+.selo-parte{display:__MOSTRA_PARTE__;background:var(--azul-noite)}
 
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
@@ -266,7 +275,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span></div>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-parte" id="ui-parte"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -310,6 +319,7 @@ function aplicarIdioma(cod){
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
   document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-parte").textContent = d.parte;
   const ini = document.getElementById("ui-inicio");   // volta à página principal
   ini.textContent = d.inicio;
   ini.href = d.home;
@@ -350,6 +360,16 @@ def texto_no_idioma(estoria, campo, sufixo):
     return estoria.get(campo + sufixo) or estoria.get(campo, "")
 
 
+def texto_da_parte(estoria, modelo):
+    """ "Parte 1 de 3" — só em estória dividida de verdade (D-CONT-3):
+    a ficha precisa ter "parte" e "totalPartes" fazendo sentido.
+    Estória independente (o caso de hoje) devolve texto vazio."""
+    p, t = estoria.get("parte"), estoria.get("totalPartes")
+    if isinstance(p, int) and isinstance(t, int) and t >= 2 and 1 <= p <= t:
+        return modelo.format(p=p, t=t)
+    return ""
+
+
 def montar_dados_da_estoria(estoria):
     """Junta, para UMA estória, tudo que a página precisa nos 7 idiomas.
     Devolve um 'dicionário' (uma tabelinha) que vira o DADOS do JavaScript."""
@@ -368,6 +388,7 @@ def montar_dados_da_estoria(estoria):
             "politica": ui["politica"],
             "arquivoPolitica": arquivo_politica,
             "gratis": ui["gratis"],
+            "parte": texto_da_parte(estoria, ui["parte_de"]),
             "inicio": ui["inicio"],
             "home": ui["home"],
         }
@@ -405,6 +426,7 @@ def gerar_pagina(estoria):
         .replace("__URL_CAPA__", f"{DOMINIO}/e/{id_estoria}/cover.webp")
         .replace("__LINK_PLAY__", LINK_PLAY.format(id_estoria=id_estoria))
         .replace("__MOSTRA_GRATIS__", "inline-block" if eh_gratis else "none")
+        .replace("__MOSTRA_PARTE__", "inline-block" if texto_da_parte(estoria, "x") else "none")
         # ensure_ascii=False mantém acentos legíveis; o json.dumps já escapa
         # aspas sozinho, então o texto entra seguro no JavaScript:
         .replace("__DADOS_JSON__", json.dumps(dados, ensure_ascii=False))

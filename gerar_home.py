@@ -111,7 +111,7 @@ TEXTOS = {
         ("Família em outro país", "As estórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
   est_sob="Estórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
   est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Toque numa capa para ver a estória.",
-  parte="Parte", fila_rotulo="Estórias de",
+  parte_de="Parte {p} de {t}", fila_rotulo="Estórias de",
   personagens={
     "bebe_luca": ("Bebê Luca, o Zumbi do Bem", "Um zumbinho não tão doce que só quer fazer o bem, às vezes."),
     "veloz": ("Veloz, a Tartaruga Ligeira", "A tartaruga que descobriu a sua própria velocidade."),
@@ -181,7 +181,7 @@ TEXTOS = {
         ("Family in another country", "Stories can be read in 8 languages. The adult picks the reading language, and the child follows the same illustrations.")],
   est_sob="Stories", est_h2="Original characters, written and illustrated for this app.",
   est_p="No generic content: every character was born here. Tap a cover to see the story.",
-  parte="Part", fila_rotulo="Stories with",
+  parte_de="Part {p} of {t}", fila_rotulo="Stories with",
   personagens={
     "bebe_luca": ("Baby Luca, the Good Zombie", "A not-so-sweet little zombie who just wants to do good — sometimes."),
     "veloz": ("Speedy, the Swift Tortoise", "The tortoise who discovered her own kind of speed."),
@@ -251,7 +251,7 @@ TEXTOS = {
         ("Familia en otro país", "Los cuentos se pueden leer en 8 idiomas. El adulto elige el idioma de la lectura, y el niño sigue las mismas ilustraciones.")],
   est_sob="Cuentos", est_h2="Personajes originales, escritos e ilustrados para esta app.",
   est_p="Nada de contenido genérico: cada personaje nació aquí. Toca una portada para ver el cuento.",
-  parte="Parte", fila_rotulo="Cuentos de",
+  parte_de="Parte {p} de {t}", fila_rotulo="Cuentos de",
   personagens={
     "bebe_luca": ("Bebé Luca, el Zombi Bueno", "Un pequeño zombi no tan dulce que solo quiere hacer el bien, a veces."),
     "veloz": ("Veloz, la tortuga ligera", "La tortuga que descubrió su propia velocidad."),
@@ -321,7 +321,7 @@ TEXTOS = {
         ("Famiglia in un altro paese", "Le storie si possono leggere in 8 lingue. L'adulto sceglie la lingua della lettura e il bambino segue le stesse illustrazioni.")],
   est_sob="Storie", est_h2="Personaggi originali, scritti e illustrati per questa app.",
   est_p="Niente contenuti generici: ogni personaggio è nato qui. Tocca una copertina per vedere la storia.",
-  parte="Parte", fila_rotulo="Storie di",
+  parte_de="Parte {p} di {t}", fila_rotulo="Storie di",
   personagens={
     "bebe_luca": ("Bebè Luca, lo Zombi Buono", "Un piccolo zombi non proprio dolce che vuole solo fare del bene, a volte."),
     "veloz": ("Veloce, la tartaruga svelta", "La tartaruga che ha scoperto la sua velocità."),
@@ -391,7 +391,7 @@ TEXTOS = {
         ("Familie im Ausland", "Die Geschichten können in 8 Sprachen gelesen werden. Der Erwachsene wählt die Lesesprache, das Kind verfolgt dieselben Bilder.")],
   est_sob="Geschichten", est_h2="Eigene Figuren, für diese App geschrieben und illustriert.",
   est_p="Keine Massenware: Jede Figur ist hier entstanden. Tippen Sie auf ein Titelbild, um die Geschichte zu sehen.",
-  parte="Teil", fila_rotulo="Geschichten mit",
+  parte_de="Teil {p} von {t}", fila_rotulo="Geschichten mit",
   personagens={
     "bebe_luca": ("Baby Luca, der gute Zombie", "Ein nicht ganz so süßer kleiner Zombie, der nur Gutes tun will – manchmal."),
     "veloz": ("Blitzi, die flinke Schildkröte", "Die Schildkröte, die ihr eigenes Tempo entdeckt hat."),
@@ -461,7 +461,7 @@ TEXTOS = {
         ("La famille à l'étranger", "Les histoires peuvent être lues en 8 langues. L'adulte choisit la langue de lecture et l'enfant suit les mêmes illustrations.")],
   est_sob="Histoires", est_h2="Des personnages originaux, écrits et illustrés pour cette application.",
   est_p="Rien de générique : chaque personnage est né ici. Touchez une couverture pour voir l'histoire.",
-  parte="Partie", fila_rotulo="Histoires de",
+  parte_de="Partie {p} sur {t}", fila_rotulo="Histoires de",
   personagens={
     "bebe_luca": ("Bébé Luca, le Gentil Zombie", "Un petit zombie pas si doux qui veut seulement faire le bien, parfois."),
     "veloz": ("Rapida, la tortue rapide", "La tortue qui a découvert sa propre vitesse."),
@@ -531,7 +531,7 @@ TEXTOS = {
         ("Familie in een ander land", "De verhalen zijn in 8 talen te lezen. De volwassene kiest de leestaal en het kind volgt dezelfde illustraties.")],
   est_sob="Verhalen", est_h2="Eigen personages, geschreven en geïllustreerd voor deze app.",
   est_p="Geen standaardwerk: elk personage is hier ontstaan. Tik op een cover om het verhaal te zien.",
-  parte="Deel", fila_rotulo="Verhalen met",
+  parte_de="Deel {p} van {t}", fila_rotulo="Verhalen met",
   personagens={
     "bebe_luca": ("Baby Luca, de goede zombie", "Een niet-zo-lief zombietje dat alleen het goede wil doen — soms."),
     "veloz": ("Flitsie, de kwieke schildpad", "De schildpad die haar eigen snelheid ontdekte."),
@@ -568,10 +568,19 @@ TEXTOS = {
 # =============================================================================
 e = lambda t: html.escape(t, quote=True)   # protege texto que vem de fora (catálogo)
 
-def numero_da_parte(id_estoria):
-    """Tira o número da estória do id: 'dudu_02_...' → 2; '..._01' → 1."""
-    m = re.search(r"_(\d{2})(?:_|$)", id_estoria)
-    return int(m.group(1)) if m else 1
+def ordem(s):
+    """Ordem da estória dentro do personagem (D-CONT-3): o episodeNumber.
+    Ele só ORDENA — não aparece na tela, porque as estórias são independentes."""
+    return s.get("episodeNumber") or 0
+
+
+def texto_da_parte(s, modelo):
+    """ "Parte 1 de 3" — só em estória dividida de verdade (D-CONT-3):
+    a ficha precisa ter "parte" e "totalPartes" fazendo sentido."""
+    p, t = s.get("parte"), s.get("totalPartes")
+    if isinstance(p, int) and isinstance(t, int) and t >= 2 and 1 <= p <= t:
+        return modelo.format(p=p, t=t)
+    return ""
 
 def fileiras_de_estorias(cod, T, catalogo):
     """Uma fileira por personagem: retrato + nome + capas que rolam para o lado,
@@ -579,13 +588,14 @@ def fileiras_de_estorias(cod, T, catalogo):
     sufixo = "" if cod == "pt" else "_" + cod
     blocos = []
     for pid in PERSONAGENS:
-        estorias = sorted((s for s in catalogo if s["characterId"] == pid), key=lambda s: numero_da_parte(s["id"]))
+        estorias = sorted((s for s in catalogo if s["characterId"] == pid), key=ordem)
         if not estorias:
             continue
         nome, desc = T["personagens"][pid]
         cartoes = []
         for s in estorias:
             titulo = s.get("title" + sufixo) or s["title"]
+            parte = texto_da_parte(s, T["parte_de"])
             # Só o selo "Grátis" nos cartões (D-SITE-4): toda estória tem
             # movimento, então o selo "Em movimento" só poluía as capas.
             selos = ""
@@ -593,8 +603,7 @@ def fileiras_de_estorias(cod, T, catalogo):
                 selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
             cartoes.append(f'''        <a class="capa-card" href="/e/{s["id"]}/">
           <span class="capa-img"><img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">{('<span class="selos">' + selos + '</span>') if selos else ''}</span>
-          <strong>{e(titulo)}</strong>
-          <small>{T["parte"]} {numero_da_parte(s["id"])}</small>
+          <strong>{e(titulo)}</strong>{('<small>' + parte + '</small>') if parte else ''}
         </a>''')
         blocos.append(f'''    <div class="serie">
       <div class="serie-topo">
