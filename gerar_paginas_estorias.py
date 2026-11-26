@@ -81,7 +81,6 @@ TEXTOS_UI = {
         "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.",
         "politica": "Política de privacidade",
         "gratis": "Grátis",
-        "movimento": "✨ Em movimento",
         "inicio": "Conheça o SameSTORY",
         "home": "/",
     },
@@ -92,7 +91,6 @@ TEXTOS_UI = {
         "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.",
         "politica": "Privacy policy",
         "gratis": "Free",
-        "movimento": "✨ In motion",
         "inicio": "Discover SameSTORY",
         "home": "/en/",
     },
@@ -103,7 +101,6 @@ TEXTOS_UI = {
         "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.",
         "politica": "Política de privacidad",
         "gratis": "Gratis",
-        "movimento": "✨ En movimiento",
         "inicio": "Conoce SameSTORY",
         "home": "/es/",
     },
@@ -114,7 +111,6 @@ TEXTOS_UI = {
         "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.",
         "politica": "Informativa sulla privacy",
         "gratis": "Gratis",
-        "movimento": "✨ In motion",
         "inicio": "Scopri SameSTORY",
         "home": "/it/",
     },
@@ -125,7 +121,6 @@ TEXTOS_UI = {
         "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.",
         "politica": "Datenschutzerklärung",
         "gratis": "Kostenlos",
-        "movimento": "✨ In motion",
         "inicio": "SameSTORY entdecken",
         "home": "/de/",
     },
@@ -136,7 +131,6 @@ TEXTOS_UI = {
         "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.",
         "politica": "Politique de confidentialité",
         "gratis": "Gratuit",
-        "movimento": "✨ In motion",
         "inicio": "Découvrir SameSTORY",
         "home": "/fr/",
     },
@@ -147,7 +141,6 @@ TEXTOS_UI = {
         "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.",
         "politica": "Privacybeleid",
         "gratis": "Gratis",
-        "movimento": "✨ In motion",
         "inicio": "Ontdek SameSTORY",
         "home": "/nl/",
     },
@@ -236,14 +229,13 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-/* Selos iguais aos da Biblioteca do app (D-SITE-3):
-   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
-   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+/* Selo verde "Grátis", só nas estórias gratuitas (D-SITE-4).
+   O selo "Em movimento" saiu dos cartões: toda estória tem movimento. */
 .selos{margin-bottom:8px}
 .selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
   padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
 .selo-gratis{display:__MOSTRA_GRATIS__;background:var(--verde-pai)}
-.selo-mov{display:__MOSTRA_MOV__;background:#2A6DB5}
+
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -274,7 +266,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -318,7 +310,6 @@ function aplicarIdioma(cod){
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
   document.getElementById("ui-gratis").textContent = d.gratis;
-  document.getElementById("ui-mov").textContent = d.movimento;
   const ini = document.getElementById("ui-inicio");   // volta à página principal
   ini.textContent = d.inicio;
   ini.href = d.home;
@@ -377,7 +368,6 @@ def montar_dados_da_estoria(estoria):
             "politica": ui["politica"],
             "arquivoPolitica": arquivo_politica,
             "gratis": ui["gratis"],
-            "movimento": ui["movimento"],
             "inicio": ui["inicio"],
             "home": ui["home"],
         }
@@ -404,10 +394,6 @@ def gerar_pagina(estoria):
     titulo_pt = dados["pt"]["titulo"]
     desc_curta_pt = estoria.get("description", "")
     eh_gratis = estoria.get("tier") == "free"
-    # "Em movimento" só quando o catálogo diz que tem E a pasta da estória
-    # tem vídeo de verdade — prometer movimento sem vídeo é o pior defeito.
-    pasta_mov = PASTA_ESTORIAS / estoria["folder"] / "movimento"
-    tem_mov = bool(estoria.get("movimento")) and any(pasta_mov.glob("*.mp4"))
 
     # Lista de idiomas para o JavaScript desenhar as bandeiras:
     idiomas_js = [{"cod": cod, "bandeira": band} for cod, _s, band, _p in IDIOMAS]
@@ -419,7 +405,6 @@ def gerar_pagina(estoria):
         .replace("__URL_CAPA__", f"{DOMINIO}/e/{id_estoria}/cover.webp")
         .replace("__LINK_PLAY__", LINK_PLAY.format(id_estoria=id_estoria))
         .replace("__MOSTRA_GRATIS__", "inline-block" if eh_gratis else "none")
-        .replace("__MOSTRA_MOV__", "inline-block" if tem_mov else "none")
         # ensure_ascii=False mantém acentos legíveis; o json.dumps já escapa
         # aspas sozinho, então o texto entra seguro no JavaScript:
         .replace("__DADOS_JSON__", json.dumps(dados, ensure_ascii=False))

@@ -573,11 +573,6 @@ def numero_da_parte(id_estoria):
     m = re.search(r"_(\d{2})(?:_|$)", id_estoria)
     return int(m.group(1)) if m else 1
 
-def tem_movimento(s):
-    """Selo ✨ só quando o catálogo diz que tem E a pasta tem vídeo (D-SITE-3)."""
-    pasta = PASTA_ESTORIAS / s["folder"] / "movimento"
-    return bool(s.get("movimento")) and any(pasta.glob("*.mp4"))
-
 def fileiras_de_estorias(cod, T, catalogo):
     """Uma fileira por personagem: retrato + nome + capas que rolam para o lado,
     como os carrosséis da Biblioteca do app."""
@@ -591,11 +586,11 @@ def fileiras_de_estorias(cod, T, catalogo):
         cartoes = []
         for s in estorias:
             titulo = s.get("title" + sufixo) or s["title"]
+            # Só o selo "Grátis" nos cartões (D-SITE-4): toda estória tem
+            # movimento, então o selo "Em movimento" só poluía as capas.
             selos = ""
             if s.get("tier") == "free":
                 selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
-            if tem_movimento(s):
-                selos += f'<span class="selo selo-mov">{T["selo_mov"]}</span>'
             cartoes.append(f'''        <a class="capa-card" href="/e/{s["id"]}/">
           <span class="capa-img"><img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">{('<span class="selos">' + selos + '</span>') if selos else ''}</span>
           <strong>{e(titulo)}</strong>
