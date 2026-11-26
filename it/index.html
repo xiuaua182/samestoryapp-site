@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  SameSTORY — página principal (Italiano)
+  ⚠️ NÃO EDITE ESTE ARQUIVO À MÃO: ele é gerado pelo gerar_home.py.
+  Para mudar um texto ou o desenho, mude o gerar_home.py e rode de novo.
+  Decisões: D-SITE-1 (arte do app) e D-SITE-2 (7 idiomas), no repositório do app.
+
+  COMO A PÁGINA ESTÁ ORGANIZADA:
+    1  <head> ............. o que o Google e o WhatsApp leem
+    2  Herói ............... a ilustração do onboarding do app
+    3  Como funciona ....... as duas formas: lado a lado ou à distância
+    4  Em movimento ........ a mesma capa, parada e em vídeo
+    5  Para quem é ......... 4 situações
+    6  Estórias ............ uma fileira por personagem, com as capas reais
+    7  Perguntas ........... também alimenta o Google (JSON-LD)
+    8  Avise-me ............ e-mail de quem quer saber do lançamento
+    9  Rodapé .............. redes, links legais e os 7 idiomas
+  ============================================================================
+-->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SameSTORY — Leggi storie con tuo figlio, vicini o a distanza</title>
+<meta name="description" content="Leggi ad alta voce e tuo figlio segue le illustrazioni: vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, nello stesso momento, a qualsiasi distanza.">
+<link rel="canonical" href="https://samestoryapp.com/it/">
+<!-- As 7 versões desta página se apontam umas às outras: assim o Google
+     mostra a versão certa para quem busca em cada idioma. -->
+<link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/">
+<link rel="alternate" hreflang="en" href="https://samestoryapp.com/en/">
+<link rel="alternate" hreflang="es" href="https://samestoryapp.com/es/">
+<link rel="alternate" hreflang="it" href="https://samestoryapp.com/it/">
+<link rel="alternate" hreflang="de" href="https://samestoryapp.com/de/">
+<link rel="alternate" hreflang="fr" href="https://samestoryapp.com/fr/">
+<link rel="alternate" hreflang="nl" href="https://samestoryapp.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/en/">
+<meta name="theme-color" content="#1A7A5E">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Prévia no WhatsApp, Instagram e afins (imagem 1200×630, ~120 KB) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://samestoryapp.com/it/">
+<meta property="og:title" content="SameSTORY — Leggere insieme, anche lontani">
+<meta property="og:description" content="Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza.">
+<meta property="og:image" content="https://samestoryapp.com/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un papà legge sul suo telefono e il figlio, a letto, segue la stessa storia sul suo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SameSTORYapp">
+<meta name="twitter:title" content="SameSTORY — Leggere insieme, anche lontani">
+<meta name="twitter:description" content="Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza.">
+<meta name="twitter:image" content="https://samestoryapp.com/og-capa.jpg">
+
+<!-- Fonte Nunito, a mesma do app -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<!-- A ilustração do topo é a primeira coisa que aparece: pedimos cedo. -->
+<link rel="preload" as="image" href="/img/heroi.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://samestoryapp.com/#organizacao",
+      "name": "SameSTORY",
+      "alternateName": "Na Mesma Estória",
+      "url": "https://samestoryapp.com/",
+      "logo": "https://samestoryapp.com/logo.png",
+      "description": "App di lettura condivisa tra un adulto e un bambino, vicini o su dispositivi diversi, in tempo reale.",
+      "email": "contact@samestoryapp.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@samestoryapp.com",
+        "availableLanguage": [
+          "Portuguese",
+          "English",
+          "Spanish"
+        ]
+      },
+      "sameAs": [
+        "https://www.instagram.com/SameSTORYapp",
+        "https://x.com/SameSTORYapp",
+        "https://www.tiktok.com/@samestoryapp_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://samestoryapp.com/it/#site",
+      "url": "https://samestoryapp.com/it/",
+      "name": "SameSTORY",
+      "inLanguage": "it",
+      "publisher": {
+        "@id": "https://samestoryapp.com/#organizacao"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "SameSTORY — Na Mesma Estória",
+      "operatingSystem": "Android",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": [
+        "pt-BR",
+        "pt-PT",
+        "en",
+        "es",
+        "it",
+        "de",
+        "fr",
+        "nl"
+      ],
+      "description": "L'adulto legge la storia ad alta voce e il bambino segue le illustrazioni: vicini sullo stesso dispositivo o sincronizzate sul suo, in tempo reale, a qualsiasi distanza.",
+      "url": "https://samestoryapp.com/it/",
+      "publisher": {
+        "@id": "https://samestoryapp.com/#organizacao"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL",
+        "description": "Tre storie gratuite. Piani di abbonamento Lua ed Estrela Cadente per il catalogo completo."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://samestoryapp.com/it/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Come funziona SameSTORY a distanza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apri la storia sul tuo telefono e giri le pagine come sempre mentre leggi ad alta voce. Il telefono del bambino ti segue e mostra l'illustrazione della stessa pagina, nello stesso istante, anche se siete in città diverse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Si può leggere insieme sullo stesso dispositivo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Vicini, basta un telefono o un tablet: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, perché l'adulto lo legga ad alta voce. Se il bambino vuole seguire sul suo dispositivo, basta collegarlo e la lettura passa da sola su entrambi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La voce viene registrata o è una narrazione automatica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Né l'una né l'altra. La voce è la tua, dal vivo. SameSTORY non usa narrazione artificiale e non registra mai l'audio della lettura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il bambino deve creare un account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Solo l'adulto responsabile ha un account. Il dispositivo del bambino viene collegato con un codice e non chiede nome, e-mail, password né alcun dato personale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "È gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tre storie complete sono gratuite, senza scadenza. Il catalogo completo è nei piani di abbonamento Lua ed Estrela Cadente, che l'adulto può annullare quando vuole da Google Play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa sono le storie in movimento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sono storie in cui le illustrazioni si muovono dolcemente sul dispositivo del bambino, invece di restare ferme. Il movimento è sempre muto: l'unica voce della lettura resta la tua, dal vivo. Fa parte del piano Estrela Cadente, e le tre storie gratuite hanno già il movimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In quali lingue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Per ora i menu dell'app sono in portoghese, inglese e spagnolo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Va bene per nonni, genitori separati o chi viaggia per lavoro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. SameSTORY è nata proprio per queste situazioni: qualsiasi adulto che voglia bene a un bambino e sia lontano da lui all'ora della nanna."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ---------- Cores da marca (CLAUDE.md §5) ---------- */
+:root {
+  --verde-pai:#1A7A5E; --azul-filho:#2A6DB5; --coral:#E8604C; --dourado:#D4A340;
+  --menta:#4ECBA1; --bege:#FAF4EE; --azul-noite:#0D1B2A;
+  --ceu-topo:#1B2D4F; --texto:#1B2D4F; --texto-suave:#6F6253; --borda:#E8DDD2;
+  --largura-max:1080px; --raio:18px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+html, body { overflow-x:hidden; max-width:100%; }   /* nada empurra a página para o lado */
+img, video { max-width:100%; height:auto; display:block; }
+body { font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bege); color:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; }
+.faixa { padding:72px 24px; }
+.interno { max-width:var(--largura-max); margin:0 auto; }
+/* clamp(mínimo, ideal, máximo): o tamanho acompanha a tela, sem pixel fixo */
+h1 { font-size:clamp(30px,6vw,50px); font-weight:900; line-height:1.12; letter-spacing:-0.02em; }
+h2 { font-size:clamp(24px,4vw,34px); font-weight:900; line-height:1.2; margin-bottom:12px; }
+h3 { font-size:19px; font-weight:800; margin-bottom:6px; }
+p  { font-size:clamp(15px,2vw,17px); }
+.sobrancelha { font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--verde-pai); margin-bottom:10px; }
+
+/* ---------- Faixa de idiomas (igual à das políticas) ---------- */
+/* Sem pontinhos entre os nomes: assim a quebra de linha no celular não
+   deixa um "·" solto no começo da linha de baixo. */
+.langbar { background:#fff; border-bottom:1px solid var(--borda); padding:8px 12px;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:2px 16px; font-size:14px; font-weight:700; }
+.langbar a { text-decoration:none; color:var(--texto-suave); padding:6px 2px; }
+.langbar a.atual { color:var(--verde-pai); text-decoration:underline; }
+
+/* ---------- Botões (cantos e sombra iguais aos do app) ---------- */
+.botao { display:inline-block; background:var(--verde-pai); color:#fff; padding:16px 28px;
+  border-radius:14px; text-decoration:none; font-size:17px; font-weight:800; min-height:48px;
+  box-shadow:0 4px 16px rgba(26,122,94,.28); transition:transform .15s ease, box-shadow .15s ease; }
+.botao:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(26,122,94,.34); }
+.botao-secundario { background:transparent; color:var(--verde-pai); box-shadow:none; border:2px solid var(--verde-pai); }
+.botao-secundario:hover { background:rgba(26,122,94,.07); transform:none; box-shadow:none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--coral); outline-offset:3px; border-radius:6px; }
+
+/* ---------- Herói ---------- */
+.heroi { background:radial-gradient(900px 420px at 75% 30%, rgba(42,109,181,.10), transparent 70%),
+  radial-gradient(800px 380px at 10% 0%, rgba(26,122,94,.10), transparent 65%), var(--bege);
+  padding-top:48px; padding-bottom:56px; border-bottom:1px solid var(--borda); }
+.heroi-grade { display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:center; }
+.marca-topo { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.marca-topo img { width:52px; height:52px; border-radius:14px; box-shadow:0 3px 10px rgba(13,27,42,.15); }
+.marca-topo span { font-weight:900; font-size:21px; }
+.heroi p.chamada { font-size:clamp(16px,2.4vw,20px); color:var(--texto-suave); margin:18px 0 28px; max-width:32ch; }
+.acoes { display:flex; flex-wrap:wrap; gap:12px; }
+.nota-loja { font-size:13.5px; color:var(--texto-suave); margin-top:14px; }
+.heroi-arte img { width:100%; filter:drop-shadow(0 18px 30px rgba(13,27,42,.14)); }
+
+/* ---------- Cartões ---------- */
+.grade-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:32px; }
+.grade-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:32px; }
+.cartao { background:#fff; border:1px solid var(--borda); border-radius:var(--raio); padding:24px 22px; }
+.cartao p { color:var(--texto-suave); font-size:15px; }
+.passo { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.passo-arte { aspect-ratio:4/3; background:linear-gradient(180deg,#fff,var(--bege)); display:flex;
+  align-items:center; justify-content:center; overflow:hidden; }
+.passo-arte img { width:100%; height:100%; object-fit:cover; }
+.passo-arte img.contida { object-fit:contain; padding:14px; }
+.passo-texto { padding:20px 22px 24px; }
+/* Rótulo "📱 Um aparelho" / "📱📱 Dois aparelhos" em cima de cada forma */
+.forma-rotulo { display:inline-block; font-size:12.5px; font-weight:800; color:var(--verde-pai);
+  background:rgba(26,122,94,.10); padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+.como-nota { margin-top:22px; text-align:center; color:var(--texto-suave); font-weight:700; }
+.passo-num { width:32px; height:32px; border-radius:50%; background:var(--verde-pai); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; margin-bottom:12px; }
+
+/* ---------- Em movimento (faixa da noite, como a tela do filho) ---------- */
+.faixa-noite { background:radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 78% 12%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 88% 70%, #ffffffaa 50%, transparent 51%),
+  radial-gradient(1px 1px at 35% 85%, #ffffffaa 50%, transparent 51%),
+  linear-gradient(180deg, var(--ceu-topo), var(--azul-noite)); color:#fff; }
+.faixa-noite .sobrancelha { color:var(--menta); }
+.faixa-noite h2 { color:#fff; }
+.mov-grade { display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center; }
+.mov-lista { list-style:none; margin-top:20px; }
+.mov-lista li { padding-left:26px; position:relative; margin-bottom:12px; font-size:15.5px; color:rgba(255,255,255,.8); }
+.mov-lista li::before { content:''; position:absolute; left:0; top:9px; width:8px; height:8px; border-radius:50%; background:var(--menta); }
+.mov-nota { margin-top:20px; font-size:14px; color:rgba(255,255,255,.62); max-width:46ch; }
+.mov-demo { display:flex; gap:16px; justify-content:center; }
+.quadro { flex:1; max-width:240px; }
+.quadro-caixa { position:relative; aspect-ratio:1/1; border-radius:16px; overflow:hidden;
+  border:2px solid rgba(255,255,255,.18); background:#16263f; }
+.quadro-caixa img, .quadro-caixa video { width:100%; height:100%; object-fit:cover; }
+.quadro-vivo .quadro-caixa { border-color:var(--azul-filho); box-shadow:0 0 0 4px rgba(42,109,181,.25); }
+.quadro figcaption { text-align:center; margin-top:10px; font-size:12.5px; font-weight:800;
+  letter-spacing:.04em; color:rgba(255,255,255,.6); text-transform:uppercase; }
+.quadro-vivo figcaption { color:var(--menta); }
+
+/* ---------- Selos (iguais aos da Biblioteca do app) ---------- */
+.selos { position:absolute; top:8px; left:8px; display:flex; flex-wrap:wrap; gap:4px; }
+.selo { font-size:11px; font-weight:800; letter-spacing:.02em; color:#fff; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+.selo-gratis { background:var(--verde-pai); }
+.selo-mov { background:var(--azul-filho); }
+
+/* ---------- Estórias: uma fileira por personagem ---------- */
+.serie { margin-top:38px; }
+.serie-topo { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+.retrato { width:68px; height:68px; flex-shrink:0; object-fit:cover; background:#fff;
+  border:3px solid #fff; box-shadow:0 0 0 2px var(--borda); border-radius:50%; }
+.serie-topo h3 { margin:0; }
+.serie-topo p { font-size:14.5px; color:var(--texto-suave); }
+/* A fileira rola para o lado com o dedo, e "encaixa" em cada capa. */
+.fileira { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px;
+  scrollbar-width:thin; }
+.capa-card { flex:0 0 clamp(138px,38vw,168px); scroll-snap-align:start; text-decoration:none; color:var(--texto); }
+.capa-img { position:relative; display:block; border-radius:16px; overflow:hidden; aspect-ratio:1/1;
+  box-shadow:0 6px 18px rgba(13,27,42,.12); background:#eee; transition:transform .15s ease; }
+.capa-img img { width:100%; height:100%; object-fit:cover; }
+.capa-card:hover .capa-img { transform:translateY(-3px); }
+.capa-card strong { display:block; font-size:14.5px; font-weight:800; line-height:1.25; margin-top:8px; }
+.capa-card small { color:var(--texto-suave); font-size:12.5px; }
+
+/* ---------- Perguntas ---------- */
+.faq { margin-top:28px; }
+.faq details { border-bottom:1px solid var(--borda); padding:18px 0; }
+.faq summary { font-weight:800; font-size:17px; cursor:pointer; list-style:none; display:flex;
+  justify-content:space-between; align-items:center; gap:16px; min-height:48px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:'+'; color:var(--verde-pai); font-size:24px; font-weight:900; }
+.faq details[open] summary::after { content:'−'; }
+.faq details p { margin-top:10px; color:var(--texto-suave); max-width:68ch; }
+
+/* ---------- Avise-me ---------- */
+.avisar { text-align:center; background:#fff; border-top:1px solid var(--borda); }
+/* A turma de personagens, lado a lado, em cima do convite */
+.turma { display:flex; justify-content:center; margin-bottom:18px; }
+.turma img { width:clamp(54px,14vw,76px); height:clamp(54px,14vw,76px); object-fit:cover;
+  border-radius:50%; background:#fff; border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(13,27,42,.12); margin-left:-10px; }
+.turma img:first-child { margin-left:0; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background:var(--azul-noite); color:rgba(255,255,255,.66); padding:54px 24px 34px; }
+.rodape a { color:rgba(255,255,255,.85); text-decoration:none; }
+.rodape a:hover { color:#fff; text-decoration:underline; }
+.rodape-grade { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; }
+.rodape h4 { color:#fff; font-size:14px; font-weight:800; margin-bottom:12px; letter-spacing:.04em; text-transform:uppercase; }
+.rodape ul { list-style:none; }
+.rodape li { margin-bottom:8px; font-size:14.5px; }
+.rodape .marca { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.rodape .marca img { width:40px; height:40px; border-radius:11px; }
+.sociais { display:flex; gap:10px; margin-top:16px; }
+.sociais a { width:48px; height:48px; border-radius:12px; background:rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center; }
+.sociais a:hover { background:var(--verde-pai); }
+.sociais svg { width:20px; height:20px; fill:#fff; }
+.creditos { margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.10); font-size:13px; }
+
+/* ---------- Celular: tudo em uma coluna ---------- */
+@media (max-width:860px) {
+  .faixa { padding:48px 20px; }
+  .heroi-grade, .grade-3, .grade-2, .mov-grade { grid-template-columns:1fr; }
+  .heroi-arte { order:-1; }            /* no celular, a ilustração vem primeiro */
+  .heroi p.chamada { max-width:none; }
+  .acoes .botao { width:100%; text-align:center; }
+  .rodape-grade { grid-template-columns:1fr 1fr; }
+  .rodape-grade > div:first-child { grid-column:1 / -1; }
+  h1, h2 { overflow-wrap:break-word; }
+}
+/* Em celular não existe "passar o mouse": o efeito ficaria grudado no toque. */
+@media (hover:none) {
+  .botao:hover { transform:none; box-shadow:0 4px 16px rgba(26,122,94,.28); }
+  .capa-card:hover .capa-img { transform:none; }
+  .sociais a:hover { background:rgba(255,255,255,.08); }
+}
+/* Quem pediu "reduzir movimento" no aparelho não vê animação nem vídeo rodando. */
+@media (prefers-reduced-motion:reduce) {
+  * { animation:none !important; transition:none !important; }
+  html { scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="langbar" aria-label="Lingua">
+  <a href="/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <a href="/en/" hreflang="en" lang="en">English</a>
+  <a href="/es/" hreflang="es" lang="es">Español</a>
+  <a href="/it/" hreflang="it" lang="it" class="atual" aria-current="page">Italiano</a>
+  <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+  <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+  <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+</nav>
+
+<!-- ===================== HERÓI ===================== -->
+<header class="faixa heroi">
+  <div class="interno heroi-grade">
+    <div>
+      <div class="marca-topo">
+        <img src="/img/icone.webp" alt="" width="128" height="128">
+        <span>SameSTORY</span>
+      </div>
+      <h1>Leggi storie con tuo figlio, fianco a fianco o anche da lontano.</h1>
+      <p class="chamada">Tu leggi ad alta voce e lui segue le illustrazioni. Vicini vicini, su un solo dispositivo — oppure ognuno sul suo, alla stessa pagina, nello stesso istante, a qualsiasi distanza.</p>
+      <div class="acoes">
+        <!-- Antes do lançamento: "Avise-me". No dia da publicação na Play,
+             trocar este botão pelo link da loja (no gerar_home.py). -->
+        <a class="botao" href="#avisar">Avvisami al lancio</a>
+        <a class="botao botao-secundario" href="#como-funciona">Scopri come funziona</a>
+      </div>
+      <p class="nota-loja">Android · 3 storie gratuite · il bambino non crea un account</p>
+    </div>
+    <div class="heroi-arte">
+      <img src="/img/heroi.webp" alt="Un papà legge una storia sul telefono e il figlio segue le illustrazioni sul suo" width="1000" height="659" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="faixa" id="como-funciona" style="background:#fff; border-bottom:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">Come funziona</p>
+    <h2>Due modi di leggere insieme.</h2>
+    <div class="grade-2">
+      <div class="cartao passo">
+        <div class="passo-arte"><img src="/img/forma-juntos.webp" alt="Papà e figlio abbracciati che leggono sullo stesso telefono" class="contida" width="600" height="400" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="forma-rotulo">📱 Un dispositivo</span>
+          <h3>Vicini</h3>
+          <p>Sullo stesso telefono o tablet, stretti stretti: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, da leggere ad alta voce. Niente da collegare: si apre e si legge.</p>
+        </div>
+      </div>
+      <div class="cartao passo">
+        <div class="passo-arte"><img src="/img/passo-parear.webp" alt="Papà e figlio, ognuno con un telefono, collegati" class="contida" width="640" height="427" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="forma-rotulo">📱📱 Due dispositivi</span>
+          <h3>A distanza</h3>
+          <p>Un codice di 6 caratteri o un QR collega il telefono o il tablet del bambino al tuo account, una volta sola. Ogni pagina che giri appare subito dall'altra parte, con la tua voce dal vivo — tramite l'app o al telefono.</p>
+        </div>
+      </div>
+    </div>
+    <p class="como-nota">Avete iniziato vicini e poi il bambino ha preso il suo tablet? La lettura passa da sola su entrambi i dispositivi, alla stessa pagina.</p>
+  </div>
+</section>
+
+<!-- ===================== EM MOVIMENTO =====================
+     Regra de posicionamento: o movimento é o SEGUNDO argumento, nunca o
+     primeiro. O título amarra movimento + a voz do adulto numa frase só. -->
+<section class="faixa faixa-noite" id="movimento">
+  <div class="interno mov-grade">
+    <div>
+      <p class="sobrancelha">✨ In motion</p>
+      <h2>Le illustrazioni prendono vita — e la voce resta la tua.</h2>
+      <p style="color:rgba(255,255,255,.78); margin-top:12px">Nelle storie segnate con ✨, l'illustrazione non resta ferma ad aspettare. Respira: la telecamera si avvicina piano, la scena si apre. Il bambino la segue dall'altra parte come un piccolo film — solo che a raccontarla sei tu, dal vivo.</p>
+      <ul class="mov-lista">
+        <li>Il movimento è <strong>sempre muto</strong>. Nessuna narrazione artificiale entra nella tua lettura.</li>
+        <li>Sei sempre tu a guidare: la scena va avanti solo quando giri pagina.</li>
+        <li>Se la connessione è debole, la storia passa da sola alla versione ferma e la lettura non si blocca.</li>
+      </ul>
+      <p class="mov-nota">Il movimento fa parte del piano Estrela Cadente. Le tre storie gratuite lo includono già.</p>
+    </div>
+    <div class="mov-demo" role="img" aria-label="Copertina di Bebè Luca 01, ferma e in movimento">
+      <figure class="quadro">
+        <div class="quadro-caixa"><img src="/img/movimento-classico.webp" alt="" width="560" height="560" loading="lazy"></div>
+        <figcaption>Classico</figcaption>
+      </figure>
+      <figure class="quadro quadro-vivo">
+        <div class="quadro-caixa">
+          <!-- O vídeo de capa da Bebê Luca 01: mudo, em laço, só começa
+               quando aparece na tela (ver o script no fim da página). -->
+          <video id="video-mov" muted loop playsinline preload="none" poster="/img/movimento-classico.webp"
+                 src="/e/bebe_luca_zumbi_do_bem_01/cover.mp4" aria-hidden="true"></video>
+          <span class="selos"><span class="selo selo-mov">✨ In motion</span></span>
+        </div>
+        <figcaption>In motion</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARA QUEM É ===================== -->
+<section class="faixa">
+  <div class="interno">
+    <p class="sobrancelha">Per chi è</p>
+    <h2>Fatto per chi vuole bene a un bambino — vicino o lontano all'ora della nanna.</h2>
+    <div class="grade-2">
+      <div class="cartao"><h3>Vicini vicini all'ora della nanna</h3><p>Sullo stesso telefono, abbracciati nel letto: l'illustrazione riempie lo schermo e il testo sta sotto, così leggi senza sciogliere l'abbraccio.</p></div>
+      <div class="cartao"><h3>Stessa casa, stanze diverse</h3><p>Tu sul divano, lui già a letto: ognuno sul suo dispositivo, la stessa storia, la tua voce che arriva con la chiamata dell'app.</p></div>
+      <div class="cartao"><h3>Chi viaggia per lavoro</h3><p>Sei in un'altra città, in una camera d'albergo, ed è arrivata l'ora della nanna. La lettura della sera avviene lo stesso.</p></div>
+      <div class="cartao"><h3>Nonni che vivono lontano</h3><p>La nonna legge, il nipote vede le illustrazioni. Senza tenere il telefono puntato sul libro, senza videochiamate traballanti.</p></div>
+      <div class="cartao"><h3>Genitori separati</h3><p>Nelle sere in cui il bambino è nell'altra casa, la lettura resta un vostro rituale — non un'assenza.</p></div>
+      <div class="cartao"><h3>Famiglia in un altro paese</h3><p>Le storie si possono leggere in 8 lingue. L'adulto sceglie la lingua della lettura e il bambino segue le stesse illustrazioni.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESTÓRIAS =====================
+     Liga a página principal às 25 páginas /e/<id> (bom para o Google) e
+     mostra as capas reais, como a Biblioteca do app. -->
+<section class="faixa" id="estorias" style="background:#fff; border-top:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">Storie</p>
+    <h2>Personaggi originali, scritti e illustrati per questa app.</h2>
+    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Niente contenuti generici: ogni personaggio è nato qui. Tocca una copertina per vedere la storia.</p>
+    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/bebe_luca.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>Bebè Luca, lo Zombi Buono</h3>
+          <p>Un piccolo zombi non proprio dolce che vuole solo fare del bene, a volte.</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="Storie di Bebè Luca, lo Zombi Buono">
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_01/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Gratis</span><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca, lo Zombi Buono</strong>
+          <small>Parte 1</small>
+        </a>
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_02_no_parquinho/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_02_no_parquinho.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca al parco giochi</strong>
+          <small>Parte 2</small>
+        </a>
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_03_e_o_gigante_arruaceiro/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_03_e_o_gigante_arruaceiro.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca e il gigante scalmanato</strong>
+          <small>Parte 3</small>
+        </a>
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_04_vai_acampar/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_04_vai_acampar.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca va in campeggio</strong>
+          <small>Parte 4</small>
+        </a>
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_05_chale_campo/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_05_chale_campo.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca nella casa di campagna</strong>
+          <small>Parte 5</small>
+        </a>
+        <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_06_festival_rock/">
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_06_festival_rock.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Bebè Luca al festival rock</strong>
+          <small>Parte 6</small>
+        </a>
+      </div>
+    </div>
+    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/veloz.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>Veloce, la tartaruga svelta</h3>
+          <p>La tartaruga che ha scoperto la sua velocità.</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="Storie di Veloce, la tartaruga svelta">
+        <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_01/">
+          <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Gratis</span><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Veloce, la tartaruga svelta</strong>
+          <small>Parte 1</small>
+        </a>
+        <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/">
+          <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_02_e_a_raposa.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Veloce e la volpe</strong>
+          <small>Parte 2</small>
+        </a>
+        <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_03_e_o_bolo_furtado/">
+          <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_03_e_o_bolo_furtado.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Veloce e la torta rubata</strong>
+          <small>Parte 3</small>
+        </a>
+        <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_04_e_o_salvamento/">
+          <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_04_e_o_salvamento.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Veloce e il salvataggio</strong>
+          <small>Parte 4</small>
+        </a>
+        <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/">
+          <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Veloce e la scatola magica</strong>
+          <small>Parte 5</small>
+        </a>
+      </div>
+    </div>
+    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/fernando_o_lobisomem_vegano.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>Fernando, il lupo mannaro vegano</h3>
+          <p>Un lupo mannaro appassionato di barbabietole e di natura.</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="Storie di Fernando, il lupo mannaro vegano">
+        <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_01/">
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Gratis</span><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Fernando, il lupo mannaro vegano</strong>
+          <small>Parte 1</small>
+        </a>
+        <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/">
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Fernando e il piano del bene</strong>
+          <small>Parte 2</small>
+        </a>
+        <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_03_e_o_fast_food/">
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_03_e_o_fast_food.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Fernando e il fast food</strong>
+          <small>Parte 3</small>
+        </a>
+        <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_04_e_o_desafio/">
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_04_e_o_desafio.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Fernando e la sfida</strong>
+          <small>Parte 4</small>
+        </a>
+        <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_05_e_o_resgate/">
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_05_e_o_resgate.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Fernando e il salvataggio</strong>
+          <small>Parte 5</small>
+        </a>
+      </div>
+    </div>
+    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/dudu.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>Dudù, il bastian contrario</h3>
+          <p>Il bambino che dice no a tutto… finché non scopre il sì.</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="Storie di Dudù, il bastian contrario">
+        <a class="capa-card" href="/e/dudu_o_menino_do_contra_01/">
+          <span class="capa-img"><img src="/img/capas/dudu_o_menino_do_contra_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Dudù, il bastian contrario</strong>
+          <small>Parte 1</small>
+        </a>
+        <a class="capa-card" href="/e/dudu_02_nao_gosta_escovar_os_dentes/">
+          <span class="capa-img"><img src="/img/capas/dudu_02_nao_gosta_escovar_os_dentes.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Dudù non vuole lavarsi i denti</strong>
+          <small>Parte 2</small>
+        </a>
+        <a class="capa-card" href="/e/dudu_03_vai_ao_supermercado/">
+          <span class="capa-img"><img src="/img/capas/dudu_03_vai_ao_supermercado.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <strong>Dudù all’ipermercato</strong>
+          <small>Parte 3</small>
+        </a>
+        <a class="capa-card" href="/e/dudu_04_e_as_ferramentas/">
+          <span class="capa-img"><img src="/img/capas/dudu_04_e_as_ferramentas.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <strong>Dudù e gli attrezzi</strong>
+          <small>Parte 4</small>
+        </a>
+        <a class="capa-card" href="/e/dudu_05_e_o_dia_chuvoso/">
+          <span class="capa-img"><img src="/img/capas/dudu_05_e_o_dia_chuvoso.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <strong>Dudù e la giornata di pioggia</strong>
+          <small>Parte 5</small>
+        </a>
+        <a class="capa-card" href="/e/dudu_06_vai_ao_medico/">
+          <span class="capa-img"><img src="/img/capas/dudu_06_vai_ao_medico.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <strong>Dudù va dal dottore</strong>
+          <small>Parte 6</small>
+        </a>
+      </div>
+    </div>
+    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/homem_catenga.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>L&#x27;Uomo Lucertola</h3>
+          <p>L&#x27;eroe dell&#x27;entroterra di Alagoas, in Brasile.</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="Storie di L&#x27;Uomo Lucertola">
+        <a class="capa-card" href="/e/homem_catenga_01/">
+          <span class="capa-img"><img src="/img/capas/homem_catenga_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>L&#x27;origine dell&#x27;Uomo Lucertola</strong>
+          <small>Parte 1</small>
+        </a>
+        <a class="capa-card" href="/e/homem_catenga_02_vespatron/">
+          <span class="capa-img"><img src="/img/capas/homem_catenga_02_vespatron.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>L&#x27;Uomo Lucertola e VespaTRON</strong>
+          <small>Parte 2</small>
+        </a>
+        <a class="capa-card" href="/e/homem_catenga_03_escorpeao/">
+          <span class="capa-img"><img src="/img/capas/homem_catenga_03_escorpeao.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-mov">✨ In motion</span></span></span>
+          <strong>Uomo Lucertola e lo ScorPEONE</strong>
+          <small>Parte 3</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PERGUNTAS =====================
+     O texto daqui é o MESMO do JSON-LD do <head> (o script gera os dois
+     da mesma fonte, então nunca divergem). -->
+<section class="faixa" id="perguntas" style="border-top:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">Domande frequenti</p>
+    <h2>Cosa chiedono le persone prima di scaricarla.</h2>
+    <div class="faq">
+      <details open>
+        <summary>Come funziona SameSTORY a distanza?</summary>
+        <p>Apri la storia sul tuo telefono e giri le pagine come sempre mentre leggi ad alta voce. Il telefono del bambino ti segue e mostra l&#x27;illustrazione della stessa pagina, nello stesso istante, anche se siete in città diverse.</p>
+      </details>
+      <details>
+        <summary>Si può leggere insieme sullo stesso dispositivo?</summary>
+        <p>Sì. Vicini, basta un telefono o un tablet: l&#x27;illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, perché l&#x27;adulto lo legga ad alta voce. Se il bambino vuole seguire sul suo dispositivo, basta collegarlo e la lettura passa da sola su entrambi.</p>
+      </details>
+      <details>
+        <summary>La voce viene registrata o è una narrazione automatica?</summary>
+        <p>Né l&#x27;una né l&#x27;altra. La voce è la tua, dal vivo. SameSTORY non usa narrazione artificiale e non registra mai l&#x27;audio della lettura.</p>
+      </details>
+      <details>
+        <summary>Il bambino deve creare un account?</summary>
+        <p>No. Solo l&#x27;adulto responsabile ha un account. Il dispositivo del bambino viene collegato con un codice e non chiede nome, e-mail, password né alcun dato personale.</p>
+      </details>
+      <details>
+        <summary>È gratis?</summary>
+        <p>Tre storie complete sono gratuite, senza scadenza. Il catalogo completo è nei piani di abbonamento Lua ed Estrela Cadente, che l&#x27;adulto può annullare quando vuole da Google Play.</p>
+      </details>
+      <details>
+        <summary>Cosa sono le storie in movimento?</summary>
+        <p>Sono storie in cui le illustrazioni si muovono dolcemente sul dispositivo del bambino, invece di restare ferme. Il movimento è sempre muto: l&#x27;unica voce della lettura resta la tua, dal vivo. Fa parte del piano Estrela Cadente, e le tre storie gratuite hanno già il movimento.</p>
+      </details>
+      <details>
+        <summary>In quali lingue?</summary>
+        <p>Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Per ora i menu dell&#x27;app sono in portoghese, inglese e spagnolo.</p>
+      </details>
+      <details>
+        <summary>Va bene per nonni, genitori separati o chi viaggia per lavoro?</summary>
+        <p>Sì. SameSTORY è nata proprio per queste situazioni: qualsiasi adulto che voglia bene a un bambino e sia lontano da lui all&#x27;ora della nanna.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVISE-ME =====================
+     Um link "mailto" abre o e-mail do visitante já preenchido. O endereço
+     fica escrito embaixo para quem não tem programa de e-mail. -->
+<section class="faixa avisar" id="avisar">
+  <div class="interno" style="max-width:640px">
+    <div class="turma" aria-hidden="true">
+      <img src="/img/personagens/bebe_luca.webp" alt="" width="240" height="240" loading="lazy">
+      <img src="/img/personagens/veloz.webp" alt="" width="240" height="240" loading="lazy">
+      <img src="/img/personagens/fernando_o_lobisomem_vegano.webp" alt="" width="240" height="240" loading="lazy">
+      <img src="/img/personagens/dudu.webp" alt="" width="240" height="240" loading="lazy">
+      <img src="/img/personagens/homem_catenga.webp" alt="" width="240" height="240" loading="lazy">
+    </div>
+    <h2>L'app sta arrivando.</h2>
+    <p style="color:var(--texto-suave); margin:14px 0 26px">Lasciaci la tua e-mail e ti avvisiamo appena sarà disponibile. Niente spam, niente pubblicità.</p>
+    <a class="botao" href="mailto:contact@samestoryapp.com?subject=Avvisatemi%20al%20lancio&amp;body=Ciao%21%20Avvisatemi%20quando%20SameSTORY%20sar%C3%A0%20disponibile.">Voglio essere avvisato</a>
+    <p style="color:var(--texto-suave); font-size:14px; margin-top:16px">
+      Oppure scrivi direttamente a <a href="mailto:contact@samestoryapp.com" style="color:var(--verde-pai); font-weight:800">contact@samestoryapp.com</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="interno">
+    <div class="rodape-grade">
+      <div>
+        <div class="marca"><img src="/img/icone.webp" alt="" width="128" height="128"><strong style="color:#fff; font-size:18px">SameSTORY</strong></div>
+        <p style="font-size:14.5px; max-width:34ch">Leggere insieme, anche lontani. Un progetto indipendente, fatto da un papà.</p>
+        <div class="sociais">
+          <a href="https://www.instagram.com/SameSTORYapp" rel="me noopener" target="_blank" aria-label="SameSTORY su Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 100 8.32 4.16 4.16 0 000-8.32zm0 6.86a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.3-7.02a.97.97 0 11-1.94 0 .97.97 0 011.94 0z"/></svg>
+          </a>
+          <a href="https://x.com/SameSTORYapp" rel="me noopener" target="_blank" aria-label="SameSTORY su X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.22-6.82-5.96 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.02 4.13H5.06z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@samestoryapp_" rel="me noopener" target="_blank" aria-label="SameSTORY su TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.2v12.9a2.6 2.6 0 11-1.87-2.5V10.1a5.77 5.77 0 105.07 5.73V9.4a7.42 7.42 0 004.33 1.39V7.6a4.3 4.3 0 01-3.27-1.78z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>L'app</h4>
+        <ul>
+          <li><a href="#como-funciona">Come funziona</a></li>
+          <li><a href="#movimento">Storie in movimento</a></li>
+          <li><a href="#estorias">Storie</a></li>
+          <li><a href="#perguntas">Domande frequenti</a></li>
+          <li><a href="/chi-siamo.html">Chi siamo</a></li>
+          <li><a href="mailto:contact@samestoryapp.com">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Note legali</h4>
+        <ul>
+          <li><a href="/informativa-privacy.html">Privacy</a></li>
+          <li><a href="/termini.html">Termini di utilizzo</a></li>
+          <li><a href="/elimina-account.html">Elimina account</a></li>
+          <li><a href="/privacy-bambini.html">Bambini e dati</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Lingue</h4>
+        <ul>
+          <li><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="creditos">© <span id="ano">2026</span> SameSTORY · Na Mesma Estória. Marchio con domanda di registrazione presso l'INPI brasiliano.</div>
+  </div>
+</footer>
+
+<script>
+// 1) O ano do rodapé se atualiza sozinho.
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// 2) O vídeo do "Em movimento" só baixa e roda quando aparece na tela,
+//    e nunca para quem pediu "reduzir movimento" no aparelho.
+(function () {
+  var video = document.getElementById('video-mov');
+  if (!video) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) { video.play().catch(function(){}); return; }
+  new IntersectionObserver(function (itens) {
+    itens.forEach(function (item) {
+      if (item.isIntersecting) video.play().catch(function(){});
+      else video.pause();
+    });
+  }, { threshold: 0.35 }).observe(video);
+})();
+</script>
+</body>
+</html>

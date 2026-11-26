@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dudu não quer escovar os dentes · Na Mesma Estória</title>
-<meta name="description" content="Dudu acha que escovar os dentes é perda de tempo — até a noite em que sua boca vira um canteiro de obras.">
+<meta name="description" content="Dudu acha que escovar os dentes é perda de tempo, até a noite em que sua boca vira um canteiro de obras.">
 
 <!-- Estas 4 linhas "og:" controlam a PRÉVIA que aparece quando alguém
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
 <meta property="og:title" content="Dudu não quer escovar os dentes · Na Mesma Estória">
-<meta property="og:description" content="Dudu acha que escovar os dentes é perda de tempo — até a noite em que sua boca vira um canteiro de obras.">
+<meta property="og:description" content="Dudu acha que escovar os dentes é perda de tempo, até a noite em que sua boca vira um canteiro de obras.">
 <meta property="og:image" content="https://samestoryapp.com/e/dudu_02_nao_gosta_escovar_os_dentes/cover.webp">
 <meta property="og:type" content="website">
 
@@ -23,7 +23,7 @@
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
   --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
-  --dourado:#D4A340;     /* selo premium */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -72,11 +72,14 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-.selo-premium{
-  display:none;   /* "inline-block" se premium, "none" se free */
-  background:var(--dourado);color:#fff;font-size:.72rem;font-weight:800;
-  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
-}
+/* Selos iguais aos da Biblioteca do app (D-SITE-3):
+   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
+   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{display:none;background:var(--verde-pai)}
+.selo-mov{display:inline-block;background:#2A6DB5}
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -107,7 +110,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <span class="selo-premium">PREMIUM</span>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -115,7 +118,7 @@ footer a{color:var(--azul-noite)}
   </div>
 </div>
 
-<footer><a id="ui-politica" href=""></a></footer>
+<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
 
 <script>
 /* ============================================================
@@ -127,7 +130,7 @@ footer a{color:var(--azul-noite)}
    ============================================================ */
 
 // Todos os textos, já embutidos na página pelo script Python:
-const DADOS = {"pt": {"titulo": "Dudu não quer escovar os dentes", "descricao": "Por mais que os pais insistam, Dudu sempre dá um jeito de fugir da escova de dentes.\nMas, no fim da semana, um sonho assustador com bichinhos operários transforma sua boca num canteiro de obras.\nUma história divertida sobre por que cuidar dos dentes faz toda a diferença.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "Dudu Doesn't Want to Brush His Teeth", "descricao": "No matter how much his parents insist, Dudu always finds a way to dodge his toothbrush.\nBut at the end of the week, a scary dream with tiny worker-critters turns his mouth into a construction site.\nA fun story about why taking care of your teeth makes all the difference.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "Dudu no quiere cepillarse los dientes", "descricao": "Por más que sus padres insistan, Dudu siempre encuentra la manera de escaparse del cepillo de dientes.\nPero, al final de la semana, un sueño aterrador con bichitos obreros convierte su boca en una obra en construcción.\nUna historia divertida sobre por qué cuidar los dientes lo cambia todo.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "Dudu non vuole lavarsi i denti", "descricao": "Per quanto i genitori insistano, Dudu trova sempre il modo di sfuggire allo spazzolino.\nMa, alla fine della settimana, un sogno spaventoso con bestioline operaie trasforma la sua bocca in un cantiere.\nUna storia divertente sul perché prendersi cura dei denti fa tutta la differenza.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Dudu will sich nicht die Zähne putzen", "descricao": "Wie sehr seine Eltern auch drängen, Dudu findet immer einen Weg, der Zahnbürste zu entkommen.\nDoch am Ende der Woche verwandelt ein unheimlicher Traum mit kleinen Bauarbeiter-Wesen seinen Mund in eine Baustelle.\nEine lustige Geschichte darüber, warum Zahnpflege den ganzen Unterschied macht.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "Dudu ne veut pas se brosser les dents", "descricao": "Ses parents ont beau insister, Dudu trouve toujours le moyen d'échapper à sa brosse à dents.\nMais à la fin de la semaine, un rêve effrayant peuplé de petites bestioles ouvrières transforme sa bouche en chantier.\nUne histoire amusante sur l'importance de prendre soin de ses dents.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Dudu wil zijn tanden niet poetsen", "descricao": "Hoe zijn ouders ook aandringen, Dudu vindt altijd een manier om zijn tandenborstel te ontwijken.\nMaar aan het eind van de week verandert een enge droom met kleine werkbeestjes zijn mond in een bouwplaats.\nEen grappig verhaal over waarom goed voor je tanden zorgen het verschil maakt.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+const DADOS = {"pt": {"titulo": "Dudu não quer escovar os dentes", "descricao": "Escovar os dentes para quê? Dudu sempre tem uma resposta pronta.\nEle engana os pais a semana inteira com uma lavadinha na boca…\naté que uma turma de bichinhos operários resolve abrir obra nos seus dentes!", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html", "gratis": "Grátis", "movimento": "✨ Em movimento", "inicio": "Conheça o SameSTORY", "home": "/"}, "en": {"titulo": "Eddie Won’t Brush His Teeth", "descricao": "Brush my teeth? What for? Eddie always has an answer ready.\nHe fools his parents all week with a quick rinse…\nuntil a crew of tiny worker bugs starts building work in his teeth!", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html", "gratis": "Free", "movimento": "✨ In motion", "inicio": "Discover SameSTORY", "home": "/en/"}, "es": {"titulo": "Dudú no quiere lavarse los dientes", "descricao": "¿Lavarse los dientes para qué? Dudú siempre tiene una respuesta preparada.\nEngaña a sus padres toda la semana con un enjuague rápido…\n¡hasta que una cuadrilla de bichitos obreros abre una obra en sus dientes!", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html", "gratis": "Gratis", "movimento": "✨ En movimiento", "inicio": "Conoce SameSTORY", "home": "/es/"}, "it": {"titulo": "Dudù non vuole lavarsi i denti", "descricao": "Lavarsi i denti? A che pro? Dudù ha sempre una risposta pronta.\nPer tutta la settimana inganna i genitori con una sciacquata veloce…\nfinché una squadra di bestioline operaie apre un cantiere nei suoi denti!", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Scopri SameSTORY", "home": "/it/"}, "de": {"titulo": "Dudu will nicht Zähne putzen", "descricao": "Zähne putzen? Wozu? Dudu hat immer eine Antwort parat.\nDie ganze Woche trickst er seine Eltern mit kurzem Mundausspülen aus…\nbis eine Truppe Arbeiter-Tierchen in seinen Zähnen eine Baustelle eröffnet!", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html", "gratis": "Kostenlos", "movimento": "✨ In motion", "inicio": "SameSTORY entdecken", "home": "/de/"}, "fr": {"titulo": "Dudu ne veut pas se brosser les dents", "descricao": "Se brosser les dents ? Pour quoi faire ? Dudu a toujours une réponse toute prête.\nToute la semaine, il trompe ses parents avec un petit rinçage…\njusqu’à ce que des petites bestioles ouvrières ouvrent un chantier dans ses dents !", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html", "gratis": "Gratuit", "movimento": "✨ In motion", "inicio": "Découvrir SameSTORY", "home": "/fr/"}, "nl": {"titulo": "Dudu wil zijn tanden niet poetsen", "descricao": "Tanden poetsen? Waarvoor? Dudu heeft altijd een antwoord klaar.\nDe hele week houdt hij zijn ouders voor de gek met even spoelen…\ntot een ploeg werkende beestjes in zijn tanden aan de bouw begint!", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Ontdek SameSTORY", "home": "/nl/"}};
 
 // Lista de idiomas na ordem das bandeiras:
 const IDIOMAS = [{"cod": "pt", "bandeira": "🇧🇷"}, {"cod": "en", "bandeira": "🇺🇸"}, {"cod": "es", "bandeira": "🇪🇸"}, {"cod": "it", "bandeira": "🇮🇹"}, {"cod": "de", "bandeira": "🇩🇪"}, {"cod": "fr", "bandeira": "🇫🇷"}, {"cod": "nl", "bandeira": "🇳🇱"}];
@@ -150,6 +153,11 @@ function aplicarIdioma(cod){
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
+  document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-mov").textContent = d.movimento;
+  const ini = document.getElementById("ui-inicio");   // volta à página principal
+  ini.textContent = d.inicio;
+  ini.href = d.home;
   const pol = document.getElementById("ui-politica");
   pol.textContent = d.politica;
   pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma

@@ -1,0 +1,1181 @@
+# -*- coding: utf-8 -*-
+# =============================================================================
+# gerar_home.py — SameSTORY · a página principal nos 7 idiomas (D-SITE-1/2)
+#
+# O QUE ESTE SCRIPT FAZ (em palavras simples):
+#   Monta a página principal do site em 7 idiomas a partir de UM molde só.
+#   O texto de cada idioma mora no dicionário TEXTOS, mais abaixo; o desenho
+#   da página (HTML e CSS) mora no MOLDE. Mudou um texto? Mude no TEXTOS.
+#   Mudou o desenho? Mude no MOLDE e as 7 páginas mudam juntas.
+#
+#   Onde cada página vai parar:
+#       português  → index.html          (samestoryapp.com/)
+#       inglês     → en/index.html       (samestoryapp.com/en/)
+#       espanhol   → es/index.html       ... e assim por diante: it, de, fr, nl
+#
+#   As estórias (títulos e capas) vêm do catalog.json do app, no idioma de
+#   cada página. As miniaturas das capas ficam em img/capas/<id>.webp.
+#
+# COMO RODAR (no Terminal do Mac, dentro da pasta do site):
+#   python3 gerar_home.py
+#   Rode de novo sempre que: mudar um texto aqui, publicar estória nova
+#   (depois do gerar_paginas_estorias.py) ou mudar o desenho.
+#
+# REGRAS DO TEXTO (D-PLAY-6 e D-SITE-2):
+#   · sem preço e sem número de minutos;
+#   · planos pelo nome: Lua e Estrela Cadente (não se traduzem);
+#   · leitura em 8 idiomas; menus do app em 3 (pt, en, es);
+#   · "estória" no português da página; o <h1> usa "história" porque é o
+#     que as pessoas digitam no Google.
+# =============================================================================
+
+import html, json, re, urllib.parse
+from pathlib import Path
+
+SITE = Path(__file__).parent
+APP = Path.home() / "projetos" / "Same-STORY"            # projeto do app no Mac
+CATALOGO = APP / "assets" / "data" / "catalog.json"
+PASTA_ESTORIAS = APP / "assets" / "stories"
+DOMINIO = "https://samestoryapp.com"
+EMAIL = "contact@samestoryapp.com"
+
+# Ordem dos idiomas na faixa de troca (igual à das políticas).
+ORDEM = ["pt", "en", "es", "it", "de", "fr", "nl"]
+NOME_IDIOMA = {"pt": "Português", "en": "English", "es": "Español", "it": "Italiano",
+               "de": "Deutsch", "fr": "Français", "nl": "Nederlands"}
+CAMINHO = {c: ("/" if c == "pt" else f"/{c}/") for c in ORDEM}   # endereço de cada página
+
+# Arquivos das outras páginas do site, por idioma (já publicados).
+ARQ = {
+    "pt": dict(priv="privacidade.html", termos="termos.html", excluir="excluir-conta.html",
+               criancas="privacidade-criancas.html", sobre="sobre.html"),
+    "en": dict(priv="privacy.html", termos="terms.html", excluir="delete-account.html",
+               criancas="privacy-kids.html", sobre="about.html"),
+    "es": dict(priv="privacidad.html", termos="terminos.html", excluir="eliminar-cuenta.html",
+               criancas="privacidad-ninos.html", sobre="acerca.html"),
+    "it": dict(priv="informativa-privacy.html", termos="termini.html", excluir="elimina-account.html",
+               criancas="privacy-bambini.html", sobre="chi-siamo.html"),
+    "de": dict(priv="datenschutz.html", termos="nutzungsbedingungen.html", excluir="konto-loeschen.html",
+               criancas="datenschutz-kinder.html", sobre="ueber-uns.html"),
+    "fr": dict(priv="confidentialite.html", termos="conditions-utilisation.html", excluir="supprimer-compte.html",
+               criancas="confidentialite-enfants.html", sobre="a-propos.html"),
+    "nl": dict(priv="privacybeleid.html", termos="gebruiksvoorwaarden.html", excluir="account-verwijderen.html",
+               criancas="privacy-kinderen.html", sobre="over-ons.html"),
+}
+
+# Ordem dos personagens na página: primeiro os que têm estória grátis.
+PERSONAGENS = ["bebe_luca", "veloz", "fernando_o_lobisomem_vegano", "dudu", "homem_catenga"]
+
+# =============================================================================
+# TEXTOS — tudo o que aparece na tela, em cada idioma.
+# Nomes dos personagens: os mesmos dos títulos das estórias em cada idioma.
+# =============================================================================
+TEXTOS = {
+# ----------------------------------------------------------------- PORTUGUÊS
+"pt": dict(
+  html_lang="pt-BR", og_locale="pt_BR",
+  title='SameSTORY — Leia histórias com seu filho, lado a lado ou à distância',
+  description='Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância.',
+  og_title="SameSTORY — Ler juntos, mesmo distantes",
+  og_desc='Você lê em voz alta e seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, de qualquer distância.',
+  og_alt="Um pai lê no celular dele e o filho, na cama, acompanha a mesma estória no dele",
+  org_desc='Aplicativo de leitura compartilhada entre um adulto e uma criança, lado a lado ou em aparelhos diferentes, em tempo real.',
+  app_desc='O adulto lê a estória em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.',
+  offer_desc="Três estórias gratuitas. Planos de assinatura Lua e Estrela Cadente para o catálogo completo.",
+  idiomas_rotulo="Idioma",
+  h1='Leia histórias com o seu filho, lado a lado ou mesmo estando longe.',
+  chamada='Você lê em voz alta e ele acompanha as ilustrações. Juntinhos, num aparelho só — ou cada um no seu, na mesma página, no mesmo instante, de qualquer distância.',
+  btn_avisar="Avise-me quando lançar", btn_como="Ver como funciona",
+  nota="Android · 3 estórias gratuitas · a criança não cria conta",
+  heroi_alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele",
+  como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
+  formas=[
+    ('📱 Um aparelho', 'Lado a lado', 'No mesmo celular ou tablet, pertinho: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para você ler em voz alta. Não precisa vincular nada — é abrir e ler.', 'Pai e filho abraçados, lendo no mesmo celular'),
+    ('📱📱 Dois aparelhos', 'À distância', 'Um código de 6 caracteres ou um QR liga o celular ou tablet da criança à sua conta, uma vez só. Cada página que você vira aparece na hora do outro lado, com a sua voz ao vivo — pelo app ou pelo telefone.', 'Pai e filho, cada um com um celular, conectados'),
+  ],
+  como_nota='Começaram lado a lado e a criança pegou o tablet dela? A leitura passa para os dois aparelhos sozinha, na mesma página.',
+  mov_sob="✨ Em movimento", mov_h2="As ilustrações ganham vida — e a voz continua sendo a sua.",
+  mov_p="Nas estórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.",
+  mov_lista=["O movimento é <strong>sempre mudo</strong>. Nenhuma narração artificial entra na sua leitura.",
+             "Você continua no comando: a cena só avança quando você vira a página.",
+             "Se a internet estiver ruim, a estória cai para a versão parada sozinha e a leitura não trava."],
+  mov_nota="O movimento faz parte do plano Estrela Cadente. As três estórias gratuitas já vêm com ele.",
+  cap_classico="Clássico", cap_mov="Em movimento", selo_mov="✨ Em movimento", selo_gratis="Grátis",
+  mov_alt="Capa da Bebê Luca 01, parada e em movimento",
+  quem_sob="Para quem é", quem_h2='Feito para quem ama uma criança — pertinho ou longe na hora de dormir.',
+  quem=[('Na hora de dormir, juntinhos', 'No mesmo celular, abraçados na cama: a ilustração enche a tela e o texto fica embaixo, para você ler sem soltar o abraço.'),
+        ('Na mesma casa, em quartos diferentes', 'Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma estória, a sua voz chegando pela chamada do app.'),
+        ("Quem viaja a trabalho", "Você está em outro estado, num quarto de hotel, e a hora de dormir chegou. A leitura da noite acontece do mesmo jeito."),
+        ("Avós que moram longe", "A vó lê, o neto vê as ilustrações. Sem precisar segurar o telefone apontado para o livro, sem chamada de vídeo tremida."),
+        ("Pais e mães separados", "Nas noites em que a criança está na outra casa, a leitura continua sendo um ritual seu — não uma ausência."),
+        ("Família em outro país", "As estórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
+  est_sob="Estórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
+  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Toque numa capa para ver a estória.",
+  parte="Parte", fila_rotulo="Estórias de",
+  personagens={
+    "bebe_luca": ("Bebê Luca, o Zumbi do Bem", "Um zumbinho não tão doce que só quer fazer o bem, às vezes."),
+    "veloz": ("Veloz, a Tartaruga Ligeira", "A tartaruga que descobriu a sua própria velocidade."),
+    "fernando_o_lobisomem_vegano": ("Fernando, o Lobisomem Vegano", "Um lobisomem apaixonado por beterrabas e pelo meio ambiente."),
+    "dudu": ("Dudu, o Menino do Contra", "O menino que diz não pra tudo… até descobrir o sim."),
+    "homem_catenga": ("O Homem Catenga", "O herói do sertão alagoano."),
+  },
+  faq_sob="Perguntas frequentes", faq_h2="O que as pessoas perguntam antes de baixar.",
+  faq=[
+    ("Como o SameSTORY funciona à distância?", "Você abre a estória no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."),
+    ('Dá para ler junto, no mesmo aparelho?', 'Sim. Lado a lado, basta um celular ou tablet: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para o adulto ler em voz alta. Se a criança quiser acompanhar no aparelho dela, é só vincular, e a leitura passa para os dois sozinha.'),
+    ("A voz é gravada ou é uma narração automática?", "Nenhuma das duas. A voz é a sua, ao vivo. O SameSTORY não usa narração artificial e não grava o áudio da leitura em nenhum momento."),
+    ("A criança precisa criar uma conta?", "Não. Só o adulto responsável tem conta. O aparelho da criança é vinculado por um código e não pede nome, e-mail, senha nem qualquer dado pessoal."),
+    ("É gratuito?", "Três estórias completas são gratuitas, sem prazo. O catálogo completo fica nos planos de assinatura Lua e Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play."),
+    ("O que são as estórias em movimento?", "São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as três estórias gratuitas já vêm com movimento."),
+    ("Em quais idiomas?", "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Por enquanto, os menus do app estão em português, inglês e espanhol."),
+    ("Serve para avós, pais separados ou quem viaja a trabalho?", "Sim. O SameSTORY foi feito exatamente para essas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir."),
+  ],
+  avisar_h2="O app está chegando.", avisar_p="Deixe seu e-mail e avisamos assim que ele entrar no ar. Sem lista de spam, sem propaganda.",
+  avisar_btn="Quero ser avisado", avisar_ou="Ou escreva direto para",
+  mail_assunto="Quero ser avisado do lançamento", mail_corpo="Oi! Me avisem quando o SameSTORY estiver no ar.",
+  rod_frase="Ler juntos, mesmo distantes. Um projeto independente, feito por um pai.",
+  rod_app="O app", rod_legal="Legal", rod_idiomas="Idiomas",
+  l_como="Como funciona", l_mov="Estórias em movimento", l_est="Estórias", l_faq="Perguntas frequentes",
+  l_sobre="Sobre nós", l_contato="Contato", l_priv="Privacidade", l_termos="Termos de uso",
+  l_excluir="Excluir conta", l_criancas="Crianças e dados",
+  creditos="SameSTORY · Na Mesma Estória. Marca com pedido de registro no INPI.",
+  social="SameSTORY no",
+),
+# ------------------------------------------------------------------- ENGLISH
+"en": dict(
+  html_lang="en", og_locale="en_US",
+  title='SameSTORY — Read stories with your child, side by side or from afar',
+  description='Read aloud while your child follows the illustrations: side by side on one device, or each on their own, on the same page at the same moment, from any distance.',
+  og_title="SameSTORY — Reading together, even apart",
+  og_desc='You read aloud and your child follows the illustrations: snuggled up on one device, or each on their own, on the same page, from any distance.',
+  og_alt="A father reads on his phone while his son, in bed, follows the same story on his",
+  org_desc='A shared-reading app for an adult and a child, side by side or on different devices, in real time.',
+  app_desc='The adult reads the story aloud and the child follows the illustrations: side by side on the same device, or synchronized on their own device, in real time, from any distance.',
+  offer_desc="Three free stories. Lua and Estrela Cadente subscription plans for the full catalog.",
+  idiomas_rotulo="Language",
+  h1="Read stories with your child, side by side or even when you're far away.",
+  chamada='You read aloud and your child follows the illustrations. Snuggled up on one device — or each on their own, on the same page, at the same moment, from any distance.',
+  btn_avisar="Notify me at launch", btn_como="See how it works",
+  nota="Android · 3 free stories · the child doesn't need an account",
+  heroi_alt="A father reads a story on his phone and his son follows the illustrations on his",
+  como_sob="How it works", como_h2='Two ways to read together.',
+  formas=[
+    ('📱 One device', 'Side by side', 'On the same phone or tablet, snuggled up: the illustration fills the screen and the text appears below, like a subtitle, for you to read aloud. Nothing to link — just open and read.', 'Father and son cuddled up, reading on the same phone'),
+    ('📱📱 Two devices', 'From afar', "A 6-character code or a QR code links the child's phone or tablet to your account, once. Every page you turn shows up instantly on the other side, with your voice live — through the app or over the phone.", 'Father and son, each with a phone, connected'),
+  ],
+  como_nota='Started side by side and your child grabbed their own tablet? Reading moves to both devices on its own, on the same page.',
+  mov_sob="✨ In motion", mov_h2="The illustrations come to life — and the voice is still yours.",
+  mov_p="In stories marked with ✨, the illustration doesn't just sit there. It breathes: the camera slowly moves in, the scene opens up. Your child watches it like a little film — except you are the one telling it, live.",
+  mov_lista=["The motion is <strong>always silent</strong>. No artificial narration ever enters your reading.",
+             "You stay in charge: the scene only moves on when you turn the page.",
+             "If the connection is poor, the story switches to the still version on its own and reading never freezes."],
+  mov_nota="Motion is part of the Estrela Cadente plan. The three free stories already include it.",
+  cap_classico="Classic", cap_mov="In motion", selo_mov="✨ In motion", selo_gratis="Free",
+  mov_alt="Cover of Baby Luca 01, still and in motion",
+  quem_sob="Who it's for", quem_h2='Made for anyone who loves a child — close by or far away at bedtime.',
+  quem=[('Snuggled up at bedtime', 'On the same phone, cuddled up in bed: the illustration fills the screen and the text sits below, so you can read without letting go of the hug.'),
+        ('Same house, different rooms', "You on the sofa, your child already in bed: each on their own device, the same story, your voice coming through the app's call."),
+        ("Parents who travel for work", "You're in another city, in a hotel room, and bedtime has come. The bedtime story happens just the same."),
+        ("Grandparents who live far away", "Grandma reads, her grandchild sees the pictures. No holding the phone up to a book, no shaky video call."),
+        ("Separated parents", "On the nights your child is at the other home, reading together is still your ritual — not an absence."),
+        ("Family in another country", "Stories can be read in 8 languages. The adult picks the reading language, and the child follows the same illustrations.")],
+  est_sob="Stories", est_h2="Original characters, written and illustrated for this app.",
+  est_p="No generic content: every character was born here. Tap a cover to see the story.",
+  parte="Part", fila_rotulo="Stories with",
+  personagens={
+    "bebe_luca": ("Baby Luca, the Good Zombie", "A not-so-sweet little zombie who just wants to do good — sometimes."),
+    "veloz": ("Speedy, the Swift Tortoise", "The tortoise who discovered her own kind of speed."),
+    "fernando_o_lobisomem_vegano": ("Fernando, the Vegan Werewolf", "A werewolf who loves beetroot and the environment."),
+    "dudu": ("Eddie, the Contrary Kid", "The kid who says no to everything… until he finds his yes."),
+    "homem_catenga": ("Gecko Man", "The hero of the backlands of Alagoas, in Brazil."),
+  },
+  faq_sob="Frequently asked questions", faq_h2="What people ask before downloading.",
+  faq=[
+    ("How does SameSTORY work from a distance?", "You open the story on your phone and turn the pages as usual while reading aloud. The child's phone follows along and shows the illustration of the same page, at the same moment, even if you are in different cities."),
+    ('Can we read together on the same device?', 'Yes. Side by side, one phone or tablet is enough: the illustration fills the screen and the text appears below, like a subtitle, for the adult to read aloud. If the child wants to follow on their own device, just link it and the reading moves to both on its own.'),
+    ("Is the voice recorded, or is it automatic narration?", "Neither. The voice is yours, live. SameSTORY does not use artificial narration and never records the audio of the reading."),
+    ("Does the child need an account?", "No. Only the responsible adult has an account. The child's device is linked with a code and never asks for a name, email, password or any personal data."),
+    ("Is it free?", "Three complete stories are free, with no time limit. The full catalog is available with the Lua and Estrela Cadente subscription plans, which the adult can cancel anytime on Google Play."),
+    ("What are the stories in motion?", "They are stories in which the illustrations move gently on the child's device instead of standing still. The motion is always silent: the only voice in the reading is still yours, live. It is part of the Estrela Cadente plan, and the three free stories already come with motion."),
+    ("In which languages?", "Stories can be read in 8 languages: Brazilian Portuguese, European Portuguese, English, Spanish, Italian, German, French and Dutch. For now, the app's menus are in Portuguese, English and Spanish."),
+    ("Is it for grandparents, separated parents or people who travel for work?", "Yes. SameSTORY was made for exactly these situations: any adult who loves a child and is far away from them at bedtime."),
+  ],
+  avisar_h2="The app is coming soon.", avisar_p="Leave your email and we'll let you know as soon as it's live. No spam lists, no advertising.",
+  avisar_btn="Notify me", avisar_ou="Or write directly to",
+  mail_assunto="Notify me at launch", mail_corpo="Hi! Please let me know when SameSTORY is live.",
+  rod_frase="Reading together, even apart. An independent project, made by a dad.",
+  rod_app="The app", rod_legal="Legal", rod_idiomas="Languages",
+  l_como="How it works", l_mov="Stories in motion", l_est="Stories", l_faq="FAQ",
+  l_sobre="About us", l_contato="Contact", l_priv="Privacy", l_termos="Terms of use",
+  l_excluir="Delete account", l_criancas="Children and data",
+  creditos="SameSTORY · Na Mesma Estória. Trademark application filed with Brazil's INPI.",
+  social="SameSTORY on",
+),
+# ------------------------------------------------------------------- ESPAÑOL
+"es": dict(
+  html_lang="es", og_locale="es_ES",
+  title='SameSTORY — Lee cuentos con tu hijo, juntos o a distancia',
+  description='Lee en voz alta y tu hijo sigue las ilustraciones: juntos en un solo dispositivo o cada uno en el suyo, en la misma página, al mismo tiempo, a cualquier distancia.',
+  og_title="SameSTORY — Leer juntos, aunque estén lejos",
+  og_desc='Tú lees en voz alta y tu hijo sigue las ilustraciones: juntitos en un solo dispositivo o cada uno en el suyo, en la misma página, a cualquier distancia.',
+  og_alt="Un padre lee en su móvil y su hijo, en la cama, sigue el mismo cuento en el suyo",
+  org_desc='Aplicación de lectura compartida entre un adulto y un niño, juntos o en dispositivos diferentes, en tiempo real.',
+  app_desc='El adulto lee el cuento en voz alta y el niño sigue las ilustraciones: juntos en el mismo dispositivo o sincronizadas en el suyo, en tiempo real, a cualquier distancia.',
+  offer_desc="Tres cuentos gratuitos. Planes de suscripción Lua y Estrela Cadente para el catálogo completo.",
+  idiomas_rotulo="Idioma",
+  h1='Lee cuentos con tu hijo, a su lado o aunque estés lejos.',
+  chamada='Tú lees en voz alta y él sigue las ilustraciones. Juntitos, en un solo dispositivo — o cada uno en el suyo, en la misma página, en el mismo instante, a cualquier distancia.',
+  btn_avisar="Avísame cuando se lance", btn_como="Ver cómo funciona",
+  nota="Android · 3 cuentos gratuitos · el niño no crea cuenta",
+  heroi_alt="Un padre lee un cuento en su móvil y su hijo sigue las ilustraciones en el suyo",
+  como_sob="Cómo funciona", como_h2='Dos formas de leer juntos.',
+  formas=[
+    ('📱 Un dispositivo', 'Juntos', 'En el mismo móvil o tableta, bien cerquita: la ilustración ocupa la pantalla y el texto aparece abajo, como un subtítulo, para que lo leas en voz alta. No hay que vincular nada: abrir y leer.', 'Padre e hijo abrazados, leyendo en el mismo móvil'),
+    ('📱📱 Dos dispositivos', 'A distancia', 'Un código de 6 caracteres o un QR conecta el móvil o la tableta del niño a tu cuenta, una sola vez. Cada página que pasas aparece al instante del otro lado, con tu voz en vivo — por la app o por teléfono.', 'Padre e hijo, cada uno con un móvil, conectados'),
+  ],
+  como_nota='¿Empezáis juntos y luego el niño quiere su propia tableta? La lectura pasa sola a los dos dispositivos, en la misma página.',
+  mov_sob="✨ En movimiento", mov_h2="Las ilustraciones cobran vida — y la voz sigue siendo la tuya.",
+  mov_p="En los cuentos marcados con ✨, la ilustración no se queda quieta esperando. Respira: la cámara se acerca despacio, la escena se abre. El niño lo sigue del otro lado como una pequeña película — solo que quien la cuenta eres tú, en vivo.",
+  mov_lista=["El movimiento es <strong>siempre mudo</strong>. Ninguna narración artificial entra en tu lectura.",
+             "Tú sigues al mando: la escena solo avanza cuando pasas la página.",
+             "Si la conexión es mala, el cuento pasa solo a la versión fija y la lectura no se traba."],
+  mov_nota="El movimiento forma parte del plan Estrela Cadente. Los tres cuentos gratuitos ya lo incluyen.",
+  cap_classico="Clásico", cap_mov="En movimiento", selo_mov="✨ En movimiento", selo_gratis="Gratis",
+  mov_alt="Portada de Bebé Luca 01, fija y en movimiento",
+  quem_sob="Para quién es", quem_h2='Hecho para quien quiere a un niño — cerca o lejos a la hora de dormir.',
+  quem=[('Juntitos a la hora de dormir', 'En el mismo móvil, abrazados en la cama: la ilustración llena la pantalla y el texto queda abajo, para que leas sin soltar el abrazo.'),
+        ('Misma casa, cuartos distintos', 'Tú en el sofá, él ya acostado en su cama: cada uno en su dispositivo, el mismo cuento, tu voz llegando por la llamada de la app.'),
+        ("Quien viaja por trabajo", "Estás en otra ciudad, en un hotel, y llegó la hora de dormir. La lectura de la noche sucede igual."),
+        ("Abuelos que viven lejos", "La abuela lee, el nieto ve las ilustraciones. Sin sostener el teléfono frente al libro, sin videollamadas temblorosas."),
+        ("Padres y madres separados", "Las noches en que el niño está en la otra casa, la lectura sigue siendo un ritual tuyo — no una ausencia."),
+        ("Familia en otro país", "Los cuentos se pueden leer en 8 idiomas. El adulto elige el idioma de la lectura, y el niño sigue las mismas ilustraciones.")],
+  est_sob="Cuentos", est_h2="Personajes originales, escritos e ilustrados para esta app.",
+  est_p="Nada de contenido genérico: cada personaje nació aquí. Toca una portada para ver el cuento.",
+  parte="Parte", fila_rotulo="Cuentos de",
+  personagens={
+    "bebe_luca": ("Bebé Luca, el Zombi Bueno", "Un pequeño zombi no tan dulce que solo quiere hacer el bien, a veces."),
+    "veloz": ("Veloz, la tortuga ligera", "La tortuga que descubrió su propia velocidad."),
+    "fernando_o_lobisomem_vegano": ("Fernando, el hombre lobo vegano", "Un hombre lobo apasionado por la remolacha y el medioambiente."),
+    "dudu": ("Dudú, el niño llevacontrarias", "El niño que dice no a todo… hasta que descubre el sí."),
+    "homem_catenga": ("El Hombre Lagartija", "El héroe del sertón de Alagoas, en Brasil."),
+  },
+  faq_sob="Preguntas frecuentes", faq_h2="Lo que la gente pregunta antes de descargar.",
+  faq=[
+    ("¿Cómo funciona SameSTORY a distancia?", "Abres el cuento en tu móvil y pasas las páginas como siempre mientras lees en voz alta. El móvil del niño te acompaña y muestra la ilustración de la misma página, en el mismo instante, aunque estéis en ciudades diferentes."),
+    ('¿Se puede leer juntos en el mismo dispositivo?', 'Sí. Juntos, basta un móvil o una tableta: la ilustración ocupa la pantalla y el texto aparece abajo, como un subtítulo, para que el adulto lo lea en voz alta. Si el niño quiere seguirlo en su propio dispositivo, solo hay que vincularlo y la lectura pasa sola a los dos.'),
+    ("¿La voz se graba o es una narración automática?", "Ni una cosa ni la otra. La voz es la tuya, en vivo. SameSTORY no usa narración artificial y no graba el audio de la lectura en ningún momento."),
+    ("¿El niño necesita crear una cuenta?", "No. Solo el adulto responsable tiene cuenta. El dispositivo del niño se vincula con un código y no pide nombre, correo, contraseña ni ningún dato personal."),
+    ("¿Es gratis?", "Tres cuentos completos son gratuitos, sin límite de tiempo. El catálogo completo está en los planes de suscripción Lua y Estrela Cadente, que el adulto puede cancelar cuando quiera desde Google Play."),
+    ("¿Qué son los cuentos en movimiento?", "Son cuentos en los que las ilustraciones se mueven suavemente en el dispositivo del niño, en lugar de quedarse quietas. El movimiento es siempre mudo: la única voz de la lectura sigue siendo la tuya, en vivo. Forma parte del plan Estrela Cadente, y los tres cuentos gratuitos ya vienen con movimiento."),
+    ("¿En qué idiomas?", "Los cuentos se pueden leer en 8 idiomas: portugués de Brasil, portugués de Portugal, inglés, español, italiano, alemán, francés y neerlandés. Por ahora, los menús de la app están en portugués, inglés y español."),
+    ("¿Sirve para abuelos, padres separados o quien viaja por trabajo?", "Sí. SameSTORY se hizo exactamente para esas situaciones: cualquier adulto que quiera a un niño y esté lejos de él a la hora de dormir."),
+  ],
+  avisar_h2="La app está por llegar.", avisar_p="Déjanos tu correo y te avisamos en cuanto esté disponible. Sin listas de spam, sin publicidad.",
+  avisar_btn="Quiero que me avisen", avisar_ou="O escribe directamente a",
+  mail_assunto="Avisadme del lanzamiento", mail_corpo="¡Hola! Avisadme cuando SameSTORY esté disponible.",
+  rod_frase="Leer juntos, aunque estén lejos. Un proyecto independiente, hecho por un padre.",
+  rod_app="La app", rod_legal="Legal", rod_idiomas="Idiomas",
+  l_como="Cómo funciona", l_mov="Cuentos en movimiento", l_est="Cuentos", l_faq="Preguntas frecuentes",
+  l_sobre="Quiénes somos", l_contato="Contacto", l_priv="Privacidad", l_termos="Términos de uso",
+  l_excluir="Eliminar cuenta", l_criancas="Niños y datos",
+  creditos="SameSTORY · Na Mesma Estória. Marca con solicitud de registro ante el INPI de Brasil.",
+  social="SameSTORY en",
+),
+# ------------------------------------------------------------------- ITALIANO
+"it": dict(
+  html_lang="it", og_locale="it_IT",
+  title='SameSTORY — Leggi storie con tuo figlio, vicini o a distanza',
+  description='Leggi ad alta voce e tuo figlio segue le illustrazioni: vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, nello stesso momento, a qualsiasi distanza.',
+  og_title="SameSTORY — Leggere insieme, anche lontani",
+  og_desc='Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza.',
+  og_alt="Un papà legge sul suo telefono e il figlio, a letto, segue la stessa storia sul suo",
+  org_desc='App di lettura condivisa tra un adulto e un bambino, vicini o su dispositivi diversi, in tempo reale.',
+  app_desc="L'adulto legge la storia ad alta voce e il bambino segue le illustrazioni: vicini sullo stesso dispositivo o sincronizzate sul suo, in tempo reale, a qualsiasi distanza.",
+  offer_desc="Tre storie gratuite. Piani di abbonamento Lua ed Estrela Cadente per il catalogo completo.",
+  idiomas_rotulo="Lingua",
+  h1='Leggi storie con tuo figlio, fianco a fianco o anche da lontano.',
+  chamada='Tu leggi ad alta voce e lui segue le illustrazioni. Vicini vicini, su un solo dispositivo — oppure ognuno sul suo, alla stessa pagina, nello stesso istante, a qualsiasi distanza.',
+  btn_avisar="Avvisami al lancio", btn_como="Scopri come funziona",
+  nota="Android · 3 storie gratuite · il bambino non crea un account",
+  heroi_alt="Un papà legge una storia sul telefono e il figlio segue le illustrazioni sul suo",
+  como_sob="Come funziona", como_h2='Due modi di leggere insieme.',
+  formas=[
+    ('📱 Un dispositivo', 'Vicini', "Sullo stesso telefono o tablet, stretti stretti: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, da leggere ad alta voce. Niente da collegare: si apre e si legge.", 'Papà e figlio abbracciati che leggono sullo stesso telefono'),
+    ('📱📱 Due dispositivi', 'A distanza', "Un codice di 6 caratteri o un QR collega il telefono o il tablet del bambino al tuo account, una volta sola. Ogni pagina che giri appare subito dall'altra parte, con la tua voce dal vivo — tramite l'app o al telefono.", 'Papà e figlio, ognuno con un telefono, collegati'),
+  ],
+  como_nota='Avete iniziato vicini e poi il bambino ha preso il suo tablet? La lettura passa da sola su entrambi i dispositivi, alla stessa pagina.',
+  mov_sob="✨ In motion", mov_h2="Le illustrazioni prendono vita — e la voce resta la tua.",
+  mov_p="Nelle storie segnate con ✨, l'illustrazione non resta ferma ad aspettare. Respira: la telecamera si avvicina piano, la scena si apre. Il bambino la segue dall'altra parte come un piccolo film — solo che a raccontarla sei tu, dal vivo.",
+  mov_lista=["Il movimento è <strong>sempre muto</strong>. Nessuna narrazione artificiale entra nella tua lettura.",
+             "Sei sempre tu a guidare: la scena va avanti solo quando giri pagina.",
+             "Se la connessione è debole, la storia passa da sola alla versione ferma e la lettura non si blocca."],
+  mov_nota="Il movimento fa parte del piano Estrela Cadente. Le tre storie gratuite lo includono già.",
+  cap_classico="Classico", cap_mov="In motion", selo_mov="✨ In motion", selo_gratis="Gratis",
+  mov_alt="Copertina di Bebè Luca 01, ferma e in movimento",
+  quem_sob="Per chi è", quem_h2="Fatto per chi vuole bene a un bambino — vicino o lontano all'ora della nanna.",
+  quem=[("Vicini vicini all'ora della nanna", "Sullo stesso telefono, abbracciati nel letto: l'illustrazione riempie lo schermo e il testo sta sotto, così leggi senza sciogliere l'abbraccio."),
+        ('Stessa casa, stanze diverse', "Tu sul divano, lui già a letto: ognuno sul suo dispositivo, la stessa storia, la tua voce che arriva con la chiamata dell'app."),
+        ("Chi viaggia per lavoro", "Sei in un'altra città, in una camera d'albergo, ed è arrivata l'ora della nanna. La lettura della sera avviene lo stesso."),
+        ("Nonni che vivono lontano", "La nonna legge, il nipote vede le illustrazioni. Senza tenere il telefono puntato sul libro, senza videochiamate traballanti."),
+        ("Genitori separati", "Nelle sere in cui il bambino è nell'altra casa, la lettura resta un vostro rituale — non un'assenza."),
+        ("Famiglia in un altro paese", "Le storie si possono leggere in 8 lingue. L'adulto sceglie la lingua della lettura e il bambino segue le stesse illustrazioni.")],
+  est_sob="Storie", est_h2="Personaggi originali, scritti e illustrati per questa app.",
+  est_p="Niente contenuti generici: ogni personaggio è nato qui. Tocca una copertina per vedere la storia.",
+  parte="Parte", fila_rotulo="Storie di",
+  personagens={
+    "bebe_luca": ("Bebè Luca, lo Zombi Buono", "Un piccolo zombi non proprio dolce che vuole solo fare del bene, a volte."),
+    "veloz": ("Veloce, la tartaruga svelta", "La tartaruga che ha scoperto la sua velocità."),
+    "fernando_o_lobisomem_vegano": ("Fernando, il lupo mannaro vegano", "Un lupo mannaro appassionato di barbabietole e di natura."),
+    "dudu": ("Dudù, il bastian contrario", "Il bambino che dice no a tutto… finché non scopre il sì."),
+    "homem_catenga": ("L'Uomo Lucertola", "L'eroe dell'entroterra di Alagoas, in Brasile."),
+  },
+  faq_sob="Domande frequenti", faq_h2="Cosa chiedono le persone prima di scaricarla.",
+  faq=[
+    ("Come funziona SameSTORY a distanza?", "Apri la storia sul tuo telefono e giri le pagine come sempre mentre leggi ad alta voce. Il telefono del bambino ti segue e mostra l'illustrazione della stessa pagina, nello stesso istante, anche se siete in città diverse."),
+    ('Si può leggere insieme sullo stesso dispositivo?', "Sì. Vicini, basta un telefono o un tablet: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, perché l'adulto lo legga ad alta voce. Se il bambino vuole seguire sul suo dispositivo, basta collegarlo e la lettura passa da sola su entrambi."),
+    ("La voce viene registrata o è una narrazione automatica?", "Né l'una né l'altra. La voce è la tua, dal vivo. SameSTORY non usa narrazione artificiale e non registra mai l'audio della lettura."),
+    ("Il bambino deve creare un account?", "No. Solo l'adulto responsabile ha un account. Il dispositivo del bambino viene collegato con un codice e non chiede nome, e-mail, password né alcun dato personale."),
+    ("È gratis?", "Tre storie complete sono gratuite, senza scadenza. Il catalogo completo è nei piani di abbonamento Lua ed Estrela Cadente, che l'adulto può annullare quando vuole da Google Play."),
+    ("Cosa sono le storie in movimento?", "Sono storie in cui le illustrazioni si muovono dolcemente sul dispositivo del bambino, invece di restare ferme. Il movimento è sempre muto: l'unica voce della lettura resta la tua, dal vivo. Fa parte del piano Estrela Cadente, e le tre storie gratuite hanno già il movimento."),
+    ("In quali lingue?", "Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Per ora i menu dell'app sono in portoghese, inglese e spagnolo."),
+    ("Va bene per nonni, genitori separati o chi viaggia per lavoro?", "Sì. SameSTORY è nata proprio per queste situazioni: qualsiasi adulto che voglia bene a un bambino e sia lontano da lui all'ora della nanna."),
+  ],
+  avisar_h2="L'app sta arrivando.", avisar_p="Lasciaci la tua e-mail e ti avvisiamo appena sarà disponibile. Niente spam, niente pubblicità.",
+  avisar_btn="Voglio essere avvisato", avisar_ou="Oppure scrivi direttamente a",
+  mail_assunto="Avvisatemi al lancio", mail_corpo="Ciao! Avvisatemi quando SameSTORY sarà disponibile.",
+  rod_frase="Leggere insieme, anche lontani. Un progetto indipendente, fatto da un papà.",
+  rod_app="L'app", rod_legal="Note legali", rod_idiomas="Lingue",
+  l_como="Come funziona", l_mov="Storie in movimento", l_est="Storie", l_faq="Domande frequenti",
+  l_sobre="Chi siamo", l_contato="Contatti", l_priv="Privacy", l_termos="Termini di utilizzo",
+  l_excluir="Elimina account", l_criancas="Bambini e dati",
+  creditos="SameSTORY · Na Mesma Estória. Marchio con domanda di registrazione presso l'INPI brasiliano.",
+  social="SameSTORY su",
+),
+# -------------------------------------------------------------------- DEUTSCH
+"de": dict(
+  html_lang="de", og_locale="de_DE",
+  title='SameSTORY — Gemeinsam vorlesen, nebeneinander oder aus der Ferne',
+  description='Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung.',
+  og_title="SameSTORY — Gemeinsam lesen, auch aus der Ferne",
+  og_desc='Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung.',
+  og_alt="Ein Vater liest auf seinem Handy vor, während sein Sohn im Bett dieselbe Geschichte auf seinem verfolgt",
+  org_desc='App zum gemeinsamen Lesen für einen Erwachsenen und ein Kind, nebeneinander oder auf verschiedenen Geräten, in Echtzeit.',
+  app_desc='Der Erwachsene liest die Geschichte vor und das Kind verfolgt die Bilder: nebeneinander auf demselben Gerät oder synchronisiert auf seinem eigenen, in Echtzeit, aus jeder Entfernung.',
+  offer_desc="Drei kostenlose Geschichten. Abo-Tarife Lua und Estrela Cadente für den vollständigen Katalog.",
+  idiomas_rotulo="Sprache",
+  h1='Lesen Sie Ihrem Kind vor – Seite an Seite oder auch aus der Ferne.',
+  chamada='Sie lesen vor, Ihr Kind verfolgt die Bilder. Eng beieinander auf einem Gerät – oder jeder auf seinem, auf derselben Seite, im selben Augenblick, aus jeder Entfernung.',
+  btn_avisar="Zum Start benachrichtigen", btn_como="So funktioniert's",
+  nota="Android · 3 kostenlose Geschichten · das Kind braucht kein Konto",
+  heroi_alt="Ein Vater liest eine Geschichte auf dem Handy vor und sein Sohn verfolgt die Bilder auf seinem",
+  como_sob="So funktioniert's", como_h2='Zwei Arten, gemeinsam zu lesen.',
+  formas=[
+    ('📱 Ein Gerät', 'Nebeneinander', 'Auf demselben Handy oder Tablet, eng aneinandergekuschelt: Das Bild füllt den Bildschirm, der Text erscheint darunter wie ein Untertitel zum Vorlesen. Nichts zu koppeln – öffnen und lesen.', 'Vater und Sohn kuscheln sich aneinander und lesen auf demselben Handy'),
+    ('📱📱 Zwei Geräte', 'Aus der Ferne', 'Ein 6-stelliger Code oder ein QR-Code verbindet Handy oder Tablet des Kindes einmalig mit Ihrem Konto. Jede Seite, die Sie umblättern, erscheint sofort auf der anderen Seite – mit Ihrer Stimme, live, über die App oder am Telefon.', 'Vater und Sohn, jeder mit einem Handy, verbunden'),
+  ],
+  como_nota='Nebeneinander angefangen, und dann holt das Kind sein eigenes Tablet? Das Lesen wechselt von selbst auf beide Geräte, auf derselben Seite.',
+  mov_sob="✨ In motion", mov_h2="Die Bilder werden lebendig – und die Stimme bleibt Ihre.",
+  mov_p="In den mit ✨ markierten Geschichten steht das Bild nicht still. Es atmet: Die Kamera fährt langsam heran, die Szene öffnet sich. Das Kind schaut zu wie bei einem kleinen Film – nur erzählen Sie, live.",
+  mov_lista=["Die Bewegung ist <strong>immer stumm</strong>. Keine künstliche Erzählstimme mischt sich in Ihr Vorlesen.",
+             "Sie behalten die Führung: Die Szene geht erst weiter, wenn Sie umblättern.",
+             "Bei schlechter Verbindung wechselt die Geschichte von selbst zur unbewegten Version, und das Lesen stockt nicht."],
+  mov_nota="Die Bewegung gehört zum Tarif Estrela Cadente. Die drei kostenlosen Geschichten haben sie bereits.",
+  cap_classico="Klassisch", cap_mov="In motion", selo_mov="✨ In motion", selo_gratis="Kostenlos",
+  mov_alt="Titelbild von Baby Luca 01, unbewegt und in Bewegung",
+  quem_sob="Für wen", quem_h2='Für alle, die ein Kind lieben – ob nah oder fern zur Schlafenszeit.',
+  quem=[('Eng gekuschelt vor dem Einschlafen', 'Auf demselben Handy, aneinandergekuschelt im Bett: Das Bild füllt den Bildschirm, der Text steht darunter – so lesen Sie vor, ohne die Umarmung zu lösen.'),
+        ('Gleiches Zuhause, verschiedene Zimmer', 'Sie auf dem Sofa, Ihr Kind schon im Bett: jeder auf seinem Gerät, dieselbe Geschichte, Ihre Stimme über den Anruf in der App.'),
+        ("Wer beruflich reist", "Sie sind in einer anderen Stadt, im Hotelzimmer, und es ist Schlafenszeit. Die Gutenachtgeschichte findet trotzdem statt."),
+        ("Großeltern, die weit weg wohnen", "Oma liest, das Enkelkind sieht die Bilder. Kein Handy, das man auf ein Buch halten muss, kein wackeliger Videoanruf."),
+        ("Getrennte Eltern", "An den Abenden, an denen das Kind im anderen Zuhause ist, bleibt das Vorlesen Ihr Ritual – keine Abwesenheit."),
+        ("Familie im Ausland", "Die Geschichten können in 8 Sprachen gelesen werden. Der Erwachsene wählt die Lesesprache, das Kind verfolgt dieselben Bilder.")],
+  est_sob="Geschichten", est_h2="Eigene Figuren, für diese App geschrieben und illustriert.",
+  est_p="Keine Massenware: Jede Figur ist hier entstanden. Tippen Sie auf ein Titelbild, um die Geschichte zu sehen.",
+  parte="Teil", fila_rotulo="Geschichten mit",
+  personagens={
+    "bebe_luca": ("Baby Luca, der gute Zombie", "Ein nicht ganz so süßer kleiner Zombie, der nur Gutes tun will – manchmal."),
+    "veloz": ("Blitzi, die flinke Schildkröte", "Die Schildkröte, die ihr eigenes Tempo entdeckt hat."),
+    "fernando_o_lobisomem_vegano": ("Fernando, der vegane Werwolf", "Ein Werwolf, der Rote Bete und die Natur liebt."),
+    "dudu": ("Dudu, der Querkopf", "Der Junge, der zu allem Nein sagt … bis er sein Ja entdeckt."),
+    "homem_catenga": ("Der Echsenmann", "Der Held aus dem Hinterland von Alagoas in Brasilien."),
+  },
+  faq_sob="Häufige Fragen", faq_h2="Was Eltern vor dem Herunterladen fragen.",
+  faq=[
+    ("Wie funktioniert SameSTORY aus der Ferne?", "Sie öffnen die Geschichte auf Ihrem Handy und blättern wie gewohnt um, während Sie vorlesen. Das Handy des Kindes folgt und zeigt das Bild derselben Seite im selben Moment – auch wenn Sie in verschiedenen Städten sind."),
+    ('Kann man auch gemeinsam auf einem Gerät lesen?', 'Ja. Nebeneinander reicht ein Handy oder Tablet: Das Bild füllt den Bildschirm, der Text erscheint darunter wie ein Untertitel, damit der Erwachsene vorlesen kann. Möchte das Kind auf seinem eigenen Gerät mitlesen, koppeln Sie es einfach – das Lesen wechselt von selbst auf beide.'),
+    ("Wird die Stimme aufgenommen oder ist es eine automatische Erzählung?", "Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt das Vorlesen niemals auf."),
+    ("Braucht das Kind ein Konto?", "Nein. Nur der verantwortliche Erwachsene hat ein Konto. Das Gerät des Kindes wird mit einem Code gekoppelt und fragt weder Namen, E-Mail, Passwort noch andere persönliche Daten ab."),
+    ("Ist es kostenlos?", "Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann."),
+    ("Was sind die Geschichten in Bewegung?", "Geschichten, deren Bilder sich auf dem Gerät des Kindes sanft bewegen, statt stillzustehen. Die Bewegung ist immer stumm: Die einzige Stimme beim Lesen bleibt Ihre, live. Sie gehört zum Tarif Estrela Cadente, und die drei kostenlosen Geschichten haben sie bereits."),
+    ("In welchen Sprachen?", "Die Geschichten können in 8 Sprachen gelesen werden: brasilianisches Portugiesisch, europäisches Portugiesisch, Englisch, Spanisch, Italienisch, Deutsch, Französisch und Niederländisch. Die Menüs der App gibt es vorerst auf Portugiesisch, Englisch und Spanisch."),
+    ("Ist es etwas für Großeltern, getrennte Eltern oder Geschäftsreisende?", "Ja. SameSTORY wurde genau für diese Situationen gemacht: für jeden Erwachsenen, der ein Kind liebt und zur Schlafenszeit weit weg ist."),
+  ],
+  avisar_h2="Die App kommt bald.", avisar_p="Hinterlassen Sie Ihre E-Mail-Adresse, und wir melden uns, sobald sie verfügbar ist. Kein Spam, keine Werbung.",
+  avisar_btn="Benachrichtigt mich", avisar_ou="Oder schreiben Sie direkt an",
+  mail_assunto="Benachrichtigung zum Start", mail_corpo="Hallo! Bitte sagt mir Bescheid, wenn SameSTORY verfügbar ist.",
+  rod_frase="Gemeinsam lesen, auch aus der Ferne. Ein unabhängiges Projekt, gemacht von einem Vater.",
+  rod_app="Die App", rod_legal="Rechtliches", rod_idiomas="Sprachen",
+  l_como="So funktioniert's", l_mov="Geschichten in Bewegung", l_est="Geschichten", l_faq="Häufige Fragen",
+  l_sobre="Über uns", l_contato="Kontakt", l_priv="Datenschutz", l_termos="Nutzungsbedingungen",
+  l_excluir="Konto löschen", l_criancas="Kinder und Daten",
+  creditos="SameSTORY · Na Mesma Estória. Marke beim brasilianischen INPI angemeldet.",
+  social="SameSTORY auf",
+),
+# ------------------------------------------------------------------- FRANÇAIS
+"fr": dict(
+  html_lang="fr", og_locale="fr_FR",
+  title='SameSTORY — Lisez des histoires à votre enfant, côte à côte ou à distance',
+  description='Lisez à voix haute pendant que votre enfant suit les illustrations : côte à côte sur un seul appareil ou chacun sur le sien, à la même page, au même moment, à toute distance.',
+  og_title="SameSTORY — Lire ensemble, même à distance",
+  og_desc='Vous lisez à voix haute et votre enfant suit les illustrations : blottis sur un seul appareil ou chacun sur le sien, à la même page, à toute distance.',
+  og_alt="Un papa lit sur son téléphone et son fils, au lit, suit la même histoire sur le sien",
+  org_desc='Application de lecture partagée entre un adulte et un enfant, côte à côte ou sur des appareils différents, en temps réel.',
+  app_desc="L'adulte lit l'histoire à voix haute et l'enfant suit les illustrations : côte à côte sur le même appareil, ou synchronisées sur le sien, en temps réel, à toute distance.",
+  offer_desc="Trois histoires gratuites. Offres d'abonnement Lua et Estrela Cadente pour le catalogue complet.",
+  idiomas_rotulo="Langue",
+  h1='Lisez des histoires avec votre enfant, côte à côte ou même à distance.',
+  chamada="Vous lisez à voix haute et il suit les illustrations. Blottis l'un contre l'autre sur un seul appareil — ou chacun sur le sien, à la même page, au même instant, à n'importe quelle distance.",
+  btn_avisar="Me prévenir au lancement", btn_como="Voir comment ça marche",
+  nota="Android · 3 histoires gratuites · l'enfant ne crée pas de compte",
+  heroi_alt="Un papa lit une histoire sur son téléphone et son fils suit les illustrations sur le sien",
+  como_sob="Comment ça marche", como_h2='Deux façons de lire ensemble.',
+  formas=[
+    ('📱 Un appareil', 'Côte à côte', "Sur le même téléphone ou la même tablette, blottis l'un contre l'autre : l'illustration remplit l'écran et le texte s'affiche en dessous, comme un sous-titre, pour que vous le lisiez à voix haute. Rien à relier : on ouvre et on lit.", 'Un papa et son fils blottis, en train de lire sur le même téléphone'),
+    ('📱📱 Deux appareils', 'À distance', "Un code de 6 caractères ou un QR code relie le téléphone ou la tablette de l'enfant à votre compte, une seule fois. Chaque page que vous tournez apparaît aussitôt de l'autre côté, avec votre voix en direct — par l'application ou par téléphone.", 'Un papa et son fils, chacun avec un téléphone, reliés'),
+  ],
+  como_nota="Vous avez commencé côte à côte et l'enfant prend sa propre tablette ? La lecture passe toute seule sur les deux appareils, à la même page.",
+  mov_sob="✨ In motion", mov_h2="Les illustrations prennent vie — et la voix reste la vôtre.",
+  mov_p="Dans les histoires marquées ✨, l'illustration ne reste pas figée. Elle respire : la caméra s'approche doucement, la scène s'ouvre. L'enfant la suit de l'autre côté comme un petit film — sauf que c'est vous qui racontez, en direct.",
+  mov_lista=["Le mouvement est <strong>toujours muet</strong>. Aucune narration artificielle ne s'invite dans votre lecture.",
+             "Vous gardez la main : la scène n'avance que lorsque vous tournez la page.",
+             "Si la connexion est faible, l'histoire passe toute seule à la version fixe et la lecture ne se bloque pas."],
+  mov_nota="Le mouvement fait partie de l'offre Estrela Cadente. Les trois histoires gratuites l'incluent déjà.",
+  cap_classico="Classique", cap_mov="In motion", selo_mov="✨ In motion", selo_gratis="Gratuit",
+  mov_alt="Couverture de Bébé Luca 01, fixe et en mouvement",
+  quem_sob="Pour qui", quem_h2="Pour tous ceux qui aiment un enfant — tout près ou loin à l'heure du coucher.",
+  quem=[("Blottis à l'heure du coucher", "Sur le même téléphone, serrés dans le lit : l'illustration remplit l'écran et le texte est en dessous, pour lire sans lâcher le câlin."),
+        ('Même maison, chambres différentes', "Vous sur le canapé, lui déjà au lit : chacun sur son appareil, la même histoire, votre voix qui arrive par l'appel de l'application."),
+        ("Ceux qui voyagent pour le travail", "Vous êtes dans une autre ville, dans une chambre d'hôtel, et l'heure du coucher arrive. L'histoire du soir a lieu quand même."),
+        ("Les grands-parents qui vivent loin", "Mamie lit, le petit-enfant voit les illustrations. Sans tenir le téléphone face au livre, sans appel vidéo qui tremble."),
+        ("Les parents séparés", "Les soirs où l'enfant est dans l'autre maison, la lecture reste votre rituel — pas une absence."),
+        ("La famille à l'étranger", "Les histoires peuvent être lues en 8 langues. L'adulte choisit la langue de lecture et l'enfant suit les mêmes illustrations.")],
+  est_sob="Histoires", est_h2="Des personnages originaux, écrits et illustrés pour cette application.",
+  est_p="Rien de générique : chaque personnage est né ici. Touchez une couverture pour voir l'histoire.",
+  parte="Partie", fila_rotulo="Histoires de",
+  personagens={
+    "bebe_luca": ("Bébé Luca, le Gentil Zombie", "Un petit zombie pas si doux qui veut seulement faire le bien, parfois."),
+    "veloz": ("Rapida, la tortue rapide", "La tortue qui a découvert sa propre vitesse."),
+    "fernando_o_lobisomem_vegano": ("Fernando, le loup-garou vegan", "Un loup-garou passionné de betteraves et de nature."),
+    "dudu": ("Dudu, le petit contrariant", "Le petit garçon qui dit non à tout… jusqu'à découvrir le oui."),
+    "homem_catenga": ("L'Homme Margouillat", "Le héros de l'arrière-pays d'Alagoas, au Brésil."),
+  },
+  faq_sob="Questions fréquentes", faq_h2="Ce que les parents demandent avant de télécharger.",
+  faq=[
+    ("Comment SameSTORY fonctionne-t-il à distance ?", "Vous ouvrez l'histoire sur votre téléphone et tournez les pages normalement en lisant à voix haute. Le téléphone de l'enfant suit et affiche l'illustration de la même page, au même instant, même si vous êtes dans des villes différentes."),
+    ('Peut-on lire ensemble sur le même appareil ?', "Oui. Côte à côte, un seul téléphone ou une tablette suffit : l'illustration remplit l'écran et le texte s'affiche en dessous, comme un sous-titre, pour que l'adulte le lise à voix haute. Si l'enfant veut suivre sur son propre appareil, il suffit de le relier : la lecture passe toute seule sur les deux."),
+    ("La voix est-elle enregistrée ou s'agit-il d'une narration automatique ?", "Ni l'un ni l'autre. La voix est la vôtre, en direct. SameSTORY n'utilise pas de narration artificielle et n'enregistre jamais l'audio de la lecture."),
+    ("L'enfant doit-il créer un compte ?", "Non. Seul l'adulte responsable a un compte. L'appareil de l'enfant est relié par un code et ne demande ni nom, ni e-mail, ni mot de passe, ni aucune donnée personnelle."),
+    ("Est-ce gratuit ?", "Trois histoires complètes sont gratuites, sans limite de durée. Le catalogue complet est inclus dans les offres d'abonnement Lua et Estrela Cadente, que l'adulte peut résilier à tout moment sur Google Play."),
+    ("Que sont les histoires en mouvement ?", "Ce sont des histoires dont les illustrations bougent doucement sur l'appareil de l'enfant, au lieu de rester figées. Le mouvement est toujours muet : la seule voix de la lecture reste la vôtre, en direct. Il fait partie de l'offre Estrela Cadente, et les trois histoires gratuites sont déjà en mouvement."),
+    ("Dans quelles langues ?", "Les histoires peuvent être lues en 8 langues : portugais du Brésil, portugais européen, anglais, espagnol, italien, allemand, français et néerlandais. Pour l'instant, les menus de l'application sont en portugais, en anglais et en espagnol."),
+    ("Est-ce adapté aux grands-parents, aux parents séparés ou à ceux qui voyagent pour le travail ?", "Oui. SameSTORY a été conçu précisément pour ces situations : tout adulte qui aime un enfant et qui est loin de lui à l'heure du coucher."),
+  ],
+  avisar_h2="L'application arrive bientôt.", avisar_p="Laissez votre e-mail et nous vous prévenons dès qu'elle sera disponible. Pas de spam, pas de publicité.",
+  avisar_btn="Je veux être prévenu", avisar_ou="Ou écrivez directement à",
+  mail_assunto="Prévenez-moi au lancement", mail_corpo="Bonjour ! Prévenez-moi quand SameSTORY sera disponible.",
+  rod_frase="Lire ensemble, même à distance. Un projet indépendant, créé par un papa.",
+  rod_app="L'application", rod_legal="Mentions légales", rod_idiomas="Langues",
+  l_como="Comment ça marche", l_mov="Histoires en mouvement", l_est="Histoires", l_faq="Questions fréquentes",
+  l_sobre="À propos", l_contato="Contact", l_priv="Confidentialité", l_termos="Conditions d'utilisation",
+  l_excluir="Supprimer le compte", l_criancas="Enfants et données",
+  creditos="SameSTORY · Na Mesma Estória. Marque en cours d'enregistrement auprès de l'INPI brésilien.",
+  social="SameSTORY sur",
+),
+# ----------------------------------------------------------------- NEDERLANDS
+"nl": dict(
+  html_lang="nl", og_locale="nl_NL",
+  title='SameSTORY — Voorlezen aan je kind, naast elkaar of op afstand',
+  description='Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.',
+  og_title="SameSTORY — Samen lezen, ook op afstand",
+  og_desc='Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand.',
+  og_alt="Een vader leest voor op zijn telefoon en zijn zoon volgt in bed hetzelfde verhaal op de zijne",
+  org_desc='App voor samen lezen door een volwassene en een kind, naast elkaar of op verschillende apparaten, in realtime.',
+  app_desc='De volwassene leest het verhaal hardop voor en het kind volgt de illustraties: naast elkaar op hetzelfde apparaat, of gesynchroniseerd op het zijne, in realtime, op elke afstand.',
+  offer_desc="Drie gratis verhalen. Abonnementen Lua en Estrela Cadente voor de volledige catalogus.",
+  idiomas_rotulo="Taal",
+  h1='Lees verhalen met je kind, naast elkaar of zelfs op afstand.',
+  chamada='Jij leest hardop voor en je kind volgt de illustraties. Dicht tegen elkaar aan op één apparaat — of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.',
+  btn_avisar="Laat het me weten bij de lancering", btn_como="Zo werkt het",
+  nota="Android · 3 gratis verhalen · het kind heeft geen account nodig",
+  heroi_alt="Een vader leest een verhaal voor op zijn telefoon en zijn zoon volgt de illustraties op de zijne",
+  como_sob="Zo werkt het", como_h2='Twee manieren om samen te lezen.',
+  formas=[
+    ('📱 Eén apparaat', 'Naast elkaar', 'Op dezelfde telefoon of tablet, dicht tegen elkaar aan: de illustratie vult het scherm en de tekst staat eronder, als ondertitel, zodat jij hardop kunt voorlezen. Niets te koppelen — openen en lezen.', 'Vader en zoon dicht tegen elkaar aan, lezend op dezelfde telefoon'),
+    ('📱📱 Twee apparaten', 'Op afstand', 'Een code van 6 tekens of een QR-code koppelt de telefoon of tablet van het kind eenmalig aan je account. Elke pagina die je omslaat, verschijnt meteen aan de andere kant, met jouw stem live — via de app of via de telefoon.', 'Vader en zoon, ieder met een telefoon, verbonden'),
+  ],
+  como_nota='Naast elkaar begonnen en pakt je kind daarna zijn eigen tablet? Het lezen gaat vanzelf verder op beide apparaten, op dezelfde pagina.',
+  mov_sob="✨ In motion", mov_h2="De illustraties komen tot leven — en de stem blijft de jouwe.",
+  mov_p="In verhalen met een ✨ staat de illustratie niet stil. Ze ademt: de camera komt langzaam dichterbij, de scène gaat open. Je kind kijkt mee alsof het een kleine film is — alleen vertel jij het verhaal, live.",
+  mov_lista=["De beweging is <strong>altijd zonder geluid</strong>. Er komt geen kunstmatige verteller in jouw voorleesmoment.",
+             "Jij houdt de regie: de scène gaat pas verder als jij de pagina omslaat.",
+             "Is de verbinding slecht, dan schakelt het verhaal vanzelf over op de stilstaande versie en loopt het lezen niet vast."],
+  mov_nota="Beweging hoort bij het abonnement Estrela Cadente. De drie gratis verhalen hebben het al.",
+  cap_classico="Klassiek", cap_mov="In motion", selo_mov="✨ In motion", selo_gratis="Gratis",
+  mov_alt="Cover van Baby Luca 01, stilstaand en in beweging",
+  quem_sob="Voor wie", quem_h2='Voor iedereen die van een kind houdt — dichtbij of ver weg bij het slapengaan.',
+  quem=[('Dicht tegen elkaar aan bij het slapengaan', 'Op dezelfde telefoon, samen in bed: de illustratie vult het scherm en de tekst staat eronder, zodat je voorleest zonder de knuffel los te laten.'),
+        ('Zelfde huis, andere kamers', 'Jij op de bank, je kind al in bed: ieder op zijn eigen apparaat, hetzelfde verhaal, jouw stem via het gesprek in de app.'),
+        ("Wie voor het werk reist", "Je bent in een andere stad, in een hotelkamer, en het is bedtijd. Het voorlezen gaat gewoon door."),
+        ("Opa's en oma's die ver weg wonen", "Oma leest, het kleinkind ziet de illustraties. Geen telefoon die je op een boek moet richten, geen schokkerig videogesprek."),
+        ("Gescheiden ouders", "Op de avonden dat je kind in het andere huis is, blijft voorlezen jullie ritueel — geen gemis."),
+        ("Familie in een ander land", "De verhalen zijn in 8 talen te lezen. De volwassene kiest de leestaal en het kind volgt dezelfde illustraties.")],
+  est_sob="Verhalen", est_h2="Eigen personages, geschreven en geïllustreerd voor deze app.",
+  est_p="Geen standaardwerk: elk personage is hier ontstaan. Tik op een cover om het verhaal te zien.",
+  parte="Deel", fila_rotulo="Verhalen met",
+  personagens={
+    "bebe_luca": ("Baby Luca, de goede zombie", "Een niet-zo-lief zombietje dat alleen het goede wil doen — soms."),
+    "veloz": ("Flitsie, de kwieke schildpad", "De schildpad die haar eigen snelheid ontdekte."),
+    "fernando_o_lobisomem_vegano": ("Fernando, de veganistische weerwolf", "Een weerwolf die dol is op bietjes en op de natuur."),
+    "dudu": ("Dudu, de dwarsligger", "Het jongetje dat overal nee tegen zegt… tot hij zijn ja ontdekt."),
+    "homem_catenga": ("Hagedisman", "De held uit het binnenland van Alagoas, in Brazilië."),
+  },
+  faq_sob="Veelgestelde vragen", faq_h2="Wat mensen vragen voordat ze downloaden.",
+  faq=[
+    ("Hoe werkt SameSTORY op afstand?", "Je opent het verhaal op je telefoon en slaat de pagina's gewoon om terwijl je hardop voorleest. De telefoon van het kind volgt mee en toont de illustratie van dezelfde pagina, op hetzelfde moment, ook als jullie in verschillende steden zijn."),
+    ('Kunnen we ook samen op één apparaat lezen?', 'Ja. Naast elkaar is één telefoon of tablet genoeg: de illustratie vult het scherm en de tekst staat eronder, als ondertitel, zodat de volwassene hardop kan voorlezen. Wil het kind meelezen op zijn eigen apparaat, koppel het dan gewoon; het lezen gaat vanzelf verder op beide.'),
+    ("Wordt de stem opgenomen, of is het een automatische verteller?", "Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt het voorlezen nooit op."),
+    ("Moet het kind een account aanmaken?", "Nee. Alleen de verantwoordelijke volwassene heeft een account. Het apparaat van het kind wordt gekoppeld met een code en vraagt geen naam, e-mail, wachtwoord of andere persoonsgegevens."),
+    ("Is het gratis?", "Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen."),
+    ("Wat zijn de verhalen in beweging?", "Dat zijn verhalen waarin de illustraties zachtjes bewegen op het apparaat van het kind, in plaats van stil te staan. De beweging is altijd zonder geluid: de enige stem tijdens het lezen blijft de jouwe, live. Het hoort bij het abonnement Estrela Cadente, en de drie gratis verhalen hebben al beweging."),
+    ("In welke talen?", "De verhalen zijn in 8 talen te lezen: Braziliaans Portugees, Europees Portugees, Engels, Spaans, Italiaans, Duits, Frans en Nederlands. Voorlopig zijn de menu's van de app in het Portugees, Engels en Spaans."),
+    ("Is het geschikt voor opa's en oma's, gescheiden ouders of wie voor het werk reist?", "Ja. SameSTORY is precies voor die situaties gemaakt: voor elke volwassene die van een kind houdt en bij het slapengaan ver weg is."),
+  ],
+  avisar_h2="De app komt eraan.", avisar_p="Laat je e-mailadres achter en we laten het je weten zodra hij beschikbaar is. Geen spam, geen reclame.",
+  avisar_btn="Houd me op de hoogte", avisar_ou="Of mail direct naar",
+  mail_assunto="Laat het me weten bij de lancering", mail_corpo="Hoi! Laat het me weten wanneer SameSTORY beschikbaar is.",
+  rod_frase="Samen lezen, ook op afstand. Een onafhankelijk project, gemaakt door een vader.",
+  rod_app="De app", rod_legal="Juridisch", rod_idiomas="Talen",
+  l_como="Zo werkt het", l_mov="Verhalen in beweging", l_est="Verhalen", l_faq="Veelgestelde vragen",
+  l_sobre="Over ons", l_contato="Contact", l_priv="Privacy", l_termos="Gebruiksvoorwaarden",
+  l_excluir="Account verwijderen", l_criancas="Kinderen en gegevens",
+  creditos="SameSTORY · Na Mesma Estória. Merk aangevraagd bij het Braziliaanse INPI.",
+  social="SameSTORY op",
+),
+}
+
+# =============================================================================
+# FUNÇÕES DE APOIO
+# =============================================================================
+e = lambda t: html.escape(t, quote=True)   # protege texto que vem de fora (catálogo)
+
+def numero_da_parte(id_estoria):
+    """Tira o número da estória do id: 'dudu_02_...' → 2; '..._01' → 1."""
+    m = re.search(r"_(\d{2})(?:_|$)", id_estoria)
+    return int(m.group(1)) if m else 1
+
+def tem_movimento(s):
+    """Selo ✨ só quando o catálogo diz que tem E a pasta tem vídeo (D-SITE-3)."""
+    pasta = PASTA_ESTORIAS / s["folder"] / "movimento"
+    return bool(s.get("movimento")) and any(pasta.glob("*.mp4"))
+
+def fileiras_de_estorias(cod, T, catalogo):
+    """Uma fileira por personagem: retrato + nome + capas que rolam para o lado,
+    como os carrosséis da Biblioteca do app."""
+    sufixo = "" if cod == "pt" else "_" + cod
+    blocos = []
+    for pid in PERSONAGENS:
+        estorias = sorted((s for s in catalogo if s["characterId"] == pid), key=lambda s: numero_da_parte(s["id"]))
+        if not estorias:
+            continue
+        nome, desc = T["personagens"][pid]
+        cartoes = []
+        for s in estorias:
+            titulo = s.get("title" + sufixo) or s["title"]
+            selos = ""
+            if s.get("tier") == "free":
+                selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
+            if tem_movimento(s):
+                selos += f'<span class="selo selo-mov">{T["selo_mov"]}</span>'
+            cartoes.append(f'''        <a class="capa-card" href="/e/{s["id"]}/">
+          <span class="capa-img"><img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">{('<span class="selos">' + selos + '</span>') if selos else ''}</span>
+          <strong>{e(titulo)}</strong>
+          <small>{T["parte"]} {numero_da_parte(s["id"])}</small>
+        </a>''')
+        blocos.append(f'''    <div class="serie">
+      <div class="serie-topo">
+        <img src="/img/personagens/{pid}.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
+        <div>
+          <h3>{e(nome)}</h3>
+          <p>{e(desc)}</p>
+        </div>
+      </div>
+      <div class="fileira" role="list" aria-label="{e(T["fila_rotulo"] + " " + nome)}">
+{chr(10).join(cartoes)}
+      </div>
+    </div>''')
+    return "\n".join(blocos)
+
+def faixa_idiomas(cod):
+    """A mesma faixa de troca de idioma das políticas, com as 7 páginas."""
+    links = []
+    for c in ORDEM:
+        atual = ' class="atual" aria-current="page"' if c == cod else ''
+        links.append(f'<a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}"{atual}>{NOME_IDIOMA[c]}</a>')
+    return "\n  ".join(links)
+
+def json_ld(cod, T):
+    """Ficha para o Google. As perguntas são EXATAMENTE as da tela (o Google compara)."""
+    url = DOMINIO + CAMINHO[cod]
+    dados = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": DOMINIO + "/#organizacao", "name": "SameSTORY",
+         "alternateName": "Na Mesma Estória", "url": DOMINIO + "/", "logo": DOMINIO + "/logo.png",
+         "description": T["org_desc"], "email": EMAIL,
+         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support",
+                          "email": "support@samestoryapp.com",
+                          "availableLanguage": ["Portuguese", "English", "Spanish"]},
+         "sameAs": ["https://www.instagram.com/SameSTORYapp", "https://x.com/SameSTORYapp",
+                    "https://www.tiktok.com/@samestoryapp_"]},
+        {"@type": "WebSite", "@id": url + "#site", "url": url, "name": "SameSTORY",
+         "inLanguage": T["html_lang"], "publisher": {"@id": DOMINIO + "/#organizacao"}},
+        {"@type": "MobileApplication", "name": "SameSTORY — Na Mesma Estória", "operatingSystem": "Android",
+         "applicationCategory": "EducationalApplication",
+         "inLanguage": ["pt-BR", "pt-PT", "en", "es", "it", "de", "fr", "nl"],
+         "description": T["app_desc"], "url": url, "publisher": {"@id": DOMINIO + "/#organizacao"},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "description": T["offer_desc"]}},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in T["faq"]]},
+    ]}
+    return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+# =============================================================================
+# O MOLDE — o desenho da página. Lacunas no formato {nome} são preenchidas
+# pelo script. Chaves de CSS aparecem dobradas ({{ }}) porque o Python usa
+# a chave simples para as lacunas.
+# =============================================================================
+MOLDE = """<!DOCTYPE html>
+<!--
+  ============================================================================
+  SameSTORY — página principal ({nome_idioma})
+  ⚠️ NÃO EDITE ESTE ARQUIVO À MÃO: ele é gerado pelo gerar_home.py.
+  Para mudar um texto ou o desenho, mude o gerar_home.py e rode de novo.
+  Decisões: D-SITE-1 (arte do app) e D-SITE-2 (7 idiomas), no repositório do app.
+
+  COMO A PÁGINA ESTÁ ORGANIZADA:
+    1  <head> ............. o que o Google e o WhatsApp leem
+    2  Herói ............... a ilustração do onboarding do app
+    3  Como funciona ....... as duas formas: lado a lado ou à distância
+    4  Em movimento ........ a mesma capa, parada e em vídeo
+    5  Para quem é ......... 4 situações
+    6  Estórias ............ uma fileira por personagem, com as capas reais
+    7  Perguntas ........... também alimenta o Google (JSON-LD)
+    8  Avise-me ............ e-mail de quem quer saber do lançamento
+    9  Rodapé .............. redes, links legais e os 7 idiomas
+  ============================================================================
+-->
+<html lang="{html_lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<!-- As 7 versões desta página se apontam umas às outras: assim o Google
+     mostra a versão certa para quem busca em cada idioma. -->
+{hreflang}
+<meta name="theme-color" content="#1A7A5E">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Prévia no WhatsApp, Instagram e afins (imagem 1200×630, ~120 KB) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{og_desc}">
+<meta property="og:image" content="{dominio}/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SameSTORYapp">
+<meta name="twitter:title" content="{og_title}">
+<meta name="twitter:description" content="{og_desc}">
+<meta name="twitter:image" content="{dominio}/og-capa.jpg">
+
+<!-- Fonte Nunito, a mesma do app -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<!-- A ilustração do topo é a primeira coisa que aparece: pedimos cedo. -->
+<link rel="preload" as="image" href="/img/heroi.webp">
+
+<script type="application/ld+json">
+{json_ld}
+</script>
+
+<style>
+/* ---------- Cores da marca (CLAUDE.md §5) ---------- */
+:root {{
+  --verde-pai:#1A7A5E; --azul-filho:#2A6DB5; --coral:#E8604C; --dourado:#D4A340;
+  --menta:#4ECBA1; --bege:#FAF4EE; --azul-noite:#0D1B2A;
+  --ceu-topo:#1B2D4F; --texto:#1B2D4F; --texto-suave:#6F6253; --borda:#E8DDD2;
+  --largura-max:1080px; --raio:18px;
+}}
+* {{ box-sizing:border-box; margin:0; padding:0; }}
+html {{ scroll-behavior:smooth; }}
+html, body {{ overflow-x:hidden; max-width:100%; }}   /* nada empurra a página para o lado */
+img, video {{ max-width:100%; height:auto; display:block; }}
+body {{ font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bege); color:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; }}
+.faixa {{ padding:72px 24px; }}
+.interno {{ max-width:var(--largura-max); margin:0 auto; }}
+/* clamp(mínimo, ideal, máximo): o tamanho acompanha a tela, sem pixel fixo */
+h1 {{ font-size:clamp(30px,6vw,50px); font-weight:900; line-height:1.12; letter-spacing:-0.02em; }}
+h2 {{ font-size:clamp(24px,4vw,34px); font-weight:900; line-height:1.2; margin-bottom:12px; }}
+h3 {{ font-size:19px; font-weight:800; margin-bottom:6px; }}
+p  {{ font-size:clamp(15px,2vw,17px); }}
+.sobrancelha {{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--verde-pai); margin-bottom:10px; }}
+
+/* ---------- Faixa de idiomas (igual à das políticas) ---------- */
+/* Sem pontinhos entre os nomes: assim a quebra de linha no celular não
+   deixa um "·" solto no começo da linha de baixo. */
+.langbar {{ background:#fff; border-bottom:1px solid var(--borda); padding:8px 12px;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:2px 16px; font-size:14px; font-weight:700; }}
+.langbar a {{ text-decoration:none; color:var(--texto-suave); padding:6px 2px; }}
+.langbar a.atual {{ color:var(--verde-pai); text-decoration:underline; }}
+
+/* ---------- Botões (cantos e sombra iguais aos do app) ---------- */
+.botao {{ display:inline-block; background:var(--verde-pai); color:#fff; padding:16px 28px;
+  border-radius:14px; text-decoration:none; font-size:17px; font-weight:800; min-height:48px;
+  box-shadow:0 4px 16px rgba(26,122,94,.28); transition:transform .15s ease, box-shadow .15s ease; }}
+.botao:hover {{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(26,122,94,.34); }}
+.botao-secundario {{ background:transparent; color:var(--verde-pai); box-shadow:none; border:2px solid var(--verde-pai); }}
+.botao-secundario:hover {{ background:rgba(26,122,94,.07); transform:none; box-shadow:none; }}
+a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px solid var(--coral); outline-offset:3px; border-radius:6px; }}
+
+/* ---------- Herói ---------- */
+.heroi {{ background:radial-gradient(900px 420px at 75% 30%, rgba(42,109,181,.10), transparent 70%),
+  radial-gradient(800px 380px at 10% 0%, rgba(26,122,94,.10), transparent 65%), var(--bege);
+  padding-top:48px; padding-bottom:56px; border-bottom:1px solid var(--borda); }}
+.heroi-grade {{ display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:center; }}
+.marca-topo {{ display:flex; align-items:center; gap:12px; margin-bottom:18px; }}
+.marca-topo img {{ width:52px; height:52px; border-radius:14px; box-shadow:0 3px 10px rgba(13,27,42,.15); }}
+.marca-topo span {{ font-weight:900; font-size:21px; }}
+.heroi p.chamada {{ font-size:clamp(16px,2.4vw,20px); color:var(--texto-suave); margin:18px 0 28px; max-width:32ch; }}
+.acoes {{ display:flex; flex-wrap:wrap; gap:12px; }}
+.nota-loja {{ font-size:13.5px; color:var(--texto-suave); margin-top:14px; }}
+.heroi-arte img {{ width:100%; filter:drop-shadow(0 18px 30px rgba(13,27,42,.14)); }}
+
+/* ---------- Cartões ---------- */
+.grade-3 {{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:32px; }}
+.grade-2 {{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:32px; }}
+.cartao {{ background:#fff; border:1px solid var(--borda); border-radius:var(--raio); padding:24px 22px; }}
+.cartao p {{ color:var(--texto-suave); font-size:15px; }}
+.passo {{ padding:0; overflow:hidden; display:flex; flex-direction:column; }}
+.passo-arte {{ aspect-ratio:4/3; background:linear-gradient(180deg,#fff,var(--bege)); display:flex;
+  align-items:center; justify-content:center; overflow:hidden; }}
+.passo-arte img {{ width:100%; height:100%; object-fit:cover; }}
+.passo-arte img.contida {{ object-fit:contain; padding:14px; }}
+.passo-texto {{ padding:20px 22px 24px; }}
+/* Rótulo "📱 Um aparelho" / "📱📱 Dois aparelhos" em cima de cada forma */
+.forma-rotulo {{ display:inline-block; font-size:12.5px; font-weight:800; color:var(--verde-pai);
+  background:rgba(26,122,94,.10); padding:4px 10px; border-radius:999px; margin-bottom:10px; }}
+.como-nota {{ margin-top:22px; text-align:center; color:var(--texto-suave); font-weight:700; }}
+.passo-num {{ width:32px; height:32px; border-radius:50%; background:var(--verde-pai); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; margin-bottom:12px; }}
+
+/* ---------- Em movimento (faixa da noite, como a tela do filho) ---------- */
+.faixa-noite {{ background:radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 78% 12%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 88% 70%, #ffffffaa 50%, transparent 51%),
+  radial-gradient(1px 1px at 35% 85%, #ffffffaa 50%, transparent 51%),
+  linear-gradient(180deg, var(--ceu-topo), var(--azul-noite)); color:#fff; }}
+.faixa-noite .sobrancelha {{ color:var(--menta); }}
+.faixa-noite h2 {{ color:#fff; }}
+.mov-grade {{ display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center; }}
+.mov-lista {{ list-style:none; margin-top:20px; }}
+.mov-lista li {{ padding-left:26px; position:relative; margin-bottom:12px; font-size:15.5px; color:rgba(255,255,255,.8); }}
+.mov-lista li::before {{ content:''; position:absolute; left:0; top:9px; width:8px; height:8px; border-radius:50%; background:var(--menta); }}
+.mov-nota {{ margin-top:20px; font-size:14px; color:rgba(255,255,255,.62); max-width:46ch; }}
+.mov-demo {{ display:flex; gap:16px; justify-content:center; }}
+.quadro {{ flex:1; max-width:240px; }}
+.quadro-caixa {{ position:relative; aspect-ratio:1/1; border-radius:16px; overflow:hidden;
+  border:2px solid rgba(255,255,255,.18); background:#16263f; }}
+.quadro-caixa img, .quadro-caixa video {{ width:100%; height:100%; object-fit:cover; }}
+.quadro-vivo .quadro-caixa {{ border-color:var(--azul-filho); box-shadow:0 0 0 4px rgba(42,109,181,.25); }}
+.quadro figcaption {{ text-align:center; margin-top:10px; font-size:12.5px; font-weight:800;
+  letter-spacing:.04em; color:rgba(255,255,255,.6); text-transform:uppercase; }}
+.quadro-vivo figcaption {{ color:var(--menta); }}
+
+/* ---------- Selos (iguais aos da Biblioteca do app) ---------- */
+.selos {{ position:absolute; top:8px; left:8px; display:flex; flex-wrap:wrap; gap:4px; }}
+.selo {{ font-size:11px; font-weight:800; letter-spacing:.02em; color:#fff; padding:3px 8px; border-radius:999px; white-space:nowrap; }}
+.selo-gratis {{ background:var(--verde-pai); }}
+.selo-mov {{ background:var(--azul-filho); }}
+
+/* ---------- Estórias: uma fileira por personagem ---------- */
+.serie {{ margin-top:38px; }}
+.serie-topo {{ display:flex; align-items:center; gap:16px; margin-bottom:14px; }}
+.retrato {{ width:68px; height:68px; flex-shrink:0; object-fit:cover; background:#fff;
+  border:3px solid #fff; box-shadow:0 0 0 2px var(--borda); border-radius:50%; }}
+.serie-topo h3 {{ margin:0; }}
+.serie-topo p {{ font-size:14.5px; color:var(--texto-suave); }}
+/* A fileira rola para o lado com o dedo, e "encaixa" em cada capa. */
+.fileira {{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px;
+  scrollbar-width:thin; }}
+.capa-card {{ flex:0 0 clamp(138px,38vw,168px); scroll-snap-align:start; text-decoration:none; color:var(--texto); }}
+.capa-img {{ position:relative; display:block; border-radius:16px; overflow:hidden; aspect-ratio:1/1;
+  box-shadow:0 6px 18px rgba(13,27,42,.12); background:#eee; transition:transform .15s ease; }}
+.capa-img img {{ width:100%; height:100%; object-fit:cover; }}
+.capa-card:hover .capa-img {{ transform:translateY(-3px); }}
+.capa-card strong {{ display:block; font-size:14.5px; font-weight:800; line-height:1.25; margin-top:8px; }}
+.capa-card small {{ color:var(--texto-suave); font-size:12.5px; }}
+
+/* ---------- Perguntas ---------- */
+.faq {{ margin-top:28px; }}
+.faq details {{ border-bottom:1px solid var(--borda); padding:18px 0; }}
+.faq summary {{ font-weight:800; font-size:17px; cursor:pointer; list-style:none; display:flex;
+  justify-content:space-between; align-items:center; gap:16px; min-height:48px; }}
+.faq summary::-webkit-details-marker {{ display:none; }}
+.faq summary::after {{ content:'+'; color:var(--verde-pai); font-size:24px; font-weight:900; }}
+.faq details[open] summary::after {{ content:'−'; }}
+.faq details p {{ margin-top:10px; color:var(--texto-suave); max-width:68ch; }}
+
+/* ---------- Avise-me ---------- */
+.avisar {{ text-align:center; background:#fff; border-top:1px solid var(--borda); }}
+/* A turma de personagens, lado a lado, em cima do convite */
+.turma {{ display:flex; justify-content:center; margin-bottom:18px; }}
+.turma img {{ width:clamp(54px,14vw,76px); height:clamp(54px,14vw,76px); object-fit:cover;
+  border-radius:50%; background:#fff; border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(13,27,42,.12); margin-left:-10px; }}
+.turma img:first-child {{ margin-left:0; }}
+
+/* ---------- Rodapé ---------- */
+.rodape {{ background:var(--azul-noite); color:rgba(255,255,255,.66); padding:54px 24px 34px; }}
+.rodape a {{ color:rgba(255,255,255,.85); text-decoration:none; }}
+.rodape a:hover {{ color:#fff; text-decoration:underline; }}
+.rodape-grade {{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; }}
+.rodape h4 {{ color:#fff; font-size:14px; font-weight:800; margin-bottom:12px; letter-spacing:.04em; text-transform:uppercase; }}
+.rodape ul {{ list-style:none; }}
+.rodape li {{ margin-bottom:8px; font-size:14.5px; }}
+.rodape .marca {{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }}
+.rodape .marca img {{ width:40px; height:40px; border-radius:11px; }}
+.sociais {{ display:flex; gap:10px; margin-top:16px; }}
+.sociais a {{ width:48px; height:48px; border-radius:12px; background:rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center; }}
+.sociais a:hover {{ background:var(--verde-pai); }}
+.sociais svg {{ width:20px; height:20px; fill:#fff; }}
+.creditos {{ margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.10); font-size:13px; }}
+
+/* ---------- Celular: tudo em uma coluna ---------- */
+@media (max-width:860px) {{
+  .faixa {{ padding:48px 20px; }}
+  .heroi-grade, .grade-3, .grade-2, .mov-grade {{ grid-template-columns:1fr; }}
+  .heroi-arte {{ order:-1; }}            /* no celular, a ilustração vem primeiro */
+  .heroi p.chamada {{ max-width:none; }}
+  .acoes .botao {{ width:100%; text-align:center; }}
+  .rodape-grade {{ grid-template-columns:1fr 1fr; }}
+  .rodape-grade > div:first-child {{ grid-column:1 / -1; }}
+  h1, h2 {{ overflow-wrap:break-word; }}
+}}
+/* Em celular não existe "passar o mouse": o efeito ficaria grudado no toque. */
+@media (hover:none) {{
+  .botao:hover {{ transform:none; box-shadow:0 4px 16px rgba(26,122,94,.28); }}
+  .capa-card:hover .capa-img {{ transform:none; }}
+  .sociais a:hover {{ background:rgba(255,255,255,.08); }}
+}}
+/* Quem pediu "reduzir movimento" no aparelho não vê animação nem vídeo rodando. */
+@media (prefers-reduced-motion:reduce) {{
+  * {{ animation:none !important; transition:none !important; }}
+  html {{ scroll-behavior:auto; }}
+}}
+</style>
+</head>
+<body>
+
+<nav class="langbar" aria-label="{idiomas_rotulo}">
+  {faixa_idiomas}
+</nav>
+
+<!-- ===================== HERÓI ===================== -->
+<header class="faixa heroi">
+  <div class="interno heroi-grade">
+    <div>
+      <div class="marca-topo">
+        <img src="/img/icone.webp" alt="" width="128" height="128">
+        <span>SameSTORY</span>
+      </div>
+      <h1>{h1}</h1>
+      <p class="chamada">{chamada}</p>
+      <div class="acoes">
+        <!-- Antes do lançamento: "Avise-me". No dia da publicação na Play,
+             trocar este botão pelo link da loja (no gerar_home.py). -->
+        <a class="botao" href="#avisar">{btn_avisar}</a>
+        <a class="botao botao-secundario" href="#como-funciona">{btn_como}</a>
+      </div>
+      <p class="nota-loja">{nota}</p>
+    </div>
+    <div class="heroi-arte">
+      <img src="/img/heroi.webp" alt="{heroi_alt}" width="1000" height="659" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="faixa" id="como-funciona" style="background:#fff; border-bottom:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">{como_sob}</p>
+    <h2>{como_h2}</h2>
+    <div class="grade-2">
+{passos}
+    </div>
+    <p class="como-nota">{como_nota}</p>
+  </div>
+</section>
+
+<!-- ===================== EM MOVIMENTO =====================
+     Regra de posicionamento: o movimento é o SEGUNDO argumento, nunca o
+     primeiro. O título amarra movimento + a voz do adulto numa frase só. -->
+<section class="faixa faixa-noite" id="movimento">
+  <div class="interno mov-grade">
+    <div>
+      <p class="sobrancelha">{mov_sob}</p>
+      <h2>{mov_h2}</h2>
+      <p style="color:rgba(255,255,255,.78); margin-top:12px">{mov_p}</p>
+      <ul class="mov-lista">
+{mov_lista}
+      </ul>
+      <p class="mov-nota">{mov_nota}</p>
+    </div>
+    <div class="mov-demo" role="img" aria-label="{mov_alt}">
+      <figure class="quadro">
+        <div class="quadro-caixa"><img src="/img/movimento-classico.webp" alt="" width="560" height="560" loading="lazy"></div>
+        <figcaption>{cap_classico}</figcaption>
+      </figure>
+      <figure class="quadro quadro-vivo">
+        <div class="quadro-caixa">
+          <!-- O vídeo de capa da Bebê Luca 01: mudo, em laço, só começa
+               quando aparece na tela (ver o script no fim da página). -->
+          <video id="video-mov" muted loop playsinline preload="none" poster="/img/movimento-classico.webp"
+                 src="/e/bebe_luca_zumbi_do_bem_01/cover.mp4" aria-hidden="true"></video>
+          <span class="selos"><span class="selo selo-mov">{selo_mov}</span></span>
+        </div>
+        <figcaption>{cap_mov}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARA QUEM É ===================== -->
+<section class="faixa">
+  <div class="interno">
+    <p class="sobrancelha">{quem_sob}</p>
+    <h2>{quem_h2}</h2>
+    <div class="grade-2">
+{quem}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESTÓRIAS =====================
+     Liga a página principal às 25 páginas /e/<id> (bom para o Google) e
+     mostra as capas reais, como a Biblioteca do app. -->
+<section class="faixa" id="estorias" style="background:#fff; border-top:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">{est_sob}</p>
+    <h2>{est_h2}</h2>
+    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">{est_p}</p>
+{fileiras}
+  </div>
+</section>
+
+<!-- ===================== PERGUNTAS =====================
+     O texto daqui é o MESMO do JSON-LD do <head> (o script gera os dois
+     da mesma fonte, então nunca divergem). -->
+<section class="faixa" id="perguntas" style="border-top:1px solid var(--borda)">
+  <div class="interno">
+    <p class="sobrancelha">{faq_sob}</p>
+    <h2>{faq_h2}</h2>
+    <div class="faq">
+{faq}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVISE-ME =====================
+     Um link "mailto" abre o e-mail do visitante já preenchido. O endereço
+     fica escrito embaixo para quem não tem programa de e-mail. -->
+<section class="faixa avisar" id="avisar">
+  <div class="interno" style="max-width:640px">
+    <div class="turma" aria-hidden="true">
+{turma}
+    </div>
+    <h2>{avisar_h2}</h2>
+    <p style="color:var(--texto-suave); margin:14px 0 26px">{avisar_p}</p>
+    <a class="botao" href="{mailto}">{avisar_btn}</a>
+    <p style="color:var(--texto-suave); font-size:14px; margin-top:16px">
+      {avisar_ou} <a href="mailto:{email}" style="color:var(--verde-pai); font-weight:800">{email}</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="interno">
+    <div class="rodape-grade">
+      <div>
+        <div class="marca"><img src="/img/icone.webp" alt="" width="128" height="128"><strong style="color:#fff; font-size:18px">SameSTORY</strong></div>
+        <p style="font-size:14.5px; max-width:34ch">{rod_frase}</p>
+        <div class="sociais">
+          <a href="https://www.instagram.com/SameSTORYapp" rel="me noopener" target="_blank" aria-label="{social} Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 100 8.32 4.16 4.16 0 000-8.32zm0 6.86a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.3-7.02a.97.97 0 11-1.94 0 .97.97 0 011.94 0z"/></svg>
+          </a>
+          <a href="https://x.com/SameSTORYapp" rel="me noopener" target="_blank" aria-label="{social} X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.22-6.82-5.96 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.02 4.13H5.06z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@samestoryapp_" rel="me noopener" target="_blank" aria-label="{social} TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.2v12.9a2.6 2.6 0 11-1.87-2.5V10.1a5.77 5.77 0 105.07 5.73V9.4a7.42 7.42 0 004.33 1.39V7.6a4.3 4.3 0 01-3.27-1.78z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>{rod_app}</h4>
+        <ul>
+          <li><a href="#como-funciona">{l_como}</a></li>
+          <li><a href="#movimento">{l_mov}</a></li>
+          <li><a href="#estorias">{l_est}</a></li>
+          <li><a href="#perguntas">{l_faq}</a></li>
+          <li><a href="/{a_sobre}">{l_sobre}</a></li>
+          <li><a href="mailto:{email}">{l_contato}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{rod_legal}</h4>
+        <ul>
+          <li><a href="/{a_priv}">{l_priv}</a></li>
+          <li><a href="/{a_termos}">{l_termos}</a></li>
+          <li><a href="/{a_excluir}">{l_excluir}</a></li>
+          <li><a href="/{a_criancas}">{l_criancas}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{rod_idiomas}</h4>
+        <ul>
+{rod_idiomas_lista}
+        </ul>
+      </div>
+    </div>
+    <div class="creditos">© <span id="ano">2026</span> {creditos}</div>
+  </div>
+</footer>
+
+<script>
+// 1) O ano do rodapé se atualiza sozinho.
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// 2) O vídeo do "Em movimento" só baixa e roda quando aparece na tela,
+//    e nunca para quem pediu "reduzir movimento" no aparelho.
+(function () {{
+  var video = document.getElementById('video-mov');
+  if (!video) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) {{ video.play().catch(function(){{}}); return; }}
+  new IntersectionObserver(function (itens) {{
+    itens.forEach(function (item) {{
+      if (item.isIntersecting) video.play().catch(function(){{}});
+      else video.pause();
+    }});
+  }}, {{ threshold: 0.35 }}).observe(video);
+}})();
+</script>
+</body>
+</html>
+"""
+
+# =============================================================================
+# MONTAGEM DE CADA PÁGINA
+# =============================================================================
+def montar(cod, catalogo):
+    T = TEXTOS[cod]
+    A = ARQ[cod]
+    url = DOMINIO + CAMINHO[cod]
+    hreflang = "\n".join(f'<link rel="alternate" hreflang="{TEXTOS[c]["html_lang"]}" href="{DOMINIO}{CAMINHO[c]}">' for c in ORDEM)
+    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}/en/">'
+
+    # As duas formas de ler (ilustrações das telas do app):
+    # lado a lado num aparelho só (home_um_aparelho) e à distância (home_dois_aparelhos).
+    imgs = [("/img/forma-juntos.webp", 600, 400), ("/img/passo-parear.webp", 640, 427)]
+    passos = []
+    for (rotulo, h3, p, alt), (src, w, h) in zip(T["formas"], imgs):
+        passos.append(f'''      <div class="cartao passo">
+        <div class="passo-arte"><img src="{src}" alt="{e(alt)}" class="contida" width="{w}" height="{h}" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="forma-rotulo">{rotulo}</span>
+          <h3>{h3}</h3>
+          <p>{p}</p>
+        </div>
+      </div>''')
+    quem = "\n".join(f'''      <div class="cartao"><h3>{t}</h3><p>{p}</p></div>''' for t, p in T["quem"])
+    faq = "\n".join(f'''      <details{" open" if i == 0 else ""}>
+        <summary>{e(q)}</summary>
+        <p>{e(a)}</p>
+      </details>''' for i, (q, a) in enumerate(T["faq"]))
+    mailto = "mailto:%s?subject=%s&body=%s" % (EMAIL, urllib.parse.quote(T["mail_assunto"]), urllib.parse.quote(T["mail_corpo"]))
+    rod_idiomas_lista = "\n".join(f'          <li><a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}">{NOME_IDIOMA[c]}</a></li>' for c in ORDEM)
+
+    campos = {k: v for k, v in T.items() if isinstance(v, str)}
+    # textos que entram em atributos HTML precisam de escape
+    for k in ("title", "description", "og_title", "og_desc", "og_alt", "heroi_alt", "mov_alt"):
+        campos[k] = e(T[k])
+    campos.update(
+        nome_idioma=NOME_IDIOMA[cod], url=url, dominio=DOMINIO, hreflang=hreflang,
+        json_ld=json_ld(cod, T), faixa_idiomas=faixa_idiomas(cod),
+        passos="\n".join(passos), quem=quem, faq=faq,
+        mov_lista="\n".join(f"        <li>{li}</li>" for li in T["mov_lista"]),
+        fileiras=fileiras_de_estorias(cod, T, catalogo),
+        mailto=e(mailto), email=EMAIL,
+        turma="\n".join(f'      <img src="/img/personagens/{pid}.webp" alt="" width="240" height="240" loading="lazy">' for pid in PERSONAGENS), rod_idiomas_lista=rod_idiomas_lista,
+        a_priv=A["priv"], a_termos=A["termos"], a_excluir=A["excluir"],
+        a_criancas=A["criancas"], a_sobre=A["sobre"],
+    )
+    return MOLDE.format(**campos)
+
+
+def gravar_sitemap(catalogo):
+    """Mapa do site para o Google (o robots.txt aponta para ele): as 7 páginas
+    principais, as páginas de cada estória e as páginas fixas dos 7 idiomas."""
+    import datetime
+    hoje = datetime.date.today().isoformat()
+    urls = [DOMINIO + CAMINHO[c] for c in ORDEM]
+    urls += [f"{DOMINIO}/e/{s['id']}/" for s in catalogo]
+    for c in ORDEM:
+        urls += [f"{DOMINIO}/{arq}" for arq in ARQ[c].values()]
+    linhas = "\n".join(f"  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls)
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + linhas + "\n</urlset>\n",
+        encoding="utf-8")
+    print(f"  ✅ sitemap.xml com {len(urls)} endereços")
+
+
+def main():
+    catalogo = json.loads(CATALOGO.read_text(encoding="utf-8"))["stories"]
+    catalogo = [s for s in catalogo if "dummy" not in s["id"]]
+    faltando = [s["id"] for s in catalogo if not (SITE / "img" / "capas" / (s["id"] + ".webp")).exists()]
+    if faltando:
+        print("⚠️  Falta a miniatura da capa (img/capas/) de:", ", ".join(faltando))
+    for cod in ORDEM:
+        destino = SITE / "index.html" if cod == "pt" else SITE / cod / "index.html"
+        destino.parent.mkdir(exist_ok=True)
+        destino.write_text(montar(cod, catalogo), encoding="utf-8")
+        print(f"  ✅ {CAMINHO[cod]:5} → {destino.relative_to(SITE)}")
+    gravar_sitemap(catalogo)
+    print(f"\nPronto: 7 páginas, {len(catalogo)} estórias em cada.")
+
+
+if __name__ == "__main__":
+    main()

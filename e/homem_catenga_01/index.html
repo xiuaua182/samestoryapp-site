@@ -23,7 +23,7 @@
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
   --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
-  --dourado:#D4A340;     /* selo premium */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -72,11 +72,14 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-.selo-premium{
-  display:none;   /* "inline-block" se premium, "none" se free */
-  background:var(--dourado);color:#fff;font-size:.72rem;font-weight:800;
-  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
-}
+/* Selos iguais aos da Biblioteca do app (D-SITE-3):
+   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
+   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{display:none;background:var(--verde-pai)}
+.selo-mov{display:inline-block;background:#2A6DB5}
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -107,7 +110,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <span class="selo-premium">PREMIUM</span>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -115,7 +118,7 @@ footer a{color:var(--azul-noite)}
   </div>
 </div>
 
-<footer><a id="ui-politica" href=""></a></footer>
+<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
 
 <script>
 /* ============================================================
@@ -127,7 +130,7 @@ footer a{color:var(--azul-noite)}
    ============================================================ */
 
 // Todos os textos, já embutidos na página pelo script Python:
-const DADOS = {"pt": {"titulo": "A origem do Homem Catenga", "descricao": "Severino trabalhava a terra debaixo do sol quando uma catenga encantada o mordeu.\nDaquele dia em diante, o agreste ganhou um defensor de escamas e cauda.\nE ele vai precisar dela: milhares de gafanhotos estão chegando.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "The Origin of Gecko Man", "descricao": "Severino was working the soil under the sun when an enchanted gecko bit him.\nFrom that day on, the backcountry had a defender with scales and a tail.\nAnd he is going to need it: thousands of locusts are on their way.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "El origen del Hombre Lagartija", "descricao": "Severino trabajaba la tierra bajo el sol cuando una lagartija encantada lo mordió.\nDesde aquel día, el secano tuvo un defensor con escamas y cola.\nY la va a necesitar: miles de langostas están llegando.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "L'origine dell'Uomo Lucertola", "descricao": "Severino lavorava la terra sotto il sole quando una lucertola incantata lo morse.\nDa quel giorno l'entroterra ebbe un difensore con squame e coda.\nE gli servirà: migliaia di cavallette stanno arrivando.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Wie der Echsenmann entstand", "descricao": "Severino bearbeitete die Erde unter der Sonne, als eine verzauberte Eidechse ihn biss.\nVon diesem Tag an hatte das Hinterland einen Beschützer mit Schuppen und Schwanz.\nUnd er wird ihn brauchen: Tausende Heuschrecken sind unterwegs.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "Les origines de l'Homme Margouillat", "descricao": "Séverino travaillait la terre sous le soleil quand un margouillat enchanté le mordit.\nÀ partir de ce jour, l'arrière-pays eut un défenseur à écailles et à queue.\nEt il va en avoir besoin : des milliers de sauterelles arrivent.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Hoe Hagedisman ontstond", "descricao": "Severino bewerkte de grond onder de zon toen een betoverde hagedis hem beet.\nVanaf die dag had het achterland een beschermer met schubben en een staart.\nEn hij zal hem nodig hebben: duizenden sprinkhanen zijn onderweg.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+const DADOS = {"pt": {"titulo": "A origem do Homem Catenga", "descricao": "Severino trabalhava a terra debaixo do sol quando uma catenga encantada o mordeu.\nDaquele dia em diante, o agreste ganhou um defensor de escamas e cauda.\nE ele vai precisar dela: milhares de gafanhotos estão chegando.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html", "gratis": "Grátis", "movimento": "✨ Em movimento", "inicio": "Conheça o SameSTORY", "home": "/"}, "en": {"titulo": "The Origin of Gecko Man", "descricao": "Severino was working the soil under the sun when an enchanted gecko bit him.\nFrom that day on, the backcountry had a defender with scales and a tail.\nAnd he is going to need it: thousands of locusts are on their way.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html", "gratis": "Free", "movimento": "✨ In motion", "inicio": "Discover SameSTORY", "home": "/en/"}, "es": {"titulo": "El origen del Hombre Lagartija", "descricao": "Severino trabajaba la tierra bajo el sol cuando una lagartija encantada lo mordió.\nDesde aquel día, el secano tuvo un defensor con escamas y cola.\nY la va a necesitar: miles de langostas están llegando.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html", "gratis": "Gratis", "movimento": "✨ En movimiento", "inicio": "Conoce SameSTORY", "home": "/es/"}, "it": {"titulo": "L'origine dell'Uomo Lucertola", "descricao": "Severino lavorava la terra sotto il sole quando una lucertola incantata lo morse.\nDa quel giorno l'entroterra ebbe un difensore con squame e coda.\nE gli servirà: migliaia di cavallette stanno arrivando.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Scopri SameSTORY", "home": "/it/"}, "de": {"titulo": "Wie der Echsenmann entstand", "descricao": "Severino bearbeitete die Erde unter der Sonne, als eine verzauberte Eidechse ihn biss.\nVon diesem Tag an hatte das Hinterland einen Beschützer mit Schuppen und Schwanz.\nUnd er wird ihn brauchen: Tausende Heuschrecken sind unterwegs.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html", "gratis": "Kostenlos", "movimento": "✨ In motion", "inicio": "SameSTORY entdecken", "home": "/de/"}, "fr": {"titulo": "Les origines de l'Homme Margouillat", "descricao": "Séverino travaillait la terre sous le soleil quand un margouillat enchanté le mordit.\nÀ partir de ce jour, l'arrière-pays eut un défenseur à écailles et à queue.\nEt il va en avoir besoin : des milliers de sauterelles arrivent.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html", "gratis": "Gratuit", "movimento": "✨ In motion", "inicio": "Découvrir SameSTORY", "home": "/fr/"}, "nl": {"titulo": "Hoe Hagedisman ontstond", "descricao": "Severino bewerkte de grond onder de zon toen een betoverde hagedis hem beet.\nVanaf die dag had het achterland een beschermer met schubben en een staart.\nEn hij zal hem nodig hebben: duizenden sprinkhanen zijn onderweg.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Ontdek SameSTORY", "home": "/nl/"}};
 
 // Lista de idiomas na ordem das bandeiras:
 const IDIOMAS = [{"cod": "pt", "bandeira": "🇧🇷"}, {"cod": "en", "bandeira": "🇺🇸"}, {"cod": "es", "bandeira": "🇪🇸"}, {"cod": "it", "bandeira": "🇮🇹"}, {"cod": "de", "bandeira": "🇩🇪"}, {"cod": "fr", "bandeira": "🇫🇷"}, {"cod": "nl", "bandeira": "🇳🇱"}];
@@ -150,6 +153,11 @@ function aplicarIdioma(cod){
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
+  document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-mov").textContent = d.movimento;
+  const ini = document.getElementById("ui-inicio");   // volta à página principal
+  ini.textContent = d.inicio;
+  ini.href = d.home;
   const pol = document.getElementById("ui-politica");
   pol.textContent = d.politica;
   pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma

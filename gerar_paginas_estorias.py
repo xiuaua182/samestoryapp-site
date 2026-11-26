@@ -8,8 +8,8 @@
 #   o título e a descrição — nos 7 idiomas, com bandeirinhas para trocar.
 #   Também copia a imagem da capa para junto da página.
 #
-#   O resultado fica numa pasta chamada "e/" (de "estória"), pronta para você
-#   copiar para o site no GitHub Pages. A página final vai viver em:
+#   O resultado vai direto para a pasta "e/" (de "estória") deste site.
+#   Confira com "git status" antes de publicar. A página final vai viver em:
 #       https://samestoryapp.com/e/<id_da_estoria>/
 #
 #   O botão "Baixar no Google Play" já carrega um "bilhetinho" (o referrer)
@@ -17,8 +17,10 @@
 #   pela Play Store; quando o app ganhar o código do Install Referrer
 #   (pós-lançamento), ele vai ler o bilhetinho e abrir a estória certa.
 #
-# COMO RODAR (no terminal do Ubuntu):
+# COMO RODAR (no Terminal do Mac, dentro da pasta do site):
 #   python3 gerar_paginas_estorias.py
+#   Depois rode também o gerar_home.py: ele monta a página principal com
+#   as capas que este script deixa em e/<id>/cover.webp.
 #
 # É IDEMPOTENTE: pode rodar quantas vezes quiser; ele sempre refaz as páginas
 # a partir do catálogo atual. Estória nova no catálogo = rodar de novo.
@@ -34,15 +36,15 @@ from pathlib import Path  # jeito moderno de lidar com caminhos de pasta
 # -----------------------------------------------------------------------------
 
 # Onde está o projeto Flutter no seu computador:
-PROJETO = Path.home() / "Documentos" / "read_to_them"
+PROJETO = Path.home() / "projetos" / "Same-STORY"
 
 # De onde o script LÊ:
 CAMINHO_CATALOG = PROJETO / "assets" / "data" / "catalog.json"
 PASTA_ESTORIAS = PROJETO / "assets" / "stories"   # aqui moram as capas
 
-# Para onde o script ESCREVE (a pasta "e/" pronta para o site).
-# Ela é criada ao lado deste script, para você conferir antes de publicar.
-PASTA_SAIDA = Path(__file__).parent / "saida_site" / "e"
+# Para onde o script ESCREVE: a pasta "e/" do próprio site.
+# O git é a rede de segurança: "git diff" mostra o que mudou antes de publicar.
+PASTA_SAIDA = Path(__file__).parent / "e"
 
 # Endereço público do site (usado nos links e na prévia do WhatsApp):
 DOMINIO = "https://samestoryapp.com"
@@ -78,6 +80,10 @@ TEXTOS_UI = {
         "botao": "Baixar no Google Play",
         "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.",
         "politica": "Política de privacidade",
+        "gratis": "Grátis",
+        "movimento": "✨ Em movimento",
+        "inicio": "Conheça o SameSTORY",
+        "home": "/",
     },
     "en": {
         "app": "SameSTORY",
@@ -85,6 +91,10 @@ TEXTOS_UI = {
         "botao": "Get it on Google Play",
         "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.",
         "politica": "Privacy policy",
+        "gratis": "Free",
+        "movimento": "✨ In motion",
+        "inicio": "Discover SameSTORY",
+        "home": "/en/",
     },
     "es": {
         "app": "SameSTORY",
@@ -92,6 +102,10 @@ TEXTOS_UI = {
         "botao": "Descargar en Google Play",
         "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.",
         "politica": "Política de privacidad",
+        "gratis": "Gratis",
+        "movimento": "✨ En movimiento",
+        "inicio": "Conoce SameSTORY",
+        "home": "/es/",
     },
     "it": {
         "app": "SameSTORY",
@@ -99,6 +113,10 @@ TEXTOS_UI = {
         "botao": "Scarica su Google Play",
         "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.",
         "politica": "Informativa sulla privacy",
+        "gratis": "Gratis",
+        "movimento": "✨ In motion",
+        "inicio": "Scopri SameSTORY",
+        "home": "/it/",
     },
     "de": {
         "app": "SameSTORY",
@@ -106,6 +124,10 @@ TEXTOS_UI = {
         "botao": "Bei Google Play laden",
         "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.",
         "politica": "Datenschutzerklärung",
+        "gratis": "Kostenlos",
+        "movimento": "✨ In motion",
+        "inicio": "SameSTORY entdecken",
+        "home": "/de/",
     },
     "fr": {
         "app": "SameSTORY",
@@ -113,6 +135,10 @@ TEXTOS_UI = {
         "botao": "Télécharger sur Google Play",
         "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.",
         "politica": "Politique de confidentialité",
+        "gratis": "Gratuit",
+        "movimento": "✨ In motion",
+        "inicio": "Découvrir SameSTORY",
+        "home": "/fr/",
     },
     "nl": {
         "app": "SameSTORY",
@@ -120,6 +146,10 @@ TEXTOS_UI = {
         "botao": "Downloaden in Google Play",
         "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.",
         "politica": "Privacybeleid",
+        "gratis": "Gratis",
+        "movimento": "✨ In motion",
+        "inicio": "Ontdek SameSTORY",
+        "home": "/nl/",
     },
 }
 
@@ -157,7 +187,7 @@ MOLDE_HTML = """<!DOCTYPE html>
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
   --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
-  --dourado:#D4A340;     /* selo premium */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -206,11 +236,14 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-.selo-premium{
-  display:__MOSTRA_PREMIUM__;   /* "inline-block" se premium, "none" se free */
-  background:var(--dourado);color:#fff;font-size:.72rem;font-weight:800;
-  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
-}
+/* Selos iguais aos da Biblioteca do app (D-SITE-3):
+   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
+   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{display:__MOSTRA_GRATIS__;background:var(--verde-pai)}
+.selo-mov{display:__MOSTRA_MOV__;background:#2A6DB5}
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -241,7 +274,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <span class="selo-premium">PREMIUM</span>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -249,7 +282,7 @@ footer a{color:var(--azul-noite)}
   </div>
 </div>
 
-<footer><a id="ui-politica" href=""></a></footer>
+<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
 
 <script>
 /* ============================================================
@@ -284,6 +317,11 @@ function aplicarIdioma(cod){
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
+  document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-mov").textContent = d.movimento;
+  const ini = document.getElementById("ui-inicio");   // volta à página principal
+  ini.textContent = d.inicio;
+  ini.href = d.home;
   const pol = document.getElementById("ui-politica");
   pol.textContent = d.politica;
   pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma
@@ -338,6 +376,10 @@ def montar_dados_da_estoria(estoria):
             "botao": ui["botao"],
             "politica": ui["politica"],
             "arquivoPolitica": arquivo_politica,
+            "gratis": ui["gratis"],
+            "movimento": ui["movimento"],
+            "inicio": ui["inicio"],
+            "home": ui["home"],
         }
     return dados
 
@@ -361,7 +403,11 @@ def gerar_pagina(estoria):
     dados = montar_dados_da_estoria(estoria)
     titulo_pt = dados["pt"]["titulo"]
     desc_curta_pt = estoria.get("description", "")
-    eh_premium = estoria.get("tier") == "premium"
+    eh_gratis = estoria.get("tier") == "free"
+    # "Em movimento" só quando o catálogo diz que tem E a pasta da estória
+    # tem vídeo de verdade — prometer movimento sem vídeo é o pior defeito.
+    pasta_mov = PASTA_ESTORIAS / estoria["folder"] / "movimento"
+    tem_mov = bool(estoria.get("movimento")) and any(pasta_mov.glob("*.mp4"))
 
     # Lista de idiomas para o JavaScript desenhar as bandeiras:
     idiomas_js = [{"cod": cod, "bandeira": band} for cod, _s, band, _p in IDIOMAS]
@@ -372,7 +418,8 @@ def gerar_pagina(estoria):
         .replace("__DESC_PT__", html.escape(desc_curta_pt, quote=True))
         .replace("__URL_CAPA__", f"{DOMINIO}/e/{id_estoria}/cover.webp")
         .replace("__LINK_PLAY__", LINK_PLAY.format(id_estoria=id_estoria))
-        .replace("__MOSTRA_PREMIUM__", "inline-block" if eh_premium else "none")
+        .replace("__MOSTRA_GRATIS__", "inline-block" if eh_gratis else "none")
+        .replace("__MOSTRA_MOV__", "inline-block" if tem_mov else "none")
         # ensure_ascii=False mantém acentos legíveis; o json.dumps já escapa
         # aspas sozinho, então o texto entra seguro no JavaScript:
         .replace("__DADOS_JSON__", json.dumps(dados, ensure_ascii=False))
@@ -412,7 +459,7 @@ def main():
 
     print(f"\nPronto: {geradas} página(s) gerada(s), {puladas} pulada(s).")
     print(f"Resultado em: {PASTA_SAIDA}")
-    print("Próximo passo: copiar a pasta 'e' para o repositório do site e publicar.")
+    print("Próximo passo: rodar o gerar_home.py e conferir com 'git status'.")
 
 
 # Esta linha significa: "se este arquivo for executado direto, rode o main()".

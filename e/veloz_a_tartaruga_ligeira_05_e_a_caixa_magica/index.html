@@ -23,7 +23,7 @@
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
   --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
-  --dourado:#D4A340;     /* selo premium */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -72,11 +72,14 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-.selo-premium{
-  display:none;   /* "inline-block" se premium, "none" se free */
-  background:var(--dourado);color:#fff;font-size:.72rem;font-weight:800;
-  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
-}
+/* Selos iguais aos da Biblioteca do app (D-SITE-3):
+   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
+   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{display:none;background:var(--verde-pai)}
+.selo-mov{display:inline-block;background:#2A6DB5}
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -107,7 +110,7 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <span class="selo-premium">PREMIUM</span>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
@@ -115,7 +118,7 @@ footer a{color:var(--azul-noite)}
   </div>
 </div>
 
-<footer><a id="ui-politica" href=""></a></footer>
+<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
 
 <script>
 /* ============================================================
@@ -127,7 +130,7 @@ footer a{color:var(--azul-noite)}
    ============================================================ */
 
 // Todos os textos, já embutidos na página pelo script Python:
-const DADOS = {"pt": {"titulo": "Veloz e a caixa mágica", "descricao": "Num dia de outono, uma caixa brilhante cai do céu bem na clareira.\nBox e Veloz descobrem que ela guarda a imagem das duas, travada como se o tempo tivesse parado.\nO que começou como medo vira brincadeira — até o pescoço doer.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "Speedy and the Magic Box", "descricao": "On an autumn day, a shiny box falls from the sky right into the clearing.\nBox and Speedy discover it holds a picture of them both, frozen as if time had stopped.\nWhat started as fear turns into a game — until their necks start aching.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "Veloz y la caja mágica", "descricao": "Un día de otoño, una caja brillante cae del cielo justo en el claro.\nBox y Veloz descubren que guarda la imagen de las dos, congelada como si el tiempo se hubiera parado.\nLo que empezó como miedo se convierte en juego, hasta que les duele el cuello.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "Veloce e la scatola magica", "descricao": "In una giornata d'autunno, una scatola luccicante cade dal cielo proprio nella radura.\nBox e Veloce scoprono che conserva la loro immagine, bloccata come se il tempo si fosse fermato.\nQuella che era paura diventa un gioco — finché non fa male il collo.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Blitzi und die Zauberkiste", "descricao": "An einem Herbsttag fällt eine glitzernde Kiste vom Himmel mitten auf die Lichtung.\nBox und Blitzi entdecken, dass sie ihr Bild festhält, eingefroren, als wäre die Zeit stehen geblieben.\nWas als Angst anfing, wird zum Spiel — bis der Nacken wehtut.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "Rapida et la boîte magique", "descricao": "Un jour d'automne, une boîte brillante tombe du ciel en pleine clairière.\nBox et Rapida découvrent qu'elle garde leur image à toutes les deux, figée comme si le temps s'était arrêté.\nCe qui commençait par de la peur devient un jeu — jusqu'à ce que le cou fasse mal.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Flitsie en de toverdoos", "descricao": "Op een herfstdag valt er een glinsterende doos uit de lucht, midden op de open plek.\nBox en Flitsie ontdekken dat hij hun beeld bewaart, bevroren alsof de tijd stil is blijven staan.\nWat als angst begon, wordt een spel — tot hun nek pijn doet.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+const DADOS = {"pt": {"titulo": "Veloz e a caixa mágica", "descricao": "Num dia de outono, uma caixa brilhante cai do céu bem na clareira.\nBox e Veloz descobrem que ela guarda a imagem das duas, travada como se o tempo tivesse parado.\nO que começou como medo vira brincadeira — até o pescoço doer.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html", "gratis": "Grátis", "movimento": "✨ Em movimento", "inicio": "Conheça o SameSTORY", "home": "/"}, "en": {"titulo": "Speedy and the Magic Box", "descricao": "On an autumn day, a shiny box falls from the sky right into the clearing.\nBox and Speedy discover it holds a picture of them both, frozen as if time had stopped.\nWhat started as fear turns into a game — until their necks start aching.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html", "gratis": "Free", "movimento": "✨ In motion", "inicio": "Discover SameSTORY", "home": "/en/"}, "es": {"titulo": "Veloz y la caja mágica", "descricao": "Un día de otoño, una caja brillante cae del cielo justo en el claro.\nBox y Veloz descubren que guarda la imagen de las dos, congelada como si el tiempo se hubiera parado.\nLo que empezó como miedo se convierte en juego, hasta que les duele el cuello.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html", "gratis": "Gratis", "movimento": "✨ En movimiento", "inicio": "Conoce SameSTORY", "home": "/es/"}, "it": {"titulo": "Veloce e la scatola magica", "descricao": "In una giornata d'autunno, una scatola luccicante cade dal cielo proprio nella radura.\nBox e Veloce scoprono che conserva la loro immagine, bloccata come se il tempo si fosse fermato.\nQuella che era paura diventa un gioco — finché non fa male il collo.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Scopri SameSTORY", "home": "/it/"}, "de": {"titulo": "Blitzi und die Zauberkiste", "descricao": "An einem Herbsttag fällt eine glitzernde Kiste vom Himmel mitten auf die Lichtung.\nBox und Blitzi entdecken, dass sie ihr Bild festhält, eingefroren, als wäre die Zeit stehen geblieben.\nWas als Angst anfing, wird zum Spiel — bis der Nacken wehtut.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html", "gratis": "Kostenlos", "movimento": "✨ In motion", "inicio": "SameSTORY entdecken", "home": "/de/"}, "fr": {"titulo": "Rapida et la boîte magique", "descricao": "Un jour d'automne, une boîte brillante tombe du ciel en pleine clairière.\nBox et Rapida découvrent qu'elle garde leur image à toutes les deux, figée comme si le temps s'était arrêté.\nCe qui commençait par de la peur devient un jeu — jusqu'à ce que le cou fasse mal.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html", "gratis": "Gratuit", "movimento": "✨ In motion", "inicio": "Découvrir SameSTORY", "home": "/fr/"}, "nl": {"titulo": "Flitsie en de toverdoos", "descricao": "Op een herfstdag valt er een glinsterende doos uit de lucht, midden op de open plek.\nBox en Flitsie ontdekken dat hij hun beeld bewaart, bevroren alsof de tijd stil is blijven staan.\nWat als angst begon, wordt een spel — tot hun nek pijn doet.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Ontdek SameSTORY", "home": "/nl/"}};
 
 // Lista de idiomas na ordem das bandeiras:
 const IDIOMAS = [{"cod": "pt", "bandeira": "🇧🇷"}, {"cod": "en", "bandeira": "🇺🇸"}, {"cod": "es", "bandeira": "🇪🇸"}, {"cod": "it", "bandeira": "🇮🇹"}, {"cod": "de", "bandeira": "🇩🇪"}, {"cod": "fr", "bandeira": "🇫🇷"}, {"cod": "nl", "bandeira": "🇳🇱"}];
@@ -150,6 +153,11 @@ function aplicarIdioma(cod){
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
+  document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-mov").textContent = d.movimento;
+  const ini = document.getElementById("ui-inicio");   // volta à página principal
+  ini.textContent = d.inicio;
+  ini.href = d.home;
   const pol = document.getElementById("ui-politica");
   pol.textContent = d.politica;
   pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma

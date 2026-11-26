@@ -10,7 +10,7 @@
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
 <meta property="og:title" content="Homem Catenga e o EscorPEÃO · Na Mesma Estória">
 <meta property="og:description" content="O lixo da cidade criou um vilão de ferrão — e ele já foi só um homem que ninguém chamava pelo nome.">
-<meta property="og:image" content="https://samestoryapp.com/e/homem_catenga_03_escorPEAO/cover.webp">
+<meta property="og:image" content="https://samestoryapp.com/e/homem_catenga_03_escorpeao/cover.webp">
 <meta property="og:type" content="website">
 
 <!-- Carrega a fonte Nunito (a mesma do app) direto do Google. -->
@@ -23,7 +23,7 @@
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
   --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
-  --dourado:#D4A340;     /* selo premium */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -72,11 +72,14 @@ body{
 .cartao img.capa{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
 .conteudo{padding:22px 24px 26px}
 h1{font-size:1.45rem;font-weight:800;line-height:1.25}
-.selo-premium{
-  display:none;   /* "inline-block" se premium, "none" se free */
-  background:var(--dourado);color:#fff;font-size:.72rem;font-weight:800;
-  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
-}
+/* Selos iguais aos da Biblioteca do app (D-SITE-3):
+   verde "Grátis" (só nas gratuitas) e azul "Em movimento" (só quando a
+   estória tem vídeo de verdade). Cada um aparece ou some pelo script. */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{display:none;background:var(--verde-pai)}
+.selo-mov{display:inline-block;background:#2A6DB5}
 .descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
 .como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
 
@@ -107,15 +110,15 @@ footer a{color:var(--azul-noite)}
 <div class="cartao">
   <img class="capa" src="cover.webp" alt="" id="capa">
   <div class="conteudo">
-    <span class="selo-premium">PREMIUM</span>
+    <div class="selos"><span class="selo selo-gratis" id="ui-gratis"></span><span class="selo selo-mov" id="ui-mov"></span></div>
     <h1 id="titulo"></h1>
     <p class="descricao" id="descricao"></p>
     <p class="como" id="ui-como"></p>
-    <a class="botao-play" id="ui-botao" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&referrer=utm_source%3Dsamestoryapp%26utm_medium%3Dstory_page%26utm_content%3Dhomem_catenga_03_escorPEAO"></a>
+    <a class="botao-play" id="ui-botao" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&referrer=utm_source%3Dsamestoryapp%26utm_medium%3Dstory_page%26utm_content%3Dhomem_catenga_03_escorpeao"></a>
   </div>
 </div>
 
-<footer><a id="ui-politica" href=""></a></footer>
+<footer><a id="ui-inicio" href="/"></a> · <a id="ui-politica" href=""></a></footer>
 
 <script>
 /* ============================================================
@@ -127,7 +130,7 @@ footer a{color:var(--azul-noite)}
    ============================================================ */
 
 // Todos os textos, já embutidos na página pelo script Python:
-const DADOS = {"pt": {"titulo": "Homem Catenga e o EscorPEÃO", "descricao": "Na obra do novo mercado, ninguém chamava José Bonifácio pelo nome. Só de \"peão\".\nUm escorpião estranho, saído do lixo de um laboratório, muda tudo — e o peão vira EscorPEÃO.\nO Homem Catenga vai ter que enfrentá-lo. E descobrir de onde veio aquela raiva toda.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html"}, "en": {"titulo": "Gecko Man and ScorPEON", "descricao": "On the new market site, nobody called José Bonifacio by his name. Only \"peon\".\nA strange scorpion, come out of a laboratory's rubbish, changes everything — and the peon becomes ScorPEON.\nGecko Man will have to face him. And find out where all that anger came from.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html"}, "es": {"titulo": "Hombre Lagartija y el EscorPEÓN", "descricao": "En la obra del nuevo mercado, nadie llamaba a José Bonifacio por su nombre. Solo «peón».\nUn escorpión extraño, salido de la basura de un laboratorio, lo cambia todo: el peón se convierte en EscorPEÓN.\nEl Hombre Lagartija tendrá que enfrentarse a él. Y descubrir de dónde venía tanta rabia.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html"}, "it": {"titulo": "Uomo Lucertola e lo ScorPEONE", "descricao": "Nel cantiere del nuovo mercato, nessuno chiamava José Bonifacio per nome. Solo «peone».\nUno scorpione strano, uscito dalla spazzatura di un laboratorio, cambia tutto: il peone diventa ScorPEONE.\nL'Uomo Lucertola dovrà affrontarlo. E scoprire da dove veniva tutta quella rabbia.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html"}, "de": {"titulo": "Echsenmann und der SkorPEON", "descricao": "Auf der Baustelle der neuen Markthalle nannte niemand José Bonifacio beim Namen. Nur „Peon\".\nEin seltsamer Skorpion aus dem Müll eines Labors ändert alles — und der Peon wird zum SkorPEON.\nDer Echsenmann muss sich ihm stellen. Und herausfinden, woher all diese Wut kam.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html"}, "fr": {"titulo": "L'Homme Margouillat et le ScorPÉON", "descricao": "Sur le chantier du nouveau marché, personne n'appelait José Bonifacio par son nom. Seulement « péon ».\nUn scorpion étrange, sorti des ordures d'un laboratoire, change tout — et le péon devient ScorPÉON.\nL'Homme Margouillat va devoir l'affronter. Et découvrir d'où venait toute cette colère.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html"}, "nl": {"titulo": "Hagedisman en SchorPION", "descricao": "Op de bouwplaats van de nieuwe markthal noemde niemand José Bonifacio bij zijn naam. Alleen \"pion\".\nEen vreemde schorpioen, uit het afval van een laboratorium, verandert alles — en de pion wordt SchorPION.\nHagedisman zal hem moeten aanpakken. En ontdekken waar al die woede vandaan kwam.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html"}};
+const DADOS = {"pt": {"titulo": "Homem Catenga e o EscorPEÃO", "descricao": "Na obra do novo mercado, ninguém chamava José Bonifácio pelo nome. Só de \"peão\".\nUm escorpião estranho, saído do lixo de um laboratório, muda tudo — e o peão vira EscorPEÃO.\nO Homem Catenga vai ter que enfrentá-lo. E descobrir de onde veio aquela raiva toda.", "app": "SameSTORY", "tagline": "Ler juntos, mesmo distantes.", "como": "Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.", "botao": "Baixar no Google Play", "politica": "Política de privacidade", "arquivoPolitica": "privacidade.html", "gratis": "Grátis", "movimento": "✨ Em movimento", "inicio": "Conheça o SameSTORY", "home": "/"}, "en": {"titulo": "Gecko Man and ScorPEON", "descricao": "On the new market site, nobody called José Bonifacio by his name. Only \"peon\".\nA strange scorpion, come out of a laboratory's rubbish, changes everything — and the peon becomes ScorPEON.\nGecko Man will have to face him. And find out where all that anger came from.", "app": "SameSTORY", "tagline": "Reading together, even apart.", "como": "You read aloud on your device while your child follows the pictures on theirs — even from far away.", "botao": "Get it on Google Play", "politica": "Privacy policy", "arquivoPolitica": "privacy.html", "gratis": "Free", "movimento": "✨ In motion", "inicio": "Discover SameSTORY", "home": "/en/"}, "es": {"titulo": "Hombre Lagartija y el EscorPEÓN", "descricao": "En la obra del nuevo mercado, nadie llamaba a José Bonifacio por su nombre. Solo «peón».\nUn escorpión extraño, salido de la basura de un laboratorio, lo cambia todo: el peón se convierte en EscorPEÓN.\nEl Hombre Lagartija tendrá que enfrentarse a él. Y descubrir de dónde venía tanta rabia.", "app": "SameSTORY", "tagline": "Leer juntos, aunque estén lejos.", "como": "Tú lees en voz alta en tu dispositivo y tu hijo sigue las imágenes en el suyo, incluso a distancia.", "botao": "Descargar en Google Play", "politica": "Política de privacidad", "arquivoPolitica": "privacidad.html", "gratis": "Gratis", "movimento": "✨ En movimiento", "inicio": "Conoce SameSTORY", "home": "/es/"}, "it": {"titulo": "Uomo Lucertola e lo ScorPEONE", "descricao": "Nel cantiere del nuovo mercato, nessuno chiamava José Bonifacio per nome. Solo «peone».\nUno scorpione strano, uscito dalla spazzatura di un laboratorio, cambia tutto: il peone diventa ScorPEONE.\nL'Uomo Lucertola dovrà affrontarlo. E scoprire da dove veniva tutta quella rabbia.", "app": "SameSTORY", "tagline": "Leggere insieme, anche lontani.", "como": "Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.", "botao": "Scarica su Google Play", "politica": "Informativa sulla privacy", "arquivoPolitica": "informativa-privacy.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Scopri SameSTORY", "home": "/it/"}, "de": {"titulo": "Echsenmann und der SkorPEON", "descricao": "Auf der Baustelle der neuen Markthalle nannte niemand José Bonifacio beim Namen. Nur „Peon\".\nEin seltsamer Skorpion aus dem Müll eines Labors ändert alles — und der Peon wird zum SkorPEON.\nDer Echsenmann muss sich ihm stellen. Und herausfinden, woher all diese Wut kam.", "app": "SameSTORY", "tagline": "Gemeinsam lesen, auch aus der Ferne.", "como": "Du liest auf deinem Gerät laut vor und dein Kind folgt den Bildern auf seinem — auch aus der Ferne.", "botao": "Bei Google Play laden", "politica": "Datenschutzerklärung", "arquivoPolitica": "datenschutz.html", "gratis": "Kostenlos", "movimento": "✨ In motion", "inicio": "SameSTORY entdecken", "home": "/de/"}, "fr": {"titulo": "L'Homme Margouillat et le ScorPÉON", "descricao": "Sur le chantier du nouveau marché, personne n'appelait José Bonifacio par son nom. Seulement « péon ».\nUn scorpion étrange, sorti des ordures d'un laboratoire, change tout — et le péon devient ScorPÉON.\nL'Homme Margouillat va devoir l'affronter. Et découvrir d'où venait toute cette colère.", "app": "SameSTORY", "tagline": "Lire ensemble, même à distance.", "como": "Vous lisez à voix haute sur votre appareil et votre enfant suit les images sur le sien — même à distance.", "botao": "Télécharger sur Google Play", "politica": "Politique de confidentialité", "arquivoPolitica": "confidentialite.html", "gratis": "Gratuit", "movimento": "✨ In motion", "inicio": "Découvrir SameSTORY", "home": "/fr/"}, "nl": {"titulo": "Hagedisman en SchorPION", "descricao": "Op de bouwplaats van de nieuwe markthal noemde niemand José Bonifacio bij zijn naam. Alleen \"pion\".\nEen vreemde schorpioen, uit het afval van een laboratorium, verandert alles — en de pion wordt SchorPION.\nHagedisman zal hem moeten aanpakken. En ontdekken waar al die woede vandaan kwam.", "app": "SameSTORY", "tagline": "Samen lezen, ook op afstand.", "como": "Jij leest hardop voor op jouw apparaat en je kind volgt de plaatjes op het zijne — ook op afstand.", "botao": "Downloaden in Google Play", "politica": "Privacybeleid", "arquivoPolitica": "privacybeleid.html", "gratis": "Gratis", "movimento": "✨ In motion", "inicio": "Ontdek SameSTORY", "home": "/nl/"}};
 
 // Lista de idiomas na ordem das bandeiras:
 const IDIOMAS = [{"cod": "pt", "bandeira": "🇧🇷"}, {"cod": "en", "bandeira": "🇺🇸"}, {"cod": "es", "bandeira": "🇪🇸"}, {"cod": "it", "bandeira": "🇮🇹"}, {"cod": "de", "bandeira": "🇩🇪"}, {"cod": "fr", "bandeira": "🇫🇷"}, {"cod": "nl", "bandeira": "🇳🇱"}];
@@ -150,6 +153,11 @@ function aplicarIdioma(cod){
   document.getElementById("ui-tagline").textContent = d.tagline;
   document.getElementById("ui-como").textContent = d.como;
   document.getElementById("ui-botao").textContent = d.botao;
+  document.getElementById("ui-gratis").textContent = d.gratis;
+  document.getElementById("ui-mov").textContent = d.movimento;
+  const ini = document.getElementById("ui-inicio");   // volta à página principal
+  ini.textContent = d.inicio;
+  ini.href = d.home;
   const pol = document.getElementById("ui-politica");
   pol.textContent = d.politica;
   pol.href = "/" + d.arquivoPolitica;               // política no mesmo idioma
