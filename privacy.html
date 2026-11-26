@@ -64,7 +64,7 @@
 <header class="topo">
   <div class="marca">SameSTORY</div>
   <h1>Privacy Policy</h1>
-  <div class="data">Last updated: 07/17/2026</div>
+  <div class="data">Last updated: 11/26/2026</div>
 </header>
 
 <main>
@@ -101,12 +101,16 @@
   <p>We collect only what the app needs to work. Most information is tied to an account (which may be anonymous).</p>
   <table>
     <tr><th>Category</th><th>What it is</th></tr>
-    <tr><td><strong>Account &amp; identity</strong></td><td>You can use the app anonymously (no sign-up) or create an account via email or your Google account. If you sign up, we store your email and, optionally, a name. If you choose to provide the child’s name, it is used only to personalize the experience.</td></tr>
+    <tr><td><strong>Account &amp; identity</strong></td><td>You can use the app anonymously (no sign-up) or create an account via email or your Google account. If you sign up, we store your email, optionally a name, and your <strong>date of birth</strong>, which we ask for to confirm that the person creating the account is 18 or older. We do not ask for the child’s age or date of birth. If you choose to provide the child’s name, it is used only to personalize the experience and is stored only on the adult’s device.</td></tr>
     <tr><td><strong>Device pairing</strong></td><td>To link the adult’s device to the child’s, we generate a temporary code and store a reference to the paired devices (device nickname, dates, and connection status).</td></tr>
     <tr><td><strong>Reading activity</strong></td><td>Which stories were read, when, and how many times, plus your favorite stories — to build your history and home screen.</td></tr>
     <tr><td><strong>Story ratings</strong></td><td>If you create an account and rate a story with stars (1 to 5), we store that rating. Ratings from registered users are combined into a <strong>community average per story</strong>, shown in the app in aggregate form (sum and count), <strong>without identifying who rated</strong>. Rating is done only by the adult — the child does not rate.</td></tr>
     <tr><td><strong>Real-time reading session</strong></td><td>While you read together, we sync the current page and reactions (emojis) between the two devices. This is temporary session data.</td></tr>
-    <tr><td><strong>Notifications</strong></td><td>A device notification identifier (token) and the time window you set for receiving alerts.</td></tr>
+    <tr><td><strong>Notifications</strong></td><td>A device notification identifier (token) and the time window you set for receiving alerts. We also store the technical information of whether notifications are allowed on that device, so we can warn the adult when an alert will not arrive.</td></tr>
+    <tr><td><strong>Subscription &amp; purchases</strong></td><td>If you subscribe to a plan or buy a minutes pack, we receive the purchase confirmation from Google Play and RevenueCat: which plan or pack, and the start and expiry dates. We do not receive or store your card details.</td></tr>
+    <tr><td><strong>Voice minutes</strong></td><td>To apply your plan’s minutes allowance, we count how many voice call minutes the adult’s account used each month. We count only the duration; the content of the conversation is not recorded (see section 3).</td></tr>
+    <tr><td><strong>Approximate location</strong></td><td>The app does not ask for access to the device’s location. The analytics service estimates the region (country and approximate city) from the internet address, which is not stored. We do not collect precise location.</td></tr>
+    <tr><td><strong>Stories stored on the device</strong></td><td>Stories from the paid plans are downloaded from the internet when you open them and stay stored on the device, so they open faster and work on a weak connection. You can delete them in Settings → “Stories on this device”.</td></tr>
     <tr><td><strong>Usage &amp; diagnostics (analytics)</strong></td><td>Anonymous usage events (for example: a story was opened or finished, a voice call started) and crash reports, to understand what works and improve the app. <strong>We do not collect an advertising identifier</strong> and we do not use this data for ads.</td></tr>
     <tr><td><strong>Technical data</strong></td><td>Basic information generated automatically by the underlying services, such as an app installation identifier, device type, and language.</td></tr>
   </table>
@@ -117,12 +121,15 @@
   <div class="destaque" id="audio">
     <h2>3. Audio: we do not record</h2>
     <p>The voice call (an optional feature) connects the adult’s microphone to the child’s device <strong>live, in real time</strong>, like a baby monitor. This audio is transmitted directly between devices through our voice provider and is <strong>not recorded, not stored, and not listened to by us</strong>. When the call ends, no copy of what was said remains.</p>
+    <p>The call audio travels <strong>encrypted</strong> between the devices, with a key unique to each reading session.</p>
   </div>
 
   <h2 id="uso">4. How we use the data</h2>
   <ul>
     <li>Enable shared, synchronized reading between devices;</li>
     <li>Keep your account, history, and favorite stories;</li>
+    <li>Confirm that the person creating the account is 18 or older;</li>
+    <li>Unlock the plan you subscribed to and count the voice minutes included in it;</li>
     <li>Compute and show the community average rating per story, from registered users&rsquo; ratings;</li>
     <li>Send the “your Dreamer wants to read with you” notification within the time window you choose;</li>
     <li>Enable the live voice call during reading;</li>
@@ -135,7 +142,7 @@
   <ul>
     <li><strong>Google (Firebase)</strong> — account authentication, database, real-time sync, notifications, and analytics. See Google’s privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
     <li><strong>Agora</strong> — transport for the live voice call (no recording). See <a href="https://www.agora.io/en/privacy-policy/" target="_blank" rel="noopener">agora.io/privacy-policy</a>.</li>
-    <li><strong>RevenueCat</strong> — subscription management (Premium plans). It only processes data from registered adults who subscribe; the child’s device is never sent to RevenueCat. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
+    <li><strong>RevenueCat</strong> — management of subscriptions (Lua and Estrela Cadente plans) and minutes packs. It only processes data from registered adults who subscribe; the child’s device is never sent to RevenueCat. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
     <li><strong>Google Play</strong> — app distribution and related services.</li>
   </ul>
   <p>The <strong>community average rating</strong> per story is shown to other users within the app, always in aggregate form (a number and the count of ratings) — we never identify who rated.</p>
@@ -143,6 +150,7 @@
 
   <h2 id="criancas">6. Children</h2>
   <p>The app is designed to be <strong>set up and managed by a responsible adult</strong>, who creates the account and pairs the child’s device. We do not knowingly collect personal data directly from children beyond what is needed for shared reading (such as session state and device pairing).</p>
+  <p>The child’s device uses an anonymous identity: the child does not sign in and does not provide a name, email, photo, or age. That device holds only technical identifiers (the notification identifier and an anonymous installation identifier) and anonymous usage events. The voice call only connects devices paired by the same adult; there is no contact with strangers.</p>
   <p>We display no advertising, run no personalized ads, and keep analytics in anonymous mode with the advertising identifier disabled. If you are a parent or guardian and believe we have collected a child’s data without proper authorization, contact us so we can remove it.</p>
   <p>We have carried out a <strong>data protection impact assessment (DPIA)</strong> focused on protecting minors. If you are a parent or guardian and would like more details about it, please contact us.</p>
 
@@ -157,7 +165,7 @@
   </ul>
 
   <h2 id="retencao">8. How long we keep it</h2>
-  <p>We keep your account data while the account exists. Pairing codes are temporary (they expire within minutes). Real-time session data is ephemeral. When you delete your account (see section 11), we remove the associated data, except what we must keep due to legal obligations.</p>
+  <p>We keep your account data while the account exists. Pairing codes are temporary (they expire within minutes). Real-time session data is ephemeral. When you delete your account (see section 11), we remove the associated data, except what we must keep due to legal obligations. Data on the child’s device is deleted immediately when the adult uses “Unlink and erase data”. Devices that are only unlinked have their data deleted automatically within 30 days.</p>
 
   <h2 id="seguranca">9. Security</h2>
   <p>We use recognized providers with encrypted transmission and access rules that restrict each account to its own data. No system is 100% immune, but we work to protect your information.</p>
@@ -166,7 +174,14 @@
   <p>Under Brazil’s LGPD (and equivalent laws such as the GDPR, where applicable), you may request: confirmation of and access to your data; correction of incomplete or outdated data; anonymization or deletion; portability; and information about sharing. To exercise any right, write to <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a>.</p>
 
   <h2 id="exclusao">11. Account &amp; data deletion</h2>
-  <p>You can request deletion of your account and associated data at any time by emailing <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a> with the subject “Delete my account”. We will handle the request within a reasonable timeframe. Your individual story ratings are also removed; the community average is an anonymous, aggregated number. Memories saved locally on the device are erased when the app is uninstalled.</p>
+  <p>You can delete your account and all data linked to it at any time, in two ways:</p>
+  <ul>
+    <li><strong>In the app:</strong> My profile → “Delete my account” → confirm. Deletion is immediate.</li>
+    <li><strong>On the web:</strong> follow the instructions at <a href="/delete-account.html">samestoryapp.com/delete-account</a>.</li>
+  </ul>
+  <p>Deletion erases the account (name, email, date of birth), the library, the history, story ratings, the voice minutes count, and the data of all paired devices. The community average per story is an aggregated, anonymous number and is not affected.</p>
+  <p>To erase only the data on the child’s device, without deleting your account: on the adult’s device, open “Your devices” → “Manage devices” → choose the device → “Unlink and erase data”.</p>
+  <p>Deleting the account <strong>does not cancel your Google Play subscription</strong>: cancel it in Google Play → Payments &amp; subscriptions, or in “Manage subscription” in the app, before deleting. Purchase records required by Google Play and by tax law may continue to be kept by Google Play and by our subscription provider. Memories saved locally on the device are erased when the app is uninstalled.</p>
 
   <h2 id="alteracoes">12. Changes to this policy</h2>
   <p>We may update this policy to reflect changes in the app or in the law. When that happens, we update the “last updated” date at the top. Material changes may be communicated within the app.</p>

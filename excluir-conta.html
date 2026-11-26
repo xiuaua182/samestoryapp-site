@@ -1,0 +1,193 @@
+<!--
+  ARQUIVO: excluir-conta.html — página de exclusão de conta exigida pela Google Play.
+  Criada em 26/11/2026 (handoff HANDOFF_SITE_PLAY.md, item 4.2, nos 7 idiomas).
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Excluir conta e dados — SameSTORY</title>
+<meta name="description" content="Como excluir a sua conta do SameSTORY e os dados ligados a ela, pelo app ou sem o app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-pai:#1A7A5E;
+    --azul-filho:#2A6DB5;
+    --coral:#E8604C;
+    --dourado:#D4A340;
+    --bege:#FAF4EE;
+    --tinta:#23312c;
+    --tinta-suave:#54635c;
+    --linha:#e7ddd2;
+    --branco:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bege);
+    color:var(--tinta);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--verde-pai);}
+  /* faixa de idioma */
+  .langbar{
+    background:var(--branco);
+    border-bottom:1px solid var(--linha);
+    padding:10px 20px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+  }
+  .langbar a{margin:0 8px;text-decoration:none;color:var(--tinta-suave);}
+  .langbar a.atual{color:var(--verde-pai);text-decoration:underline;}
+  /* cabeçalho */
+  header.topo{
+    background:linear-gradient(135deg,var(--verde-pai),#15614a);
+    color:#fff;
+    padding:54px 24px 46px;
+    text-align:center;
+  }
+  header.topo .marca{
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-size:14px;
+    opacity:.85;
+  }
+  header.topo h1{
+    margin:10px 0 6px;
+    font-size:30px;
+    font-weight:800;
+    line-height:1.2;
+  }
+  header.topo .data{font-size:14px;opacity:.85;}
+  /* corpo */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:36px 24px 80px;
+  }
+  .intro{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:24px 26px;
+    margin-bottom:28px;
+    font-size:17px;
+  }
+  h2{
+    font-size:21px;
+    font-weight:800;
+    color:var(--verde-pai);
+    margin:38px 0 12px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--linha);
+  }
+  h3{font-size:17px;font-weight:700;margin:20px 0 6px;}
+  p{margin:0 0 14px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:8px;}
+  strong{font-weight:700;}
+  /* destaque áudio */
+  .destaque{
+    background:#fff4f1;
+    border:1px solid #f6cabe;
+    border-left:5px solid var(--coral);
+    border-radius:12px;
+    padding:20px 22px;
+    margin:26px 0;
+  }
+  .destaque h2{border:none;color:var(--coral);margin:0 0 8px;font-size:19px;}
+  /* sumário */
+  nav.sumario{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:8px;
+  }
+  nav.sumario p{font-weight:800;margin:0 0 10px;color:var(--verde-pai);}
+  nav.sumario ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:15px;}
+  nav.sumario a{text-decoration:none;}
+  nav.sumario a:hover{text-decoration:underline;}
+  /* tabela de dados */
+  table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top;}
+  th{background:#f1e9df;font-weight:700;}
+  /* rodapé */
+  footer{
+    border-top:1px solid var(--linha);
+    padding:28px 24px 40px;
+    text-align:center;
+    color:var(--tinta-suave);
+    font-size:14px;
+  }
+  .placeholder{background:#fff7df;border-bottom:1px dashed var(--dourado);padding:0 3px;font-weight:700;}
+  @media(max-width:560px){
+    nav.sumario ol{columns:1;}
+    header.topo h1{font-size:25px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <a href="/excluir-conta.html" class="atual">Português</a> ·
+  <a href="/delete-account.html">English</a> ·
+  <a href="/eliminar-cuenta.html">Español</a> ·
+  <a href="/elimina-account.html">Italiano</a> ·
+  <a href="/konto-loeschen.html">Deutsch</a> ·
+  <a href="/supprimer-compte.html">Français</a> ·
+  <a href="/account-verwijderen.html">Nederlands</a>
+</div>
+
+<header class="topo">
+  <div class="marca">SameSTORY</div>
+  <h1>SameSTORY — Excluir conta e dados</h1>
+</header>
+
+<main>
+
+  <h2>Excluir a conta pelo app (mais rápido)</h2>
+  <ol>
+    <li>Abra o SameSTORY e entre na sua conta.</li>
+    <li>Toque em <strong>Meu perfil</strong>.</li>
+    <li>Role até o fim e toque em <strong>Apagar minha conta</strong>.</li>
+    <li>Marque “Entendo que isso não pode ser desfeito” e confirme.</li>
+  </ol>
+  <p>A conta e os dados são apagados na hora.</p>
+
+  <h2>Excluir a conta sem o app</h2>
+  <p>Envie um e-mail para <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a> com o assunto “Excluir minha conta”, a partir do e-mail cadastrado no app. Confirmamos o pedido e apagamos em até 30 dias.</p>
+
+  <h2>O que é apagado</h2>
+  <p>A conta (nome, e-mail, data de nascimento), a biblioteca, o histórico, as avaliações de histórias, a contagem de minutos de voz e os dados de todos os aparelhos pareados.</p>
+
+  <h2>Apagar só os dados do aparelho da criança</h2>
+  <p>Não é preciso excluir a conta. No aparelho do adulto, abra <strong>Seus aparelhos</strong> → <strong>Gerenciar aparelhos</strong> → escolha o aparelho → <strong>Desvincular e apagar dados</strong>. Os dados daquele aparelho são apagados na hora. Aparelhos apenas desvinculados têm os dados apagados automaticamente em até 30 dias.</p>
+
+  <h2>Assinatura</h2>
+  <p>Excluir a conta <strong>não cancela a assinatura do Google Play</strong>. Cancele antes em Google Play → Pagamentos e assinaturas.</p>
+
+  <h2>O que pode continuar guardado</h2>
+  <p>Registros de compra exigidos pelo Google Play e pela legislação fiscal.</p>
+
+  <p style="margin-top:38px">Dúvidas: <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a> · <a href="/privacidade.html">Política de Privacidade</a></p>
+
+</main>
+
+<footer>
+  SameSTORY — Gustavo Silva
+</footer>
+
+</body>
+</html>

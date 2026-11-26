@@ -1,0 +1,197 @@
+<!--
+  ARQUIVO: supprimer-compte.html — página de exclusão de conta exigida pela Google Play.
+  Criada em 26/11/2026 (handoff HANDOFF_SITE_PLAY.md, item 4.2, nos 7 idiomas).
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Supprimer le compte et les données — SameSTORY</title>
+<meta name="description" content="Comment supprimer votre compte SameSTORY et les données qui y sont liées, dans l'application ou sans l'application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-pai:#1A7A5E;
+    --azul-filho:#2A6DB5;
+    --coral:#E8604C;
+    --dourado:#D4A340;
+    --bege:#FAF4EE;
+    --tinta:#23312c;
+    --tinta-suave:#54635c;
+    --linha:#e7ddd2;
+    --branco:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bege);
+    color:var(--tinta);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--verde-pai);}
+  /* faixa de idioma */
+  .langbar{
+    background:var(--branco);
+    border-bottom:1px solid var(--linha);
+    padding:10px 20px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+  }
+  .langbar a{margin:0 8px;text-decoration:none;color:var(--tinta-suave);}
+  .langbar a.atual{color:var(--verde-pai);text-decoration:underline;}
+  /* cabeçalho */
+  header.topo{
+    background:linear-gradient(135deg,var(--verde-pai),#15614a);
+    color:#fff;
+    padding:54px 24px 46px;
+    text-align:center;
+  }
+  header.topo .marca{
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-size:14px;
+    opacity:.85;
+  }
+  header.topo h1{
+    margin:10px 0 6px;
+    font-size:30px;
+    font-weight:800;
+    line-height:1.2;
+  }
+  header.topo .data{font-size:14px;opacity:.85;}
+  /* corpo */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:36px 24px 80px;
+  }
+  .intro{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:24px 26px;
+    margin-bottom:28px;
+    font-size:17px;
+  }
+  h2{
+    font-size:21px;
+    font-weight:800;
+    color:var(--verde-pai);
+    margin:38px 0 12px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--linha);
+  }
+  h3{font-size:17px;font-weight:700;margin:20px 0 6px;}
+  p{margin:0 0 14px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:8px;}
+  strong{font-weight:700;}
+  /* destaque áudio */
+  .destaque{
+    background:#fff4f1;
+    border:1px solid #f6cabe;
+    border-left:5px solid var(--coral);
+    border-radius:12px;
+    padding:20px 22px;
+    margin:26px 0;
+  }
+  .destaque h2{border:none;color:var(--coral);margin:0 0 8px;font-size:19px;}
+  /* sumário */
+  nav.sumario{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:8px;
+  }
+  nav.sumario p{font-weight:800;margin:0 0 10px;color:var(--verde-pai);}
+  nav.sumario ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:15px;}
+  nav.sumario a{text-decoration:none;}
+  nav.sumario a:hover{text-decoration:underline;}
+  /* tabela de dados */
+  table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top;}
+  th{background:#f1e9df;font-weight:700;}
+  /* rodapé */
+  footer{
+    border-top:1px solid var(--linha);
+    padding:28px 24px 40px;
+    text-align:center;
+    color:var(--tinta-suave);
+    font-size:14px;
+  }
+  .placeholder{background:#fff7df;border-bottom:1px dashed var(--dourado);padding:0 3px;font-weight:700;}
+  @media(max-width:560px){
+    nav.sumario ol{columns:1;}
+    header.topo h1{font-size:25px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <a href="/excluir-conta.html">Português</a> ·
+  <a href="/delete-account.html">English</a> ·
+  <a href="/eliminar-cuenta.html">Español</a> ·
+  <a href="/elimina-account.html">Italiano</a> ·
+  <a href="/konto-loeschen.html">Deutsch</a> ·
+  <a href="/supprimer-compte.html" class="atual">Français</a> ·
+  <a href="/account-verwijderen.html">Nederlands</a>
+</div>
+
+<header class="topo">
+  <div class="marca">SameSTORY</div>
+  <h1>SameSTORY — Supprimer le compte et les données</h1>
+</header>
+
+<main>
+
+  <div class="intro">
+    <p>L'interface de l'application n'est pas encore disponible en français et s'affiche en anglais : c'est pourquoi les noms des boutons sont cités en anglais, tels qu'ils apparaissent à l'écran.</p>
+  </div>
+
+  <h2>Supprimer le compte dans l'application (le plus rapide)</h2>
+  <ol>
+    <li>Ouvrez SameSTORY et connectez-vous à votre compte.</li>
+    <li>Touchez <strong>My profile</strong>.</li>
+    <li>Faites défiler jusqu'en bas et touchez <strong>Delete my account</strong>.</li>
+    <li>Cochez « I understand this cannot be undone » et confirmez.</li>
+  </ol>
+  <p>Le compte et les données sont effacés immédiatement.</p>
+
+  <h2>Supprimer le compte sans l'application</h2>
+  <p>Envoyez un e-mail à <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a> avec l'objet « Supprimer mon compte », depuis l'adresse e-mail enregistrée dans l'application. Nous confirmons la demande et effaçons tout sous 30 jours.</p>
+
+  <h2>Ce qui est effacé</h2>
+  <p>Le compte (nom, e-mail, date de naissance), la bibliothèque, l'historique, les évaluations des histoires, le décompte des minutes de voix et les données de tous les appareils appairés.</p>
+
+  <h2>Effacer uniquement les données de l'appareil de l'enfant</h2>
+  <p>Il n'est pas nécessaire de supprimer le compte. Sur l'appareil de l'adulte, ouvrez <strong>Your devices</strong> → <strong>Manage devices</strong> → choisissez l'appareil → <strong>Unlink and erase data</strong>. Les données de cet appareil sont effacées immédiatement. Pour les appareils seulement dissociés, les données sont effacées automatiquement sous 30 jours.</p>
+
+  <h2>Abonnement</h2>
+  <p>La suppression du compte <strong>n'annule pas l'abonnement Google Play</strong>. Annulez-le avant, dans Google Play → Paiements et abonnements.</p>
+
+  <h2>Ce qui peut rester conservé</h2>
+  <p>Les justificatifs d'achat exigés par Google Play et par la législation fiscale.</p>
+
+  <p style="margin-top:38px">Des questions : <a href="mailto:samestoryapp@gmail.com">samestoryapp@gmail.com</a> · <a href="/confidentialite.html">Politique de confidentialité</a></p>
+
+</main>
+
+<footer>
+  SameSTORY — Gustavo Silva
+</footer>
+
+</body>
+</html>
