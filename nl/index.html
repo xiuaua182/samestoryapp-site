@@ -11,6 +11,7 @@
     2  Herói ............... a ilustração do onboarding do app
     2b Vídeo ............... o vídeo da Play; o YouTube só carrega no toque
     3  Como funciona ....... as duas formas: lado a lado ou à distância
+    3b Voz e vídeo ......... a chamada grátis e ilimitada (D-SITE-7)
     4  Em movimento ........ a mesma capa, parada e em vídeo
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
@@ -24,7 +25,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SameSTORY — Voorlezen aan je kind, naast elkaar of op afstand</title>
-<meta name="description" content="Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.">
+<meta name="description" content="Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand. Gratis en onbeperkt bellen met spraak en video.">
 <link rel="canonical" href="https://samestoryapp.com/nl/">
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
@@ -46,7 +47,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://samestoryapp.com/nl/">
 <meta property="og:title" content="SameSTORY — Samen lezen, ook op afstand">
-<meta property="og:description" content="Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand.">
+<meta property="og:description" content="Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand. Gratis en onbeperkt bellen met spraak en video.">
 <meta property="og:image" content="https://samestoryapp.com/og-capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,7 +55,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SameSTORYapp">
 <meta name="twitter:title" content="SameSTORY — Samen lezen, ook op afstand">
-<meta name="twitter:description" content="Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand.">
+<meta name="twitter:description" content="Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand. Gratis en onbeperkt bellen met spraak en video.">
 <meta name="twitter:image" content="https://samestoryapp.com/og-capa.jpg">
 
 <!-- Fonte Nunito, a mesma do app -->
@@ -127,14 +128,14 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "BRL",
-        "description": "Drie gratis verhalen. Abonnementen Lua en Estrela Cadente voor de volledige catalogus."
+        "description": "Drie gratis verhalen en gratis, onbeperkt bellen met spraak en video. Abonnementen Lua en Estrela Cadente voor de volledige catalogus."
       }
     },
     {
       "@type": "VideoObject",
       "@id": "https://samestoryapp.com/nl/#video",
       "name": "SameSTORY: ler juntos",
-      "description": "Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand.",
+      "description": "Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand. Gratis en onbeperkt bellen met spraak en video.",
       "thumbnailUrl": "https://samestoryapp.com/img/video-pt.jpg",
       "uploadDate": "2026-11-26T09:22:02-08:00",
       "duration": "PT35S",
@@ -169,7 +170,7 @@
           "name": "Wordt de stem opgenomen, of is het een automatische verteller?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt het voorlezen nooit op."
+            "text": "Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt geluid en beeld van het gesprek nooit op."
           }
         },
         {
@@ -185,7 +186,15 @@
           "name": "Is het gratis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen."
+            "text": "Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen. Bellen met spraak en video is voor iedereen gratis en onbeperkt, bij elk abonnement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kost bellen met spraak en video extra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het is voor iedereen gratis en onbeperkt, bij elk abonnement, ook bij de gratis toegang. Alleen de volwassene start het gesprek en zet de video aan, en er wordt niets opgenomen."
           }
         },
         {
@@ -441,7 +450,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <a class="botao" href="#avisar">Laat het me weten bij de lancering</a>
         <a class="botao botao-secundario" href="#como-funciona">Zo werkt het</a>
       </div>
-      <p class="nota-loja">Android · 3 gratis verhalen · het kind heeft geen account nodig</p>
+      <p class="nota-loja">Android · 3 gratis verhalen · spraak en video gratis en onbeperkt · het kind heeft geen account nodig</p>
     </div>
     <div class="heroi-arte">
       <img src="/img/heroi.webp" alt="Een vader leest een verhaal voor op zijn telefoon en zijn zoon volgt de illustraties op de zijne" width="1000" height="659" fetchpriority="high">
@@ -487,11 +496,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <div class="passo-texto">
           <span class="forma-rotulo">📱📱 Twee apparaten</span>
           <h3>Op afstand</h3>
-          <p>Een code van 6 tekens of een QR-code koppelt de telefoon of tablet van het kind eenmalig aan je account. Elke pagina die je omslaat, verschijnt meteen aan de andere kant, met jouw stem live — via de app of via de telefoon.</p>
+          <p>Een code van 6 tekens of een QR-code koppelt de telefoon of tablet van het kind eenmalig aan je account. Elke pagina die je omslaat, verschijnt meteen aan de andere kant, met jouw stem live, en je gezicht als je wilt, via het gratis gesprek in de app — of via de telefoon.</p>
         </div>
       </div>
     </div>
     <p class="como-nota">Naast elkaar begonnen en pakt je kind daarna zijn eigen tablet? Het lezen gaat vanzelf verder op beide apparaten, op dezelfde pagina.</p>
+  </div>
+</section>
+
+<!-- ===================== VOZ E VÍDEO (D-SITE-7) =====================
+     A chamada de voz e vídeo é grátis e ilimitada para todos: é o
+     destaque do app desde que a voz deixou de passar pela Agora.
+     Três cartões: grátis e sem limite · só o adulto liga · ninguém grava. -->
+<section class="faixa" id="voz-video">
+  <div class="interno">
+    <p class="sobrancelha">Spraak- en video-oproep</p>
+    <h2>Voorlezen en elkaar in de ogen kijken. Gratis en onbeperkt.</h2>
+    <p style="color:var(--texto-suave); margin-top:12px; max-width:62ch">Tijdens het lezen start je met één tik het gesprek en met een tweede de video: je kind hoort je stem en ziet je gezicht in een hoekje van het scherm, terwijl de illustraties de pagina volgen die jij omslaat.</p>
+    <div class="grade-3">
+      <div class="cartao"><h3>Gratis en onbeperkt</h3><p>Spraak en video zonder minutenlimiet, bij elk abonnement, ook bij de gratis toegang. Bel wanneer je wilt terwijl jullie de app gebruiken.</p></div>
+      <div class="cartao"><h3>Alleen jij zet het aan en uit</h3><p>Het kind heeft geen cameraknop en ziet zichzelf altijd in een hoekje van het scherm als de camera aan staat.</p></div>
+      <div class="cartao"><h3>Niemand neemt op, ook wij niet</h3><p>Spraak en beeld gaan rechtstreeks van het ene apparaat naar het andere, versleuteld. Daarna blijft er niets bewaard.</p></div>
+    </div>
   </div>
 </section>
 
@@ -539,7 +565,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div class="cartao"><h3>Dicht tegen elkaar aan bij het slapengaan</h3><p>Op dezelfde telefoon, samen in bed: de illustratie vult het scherm en de tekst staat eronder, zodat je voorleest zonder de knuffel los te laten.</p></div>
       <div class="cartao"><h3>Zelfde huis, andere kamers</h3><p>Jij op de bank, je kind al in bed: ieder op zijn eigen apparaat, hetzelfde verhaal, jouw stem via het gesprek in de app.</p></div>
       <div class="cartao"><h3>Wie voor het werk reist</h3><p>Je bent in een andere stad, in een hotelkamer, en het is bedtijd. Het voorlezen gaat gewoon door.</p></div>
-      <div class="cartao"><h3>Opa's en oma's die ver weg wonen</h3><p>Oma leest, het kleinkind ziet de illustraties. Geen telefoon die je op een boek moet richten, geen schokkerig videogesprek.</p></div>
+      <div class="cartao"><h3>Opa's en oma's die ver weg wonen</h3><p>Oma leest, het kleinkind ziet de illustraties en haar gezicht in een hoekje van het scherm. Geen telefoon die je op een boek moet richten.</p></div>
       <div class="cartao"><h3>Gescheiden ouders</h3><p>Op de avonden dat je kind in het andere huis is, blijft voorlezen jullie ritueel — geen gemis.</p></div>
       <div class="cartao"><h3>Familie in een ander land</h3><p>De verhalen zijn in 8 talen te lezen. De volwassene kiest de leestaal en het kind volgt dezelfde illustraties.</p></div>
     </div>
@@ -730,7 +756,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       </details>
       <details>
         <summary>Wordt de stem opgenomen, of is het een automatische verteller?</summary>
-        <p>Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt het voorlezen nooit op.</p>
+        <p>Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt geluid en beeld van het gesprek nooit op.</p>
       </details>
       <details>
         <summary>Moet het kind een account aanmaken?</summary>
@@ -738,7 +764,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       </details>
       <details>
         <summary>Is het gratis?</summary>
-        <p>Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen.</p>
+        <p>Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen. Bellen met spraak en video is voor iedereen gratis en onbeperkt, bij elk abonnement.</p>
+      </details>
+      <details>
+        <summary>Kost bellen met spraak en video extra?</summary>
+        <p>Nee. Het is voor iedereen gratis en onbeperkt, bij elk abonnement, ook bij de gratis toegang. Alleen de volwassene start het gesprek en zet de video aan, en er wordt niets opgenomen.</p>
       </details>
       <details>
         <summary>Wat zijn de verhalen in beweging?</summary>
@@ -801,6 +831,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <h4>De app</h4>
         <ul>
           <li><a href="#como-funciona">Zo werkt het</a></li>
+          <li><a href="#voz-video">Gratis spraak en video</a></li>
           <li><a href="#movimento">Verhalen in beweging</a></li>
           <li><a href="#estorias">Verhalen</a></li>
           <li><a href="#perguntas">Veelgestelde vragen</a></li>

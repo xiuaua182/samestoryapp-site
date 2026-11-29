@@ -11,6 +11,7 @@
     2  Herói ............... a ilustração do onboarding do app
     2b Vídeo ............... o vídeo da Play; o YouTube só carrega no toque
     3  Como funciona ....... as duas formas: lado a lado ou à distância
+    3b Voz e vídeo ......... a chamada grátis e ilimitada (D-SITE-7)
     4  Em movimento ........ a mesma capa, parada e em vídeo
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
@@ -24,7 +25,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SameSTORY — Gemeinsam vorlesen, nebeneinander oder aus der Ferne</title>
-<meta name="description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung.">
+<meta name="description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.">
 <link rel="canonical" href="https://samestoryapp.com/de/">
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
@@ -46,7 +47,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://samestoryapp.com/de/">
 <meta property="og:title" content="SameSTORY — Gemeinsam lesen, auch aus der Ferne">
-<meta property="og:description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung.">
+<meta property="og:description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.">
 <meta property="og:image" content="https://samestoryapp.com/og-capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,7 +55,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SameSTORYapp">
 <meta name="twitter:title" content="SameSTORY — Gemeinsam lesen, auch aus der Ferne">
-<meta name="twitter:description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung.">
+<meta name="twitter:description" content="Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.">
 <meta name="twitter:image" content="https://samestoryapp.com/og-capa.jpg">
 
 <!-- Fonte Nunito, a mesma do app -->
@@ -127,14 +128,14 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "BRL",
-        "description": "Drei kostenlose Geschichten. Abo-Tarife Lua und Estrela Cadente für den vollständigen Katalog."
+        "description": "Drei kostenlose Geschichten und kostenlose, unbegrenzte Sprach- und Videoanrufe. Abo-Tarife Lua und Estrela Cadente für den vollständigen Katalog."
       }
     },
     {
       "@type": "VideoObject",
       "@id": "https://samestoryapp.com/de/#video",
       "name": "SameSTORY: ler juntos",
-      "description": "Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung.",
+      "description": "Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.",
       "thumbnailUrl": "https://samestoryapp.com/img/video-pt.jpg",
       "uploadDate": "2026-11-26T09:22:02-08:00",
       "duration": "PT35S",
@@ -169,7 +170,7 @@
           "name": "Wird die Stimme aufgenommen oder ist es eine automatische Erzählung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt das Vorlesen niemals auf."
+            "text": "Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt weder Ton noch Bild des Anrufs jemals auf."
           }
         },
         {
@@ -185,7 +186,15 @@
           "name": "Ist es kostenlos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann."
+            "text": "Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann. Sprach- und Videoanrufe sind für alle kostenlos und unbegrenzt, in jedem Tarif."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kosten Sprach- und Videoanrufe extra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Sie sind für alle kostenlos und unbegrenzt, in jedem Tarif, auch im kostenlosen Zugang. Nur der Erwachsene startet den Anruf und schaltet das Video ein, und nichts wird aufgezeichnet."
           }
         },
         {
@@ -441,7 +450,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <a class="botao" href="#avisar">Zum Start benachrichtigen</a>
         <a class="botao botao-secundario" href="#como-funciona">So funktioniert's</a>
       </div>
-      <p class="nota-loja">Android · 3 kostenlose Geschichten · das Kind braucht kein Konto</p>
+      <p class="nota-loja">Android · 3 kostenlose Geschichten · Sprache und Video kostenlos und unbegrenzt · das Kind braucht kein Konto</p>
     </div>
     <div class="heroi-arte">
       <img src="/img/heroi.webp" alt="Ein Vater liest eine Geschichte auf dem Handy vor und sein Sohn verfolgt die Bilder auf seinem" width="1000" height="659" fetchpriority="high">
@@ -487,11 +496,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <div class="passo-texto">
           <span class="forma-rotulo">📱📱 Zwei Geräte</span>
           <h3>Aus der Ferne</h3>
-          <p>Ein 6-stelliger Code oder ein QR-Code verbindet Handy oder Tablet des Kindes einmalig mit Ihrem Konto. Jede Seite, die Sie umblättern, erscheint sofort auf der anderen Seite – mit Ihrer Stimme, live, über die App oder am Telefon.</p>
+          <p>Ein 6-stelliger Code oder ein QR-Code verbindet Handy oder Tablet des Kindes einmalig mit Ihrem Konto. Jede Seite, die Sie umblättern, erscheint sofort auf der anderen Seite – mit Ihrer Stimme, live, und auf Wunsch mit Ihrem Gesicht, über den kostenlosen Anruf der App oder am Telefon.</p>
         </div>
       </div>
     </div>
     <p class="como-nota">Nebeneinander angefangen, und dann holt das Kind sein eigenes Tablet? Das Lesen wechselt von selbst auf beide Geräte, auf derselben Seite.</p>
+  </div>
+</section>
+
+<!-- ===================== VOZ E VÍDEO (D-SITE-7) =====================
+     A chamada de voz e vídeo é grátis e ilimitada para todos: é o
+     destaque do app desde que a voz deixou de passar pela Agora.
+     Três cartões: grátis e sem limite · só o adulto liga · ninguém grava. -->
+<section class="faixa" id="voz-video">
+  <div class="interno">
+    <p class="sobrancelha">Sprach- und Videoanruf</p>
+    <h2>Vorlesen und sich dabei in die Augen sehen. Kostenlos und unbegrenzt.</h2>
+    <p style="color:var(--texto-suave); margin-top:12px; max-width:62ch">Beim Vorlesen starten Sie mit einem Tippen den Sprachanruf und mit einem zweiten das Video: Ihr Kind hört Ihre Stimme und sieht Ihr Gesicht in einer Ecke des Bildschirms, während die Bilder der Seite folgen, die Sie umblättern.</p>
+    <div class="grade-3">
+      <div class="cartao"><h3>Kostenlos und unbegrenzt</h3><p>Sprache und Video ohne Minutenlimit, in jedem Tarif, auch im kostenlosen Zugang. Rufen Sie an, wann immer Sie möchten, während Sie die App nutzen.</p></div>
+      <div class="cartao"><h3>Nur Sie schalten ein und aus</h3><p>Das Kind hat keinen Kamera-Knopf und sieht sich immer in einer Ecke des Bildschirms, solange die Kamera an ist.</p></div>
+      <div class="cartao"><h3>Niemand nimmt auf, auch wir nicht</h3><p>Stimme und Bild gehen direkt von einem Gerät zum anderen, verschlüsselt. Danach bleibt nichts gespeichert.</p></div>
+    </div>
   </div>
 </section>
 
@@ -539,7 +565,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div class="cartao"><h3>Eng gekuschelt vor dem Einschlafen</h3><p>Auf demselben Handy, aneinandergekuschelt im Bett: Das Bild füllt den Bildschirm, der Text steht darunter – so lesen Sie vor, ohne die Umarmung zu lösen.</p></div>
       <div class="cartao"><h3>Gleiches Zuhause, verschiedene Zimmer</h3><p>Sie auf dem Sofa, Ihr Kind schon im Bett: jeder auf seinem Gerät, dieselbe Geschichte, Ihre Stimme über den Anruf in der App.</p></div>
       <div class="cartao"><h3>Wer beruflich reist</h3><p>Sie sind in einer anderen Stadt, im Hotelzimmer, und es ist Schlafenszeit. Die Gutenachtgeschichte findet trotzdem statt.</p></div>
-      <div class="cartao"><h3>Großeltern, die weit weg wohnen</h3><p>Oma liest, das Enkelkind sieht die Bilder. Kein Handy, das man auf ein Buch halten muss, kein wackeliger Videoanruf.</p></div>
+      <div class="cartao"><h3>Großeltern, die weit weg wohnen</h3><p>Oma liest, das Enkelkind sieht die Bilder und ihr Gesicht in einer Ecke des Bildschirms. Kein Handy, das man auf ein Buch halten muss.</p></div>
       <div class="cartao"><h3>Getrennte Eltern</h3><p>An den Abenden, an denen das Kind im anderen Zuhause ist, bleibt das Vorlesen Ihr Ritual – keine Abwesenheit.</p></div>
       <div class="cartao"><h3>Familie im Ausland</h3><p>Die Geschichten können in 8 Sprachen gelesen werden. Der Erwachsene wählt die Lesesprache, das Kind verfolgt dieselben Bilder.</p></div>
     </div>
@@ -730,7 +756,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       </details>
       <details>
         <summary>Wird die Stimme aufgenommen oder ist es eine automatische Erzählung?</summary>
-        <p>Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt das Vorlesen niemals auf.</p>
+        <p>Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt weder Ton noch Bild des Anrufs jemals auf.</p>
       </details>
       <details>
         <summary>Braucht das Kind ein Konto?</summary>
@@ -738,7 +764,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       </details>
       <details>
         <summary>Ist es kostenlos?</summary>
-        <p>Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann.</p>
+        <p>Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann. Sprach- und Videoanrufe sind für alle kostenlos und unbegrenzt, in jedem Tarif.</p>
+      </details>
+      <details>
+        <summary>Kosten Sprach- und Videoanrufe extra?</summary>
+        <p>Nein. Sie sind für alle kostenlos und unbegrenzt, in jedem Tarif, auch im kostenlosen Zugang. Nur der Erwachsene startet den Anruf und schaltet das Video ein, und nichts wird aufgezeichnet.</p>
       </details>
       <details>
         <summary>Was sind die Geschichten in Bewegung?</summary>
@@ -801,6 +831,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <h4>Die App</h4>
         <ul>
           <li><a href="#como-funciona">So funktioniert's</a></li>
+          <li><a href="#voz-video">Sprache und Video kostenlos</a></li>
           <li><a href="#movimento">Geschichten in Bewegung</a></li>
           <li><a href="#estorias">Geschichten</a></li>
           <li><a href="#perguntas">Häufige Fragen</a></li>

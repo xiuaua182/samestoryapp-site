@@ -160,7 +160,7 @@
 <header class="topo">
   <div class="marca">SameSTORY</div>
   <h1>Política de Privacidade</h1>
-  <div class="data">Última atualização: 26/11/2026</div>
+  <div class="data">Última atualização: 29/11/2026</div>
 </header>
 
 <main>
@@ -175,7 +175,7 @@
     <ol>
       <li><a href="#quem">Quem somos</a></li>
       <li><a href="#dados">Dados que coletamos</a></li>
-      <li><a href="#audio">Áudio: não gravamos</a></li>
+      <li><a href="#audio">Voz e vídeo: não gravamos</a></li>
       <li><a href="#uso">Como usamos</a></li>
       <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
       <li><a href="#criancas">Crianças</a></li>
@@ -202,9 +202,9 @@
     <tr><td><strong>Atividade de leitura</strong></td><td>Quais histórias foram lidas, quando e quantas vezes, e suas histórias favoritas — para montar seu histórico e a tela inicial.</td></tr>
     <tr><td><strong>Avaliações de histórias</strong></td><td>Se você criar uma conta e avaliar uma história com estrelas (de 1 a 5), guardamos essa nota. As notas de usuários cadastrados são combinadas em uma <strong>média da comunidade por história</strong>, exibida no app de forma agregada (soma e quantidade), <strong>sem identificar quem avaliou</strong>. A avaliação é feita apenas pelo adulto — a criança não avalia.</td></tr>
     <tr><td><strong>Sessão de leitura em tempo real</strong></td><td>Enquanto vocês leem juntos, sincronizamos a página atual e reações (emojis) entre os dois aparelhos. Esses dados são temporários da sessão.</td></tr>
+    <tr><td><strong>Chamada de voz e vídeo</strong></td><td>Para os dois aparelhos se encontrarem, eles trocam endereços de rede (IP) por um registro temporário, apagado quando a chamada termina. A voz e a imagem não passam por esse registro e não são guardadas (ver seção 3).</td></tr>
     <tr><td><strong>Notificações</strong></td><td>Um identificador de notificação (token) do aparelho e a janela de horário que você definir para receber avisos. Guardamos também a informação técnica de se as notificações estão permitidas naquele aparelho, para avisar o adulto quando um aviso não vai chegar.</td></tr>
-    <tr><td><strong>Assinatura e compras</strong></td><td>Se você assinar um plano ou comprar um pacote de minutos, recebemos do Google Play e do RevenueCat a confirmação da compra: qual plano ou pacote e as datas de início e de validade. Não recebemos nem guardamos os dados do seu cartão.</td></tr>
-    <tr><td><strong>Minutos de voz</strong></td><td>Para aplicar a franquia de minutos do seu plano, contamos quantos minutos de chamada de voz a conta do adulto usou em cada mês. Contamos só a duração; o conteúdo da conversa não é gravado (ver seção 3).</td></tr>
+    <tr><td><strong>Assinatura e compras</strong></td><td>Se você assinar um plano, recebemos do Google Play e do RevenueCat a confirmação da compra: qual plano e as datas de início e de validade. Não recebemos nem guardamos os dados do seu cartão.</td></tr>
     <tr><td><strong>Localização aproximada</strong></td><td>O app não pede acesso à localização do aparelho. O serviço de analytics estima a região (país e cidade aproximada) a partir do endereço de internet, que não fica guardado. Não coletamos localização precisa.</td></tr>
     <tr><td><strong>Histórias guardadas no aparelho</strong></td><td>As histórias dos planos pagos são baixadas da internet quando você as abre e ficam guardadas no aparelho, para abrir mais rápido e funcionar com conexão fraca. Você pode apagá-las em Configurações → “Estórias neste aparelho”.</td></tr>
     <tr><td><strong>Uso e diagnóstico (analytics)</strong></td><td>Eventos anônimos de uso (por exemplo: uma história foi aberta ou concluída, uma chamada de voz começou) e relatórios de erro, para entender o que funciona e melhorar o app. <strong>Não coletamos identificador de publicidade</strong> e não usamos esses dados para anúncios.</td></tr>
@@ -215,9 +215,10 @@
   <p id="crash-anonimo"><strong>Relatórios de falha (crash) são sempre anônimos.</strong> Quando o app fecha inesperadamente, é enviado um relatório técnico automático: o ponto do código em que a falha ocorreu, o modelo do aparelho e a versão do sistema operacional. Esse relatório <strong>não leva o seu nome, o seu e-mail, o nome da criança nem qualquer identificador da sua conta</strong> — não conseguimos ligar um relatório de falha a uma pessoa. Ele serve apenas para consertar o que quebrou.</p>
 
   <div class="destaque" id="audio">
-    <h2>3. Áudio: nós não gravamos</h2>
-    <p>A chamada de voz (recurso opcional) liga o microfone do adulto ao aparelho da criança <strong>ao vivo, em tempo real</strong>, como uma babá eletrônica. Esse áudio é transmitido diretamente entre os aparelhos pelo nosso provedor de voz e <strong>não é gravado, não é armazenado e não é escutado por nós</strong>. Quando a chamada termina, não fica nenhuma cópia do que foi falado.</p>
-    <p>O áudio da chamada trafega <strong>criptografado</strong> entre os aparelhos, com uma chave própria de cada sessão de leitura.</p>
+    <h2>3. Voz e vídeo: nós não gravamos</h2>
+    <p>A chamada de voz (recurso opcional, <strong>gratuito e ilimitado</strong>) liga o microfone do adulto ao aparelho da criança <strong>ao vivo, em tempo real</strong>, sempre que o adulto quiser durante o uso do app. Durante a chamada, o adulto pode ligar o <strong>vídeo</strong>: a câmera dos dois aparelhos liga junto, e cada um vê o outro numa janela pequena. Só o adulto inicia a chamada e liga o vídeo; a criança não tem esses botões. Enquanto a câmera do aparelho da criança está ligada, ela vê a própria imagem na tela.</p>
+    <p>A voz e a imagem vão <strong>diretamente de um aparelho ao outro</strong>, <strong>criptografadas de ponta a ponta</strong>. Não passam pelos nossos servidores, <strong>não são gravadas, não são armazenadas e não são vistas nem ouvidas por nós</strong>. Quando os dois aparelhos não conseguem se conectar diretamente, um serviço de retransmissão (Cloudflare) repassa os dados já criptografados, sem conseguir ver nem ouvir o conteúdo.</p>
+    <p>Não guardamos fotos, quadros ou miniaturas do vídeo, e não analisamos a imagem. A câmera é desligada quando o adulto desliga o vídeo, quando a chamada termina ou quando o app sai da tela. Quando a chamada termina, não fica nenhuma cópia do que foi falado ou mostrado.</p>
   </div>
 
   <h2 id="uso">4. Como usamos os dados</h2>
@@ -225,10 +226,10 @@
     <li>Permitir a leitura compartilhada e sincronizada entre os aparelhos;</li>
     <li>Manter sua conta, seu histórico e suas histórias favoritas;</li>
     <li>Confirmar que quem cria a conta tem 18 anos ou mais;</li>
-    <li>Liberar o plano contratado e contar os minutos de voz incluídos nele;</li>
+    <li>Liberar o plano contratado;</li>
     <li>Calcular e exibir a nota média da comunidade por história, a partir das avaliações de usuários cadastrados;</li>
     <li>Enviar a notificação de “seu Sonhador quer ler com você” dentro da janela de horário que você escolher;</li>
-    <li>Possibilitar a chamada de voz ao vivo durante a leitura;</li>
+    <li>Possibilitar a chamada de voz e de vídeo ao vivo durante a leitura;</li>
     <li>Entender o uso de forma agregada e anônima para corrigir problemas e melhorar o app;</li>
     <li>Cumprir obrigações legais quando aplicável.</li>
   </ul>
@@ -237,8 +238,8 @@
   <p>Não vendemos seus dados. Compartilhamos o mínimo necessário com provedores de tecnologia que operam a infraestrutura do app, sob os termos de privacidade deles:</p>
   <ul>
     <li><strong>Google (Firebase)</strong> — autenticação de conta, banco de dados, sincronização em tempo real, notificações e analytics. Consulte a privacidade do Google em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
-    <li><strong>Agora</strong> — transporte da chamada de voz ao vivo (sem gravação). Consulte <a href="https://www.agora.io/en/privacy-policy/" target="_blank" rel="noopener">agora.io/privacy-policy</a>.</li>
-    <li><strong>RevenueCat</strong> — gerenciamento das assinaturas (planos Lua e Estrela Cadente) e dos pacotes de minutos. Processa apenas dados de adultos cadastrados que assinam; o aparelho da criança nunca é enviado ao RevenueCat. Consulte <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
+    <li><strong>Cloudflare</strong> — retransmissão da chamada de voz e vídeo quando os dois aparelhos não conseguem se conectar diretamente. Repassa os dados já criptografados (sem acesso ao conteúdo) e, para isso, vê o endereço de rede (IP) dos aparelhos. Consulte <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+    <li><strong>RevenueCat</strong> — gerenciamento das assinaturas (planos Lua e Estrela Cadente). Processa apenas dados de adultos cadastrados que assinam; o aparelho da criança nunca é enviado ao RevenueCat. Consulte <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
     <li><strong>Google Play</strong> — distribuição do app e serviços relacionados.</li>
   </ul>
   <p>A <strong>nota média da comunidade</strong> por história é exibida a outros usuários dentro do app, sempre de forma agregada (um número e a quantidade de avaliações) — nunca identificamos quem avaliou.</p>
@@ -246,7 +247,7 @@
 
   <h2 id="criancas">6. Crianças</h2>
   <p>O app é feito para ser <strong>configurado e gerenciado por um adulto responsável</strong>, que cria a conta e pareia o aparelho da criança. Não coletamos conscientemente dados pessoais diretamente de crianças além do necessário para a leitura compartilhada (como o estado da sessão e o pareamento do aparelho).</p>
-  <p>O aparelho da criança usa uma identidade anônima: a criança não faz login e não informa nome, e-mail, foto nem idade. Nesse aparelho ficam apenas identificadores técnicos (o identificador de notificação e um identificador anônimo da instalação) e eventos anônimos de uso. A chamada de voz só liga aparelhos pareados pelo mesmo adulto; não existe contato com desconhecidos.</p>
+  <p>O aparelho da criança usa uma identidade anônima: a criança não faz login e não informa nome, e-mail, foto nem idade. Nesse aparelho ficam apenas identificadores técnicos (o identificador de notificação e um identificador anônimo da instalação) e eventos anônimos de uso. A chamada de voz e vídeo só liga aparelhos pareados pelo mesmo adulto; não existe contato com desconhecidos. O vídeo só é ligado pelo adulto, e a imagem da criança existe apenas ao vivo, entre os dois aparelhos da família: não é gravada nem guardada.</p>
   <p>Não exibimos publicidade, não fazemos anúncios personalizados e mantemos o analytics em modo anônimo, com o identificador de publicidade desativado. Se você é responsável e acredita que coletamos dados de uma criança sem a devida autorização, fale conosco para que possamos removê-los.</p>
   <p>Realizamos uma <strong>avaliação de impacto à proteção de dados (AIPD/DPIA)</strong> focada na proteção de menores. Se você é responsável e deseja mais detalhes sobre essa avaliação, entre em contato conosco.</p>
 
@@ -255,9 +256,9 @@
 
   <h2 id="permissoes">7. Permissões do aparelho</h2>
   <ul>
-    <li><strong>Microfone</strong> — usado somente durante a chamada de voz ao vivo, quando você a inicia. Sem chamada, o microfone não é acessado.</li>
+    <li><strong>Microfone</strong> — usado somente durante a chamada de voz ao vivo, quando você a inicia. Sem chamada, o microfone não é acessado. Durante a chamada, uma notificação fixa mostra que ela está em andamento.</li>
     <li><strong>Notificações</strong> — para avisar o adulto quando a criança quer ler junto.</li>
-    <li><strong>Câmera</strong> — apenas se você optar por ler um QR Code de pareamento.</li>
+    <li><strong>Câmera</strong> — para ler um QR Code de pareamento, se você optar por isso, e para o vídeo da chamada, quando o adulto o liga. Fora desses dois momentos a câmera não é acessada.</li>
   </ul>
 
   <h2 id="retencao">8. Por quanto tempo guardamos</h2>
@@ -275,7 +276,7 @@
     <li><strong>Pelo app:</strong> Meu perfil → “Apagar minha conta” → confirmar. A exclusão é imediata.</li>
     <li><strong>Pela web:</strong> siga as instruções em <a href="/excluir-conta.html">samestoryapp.com/excluir-conta</a>.</li>
   </ul>
-  <p>A exclusão apaga a conta (nome, e-mail, data de nascimento), a biblioteca, o histórico, as avaliações de histórias, a contagem de minutos de voz e os dados de todos os aparelhos pareados. A média da comunidade por história é um número agregado e anônimo e não é afetada.</p>
+  <p>A exclusão apaga a conta (nome, e-mail, data de nascimento), a biblioteca, o histórico, as avaliações de histórias e os dados de todos os aparelhos pareados. A média da comunidade por história é um número agregado e anônimo e não é afetada.</p>
   <p>Para apagar só os dados do aparelho da criança, sem excluir a sua conta: no aparelho do adulto, abra “Seus aparelhos” → “Gerenciar aparelhos” → escolha o aparelho → “Desvincular e apagar dados”.</p>
   <p>A exclusão da conta <strong>não cancela a assinatura do Google Play</strong>: cancele em Google Play → Pagamentos e assinaturas, ou em “Gerenciar assinatura” no app, antes de excluir. Registros de compra exigidos pelo Google Play e pela legislação fiscal podem continuar guardados pelo Google Play e pelo nosso provedor de assinaturas. As memórias salvas localmente no aparelho são apagadas ao desinstalar o app.</p>
 

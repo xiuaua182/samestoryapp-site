@@ -112,18 +112,18 @@ TEXTOS = {
 "pt": dict(
   html_lang="pt-BR", og_locale="pt_BR",
   title='SameSTORY — Leia histórias com seu filho, lado a lado ou à distância',
-  description='Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância.',
+  description='Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_title="SameSTORY — Ler juntos, mesmo distantes",
-  og_desc='Você lê em voz alta e seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, de qualquer distância.',
+  og_desc='Você lê em voz alta e seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, de qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_alt="Um pai lê no celular dele e o filho, na cama, acompanha a mesma estória no dele",
   org_desc='Aplicativo de leitura compartilhada entre um adulto e uma criança, lado a lado ou em aparelhos diferentes, em tempo real.',
   app_desc='O adulto lê a estória em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.',
-  offer_desc="Três estórias gratuitas. Planos de assinatura Lua e Estrela Cadente para o catálogo completo.",
+  offer_desc="Três estórias gratuitas e chamada de voz e vídeo grátis e ilimitada. Planos de assinatura Lua e Estrela Cadente para o catálogo completo.",
   idiomas_rotulo="Idioma",
   h1='Leia histórias com o seu filho, lado a lado ou mesmo estando longe.',
   chamada='Você lê em voz alta e ele acompanha as ilustrações. Juntinhos, num aparelho só — ou cada um no seu, na mesma página, no mesmo instante, de qualquer distância.',
   btn_avisar="Avise-me quando lançar", btn_como="Ver como funciona",
-  nota="Android · 3 estórias gratuitas · a criança não cria conta",
+  nota="Android · 3 estórias gratuitas · voz e vídeo grátis e ilimitados · a criança não cria conta",
   heroi_alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele",
   vid_sob='Veja como é', vid_h2='A hora da estória, mesmo de longe — em {seg} segundos.',
   vid_play='Assistir ao vídeo', vid_nota='Ao tocar, o vídeo abre pelo YouTube.',
@@ -131,9 +131,17 @@ TEXTOS = {
   como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
   formas=[
     ('📱 Um aparelho', 'Lado a lado', 'No mesmo celular ou tablet, pertinho: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para você ler em voz alta. Não precisa vincular nada — é abrir e ler.', 'Pai e filho abraçados, lendo no mesmo celular'),
-    ('📱📱 Dois aparelhos', 'À distância', 'Um código de 6 caracteres ou um QR liga o celular ou tablet da criança à sua conta, uma vez só. Cada página que você vira aparece na hora do outro lado, com a sua voz ao vivo — pelo app ou pelo telefone.', 'Pai e filho, cada um com um celular, conectados'),
+    ('📱📱 Dois aparelhos', 'À distância', 'Um código de 6 caracteres ou um QR liga o celular ou tablet da criança à sua conta, uma vez só. Cada página que você vira aparece na hora do outro lado, com a sua voz ao vivo, e o seu rosto se quiser, pela chamada grátis do app — ou pelo telefone.', 'Pai e filho, cada um com um celular, conectados'),
   ],
   como_nota='Começaram lado a lado e a criança pegou o tablet dela? A leitura passa para os dois aparelhos sozinha, na mesma página.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Chamada de voz e vídeo', voz_h2='Leia olhando nos olhos dele. De graça e sem limite.',
+  voz_p='Durante a leitura, você liga a chamada de voz com um toque, e o vídeo com outro: ele ouve a sua voz e vê o seu rosto num cantinho da tela, enquanto as ilustrações seguem a página que você vira.',
+  voz_itens=[
+    ('Grátis e ilimitada', 'Voz e vídeo sem limite de minutos, em qualquer plano, inclusive no gratuito. Ligue sempre que quiser, enquanto vocês usam o app.'),
+    ('Só você liga e desliga', 'A criança não tem botão de câmera e sempre se vê num cantinho da tela quando a câmera está ligada.'),
+    ('Ninguém grava, nem nós', 'A voz e a imagem vão direto de um aparelho ao outro, criptografadas. Nada fica guardado depois.'),
+  ],
   mov_sob="✨ Em movimento", mov_h2="As ilustrações ganham vida — e a voz continua sendo a sua.",
   mov_p="Nas estórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.",
   mov_lista=["O movimento é <strong>sempre mudo</strong>. Nenhuma narração artificial entra na sua leitura.",
@@ -146,7 +154,7 @@ TEXTOS = {
   quem=[('Na hora de dormir, juntinhos', 'No mesmo celular, abraçados na cama: a ilustração enche a tela e o texto fica embaixo, para você ler sem soltar o abraço.'),
         ('Na mesma casa, em quartos diferentes', 'Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma estória, a sua voz chegando pela chamada do app.'),
         ("Quem viaja a trabalho", "Você está em outro estado, num quarto de hotel, e a hora de dormir chegou. A leitura da noite acontece do mesmo jeito."),
-        ("Avós que moram longe", "A vó lê, o neto vê as ilustrações. Sem precisar segurar o telefone apontado para o livro, sem chamada de vídeo tremida."),
+        ("Avós que moram longe", "A vó lê, o neto vê as ilustrações e o rosto dela num cantinho da tela. Sem precisar segurar o telefone apontado para o livro."),
         ("Pais e mães separados", "Nas noites em que a criança está na outra casa, a leitura continua sendo um ritual seu — não uma ausência."),
         ("Família em outro país", "As estórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
   est_sob="Estórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
@@ -163,9 +171,10 @@ TEXTOS = {
   faq=[
     ("Como o SameSTORY funciona à distância?", "Você abre a estória no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."),
     ('Dá para ler junto, no mesmo aparelho?', 'Sim. Lado a lado, basta um celular ou tablet: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para o adulto ler em voz alta. Se a criança quiser acompanhar no aparelho dela, é só vincular, e a leitura passa para os dois sozinha.'),
-    ("A voz é gravada ou é uma narração automática?", "Nenhuma das duas. A voz é a sua, ao vivo. O SameSTORY não usa narração artificial e não grava o áudio da leitura em nenhum momento."),
+    ("A voz é gravada ou é uma narração automática?", "Nenhuma das duas. A voz é a sua, ao vivo. O SameSTORY não usa narração artificial e não grava o áudio nem o vídeo da chamada em nenhum momento."),
     ("A criança precisa criar uma conta?", "Não. Só o adulto responsável tem conta. O aparelho da criança é vinculado por um código e não pede nome, e-mail, senha nem qualquer dado pessoal."),
-    ("É gratuito?", "Três estórias completas são gratuitas, sem prazo. O catálogo completo fica nos planos de assinatura Lua e Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play."),
+    ("É gratuito?", "Três estórias completas são gratuitas, sem prazo. O catálogo completo fica nos planos de assinatura Lua e Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, em qualquer plano."),
+    ('A chamada de voz e vídeo é paga?', 'Não. É grátis e ilimitada para todos, em qualquer plano, inclusive no gratuito. Só o adulto liga a chamada e o vídeo, e nada é gravado.'),
     ("O que são as estórias em movimento?", "São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as três estórias gratuitas já vêm com movimento."),
     ("Em quais idiomas?", "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Por enquanto, os menus do app estão em português, inglês e espanhol."),
     ("Serve para avós, pais separados ou quem viaja a trabalho?", "Sim. O SameSTORY foi feito exatamente para essas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir."),
@@ -175,6 +184,7 @@ TEXTOS = {
   mail_assunto="Quero ser avisado do lançamento", mail_corpo="Oi! Me avisem quando o SameSTORY estiver no ar.",
   rod_frase="Ler juntos, mesmo distantes. Um projeto independente, feito por um pai.",
   rod_app="O app", rod_legal="Legal", rod_idiomas="Idiomas",
+  l_voz='Voz e vídeo grátis',
   l_como="Como funciona", l_mov="Estórias em movimento", l_est="Estórias", l_faq="Perguntas frequentes",
   l_sobre="Sobre nós", l_contato="Contato", l_priv="Privacidade", l_termos="Termos de uso",
   l_excluir="Excluir conta", l_criancas="Crianças e dados",
@@ -185,18 +195,18 @@ TEXTOS = {
 "en": dict(
   html_lang="en", og_locale="en_US",
   title='SameSTORY — Read stories with your child, side by side or from afar',
-  description='Read aloud while your child follows the illustrations: side by side on one device, or each on their own, on the same page at the same moment, from any distance.',
+  description='Read aloud while your child follows the illustrations: side by side on one device, or each on their own, on the same page at the same moment, from any distance. Free, unlimited voice and video calls.',
   og_title="SameSTORY — Reading together, even apart",
-  og_desc='You read aloud and your child follows the illustrations: snuggled up on one device, or each on their own, on the same page, from any distance.',
+  og_desc='You read aloud and your child follows the illustrations: snuggled up on one device, or each on their own, on the same page, from any distance. Free, unlimited voice and video calls.',
   og_alt="A father reads on his phone while his son, in bed, follows the same story on his",
   org_desc='A shared-reading app for an adult and a child, side by side or on different devices, in real time.',
   app_desc='The adult reads the story aloud and the child follows the illustrations: side by side on the same device, or synchronized on their own device, in real time, from any distance.',
-  offer_desc="Three free stories. Lua and Estrela Cadente subscription plans for the full catalog.",
+  offer_desc="Three free stories and free, unlimited voice and video calls. Lua and Estrela Cadente subscription plans for the full catalog.",
   idiomas_rotulo="Language",
   h1="Read stories with your child, side by side or even when you're far away.",
   chamada='You read aloud and your child follows the illustrations. Snuggled up on one device — or each on their own, on the same page, at the same moment, from any distance.',
   btn_avisar="Notify me at launch", btn_como="See how it works",
-  nota="Android · 3 free stories · the child doesn't need an account",
+  nota="Android · 3 free stories · free, unlimited voice and video · the child doesn't need an account",
   heroi_alt="A father reads a story on his phone and his son follows the illustrations on his",
   vid_sob='Watch it', vid_h2='Story time, even from afar — in {seg} seconds.',
   vid_play='Watch the video', vid_nota='Tapping plays the video from YouTube.',
@@ -204,9 +214,17 @@ TEXTOS = {
   como_sob="How it works", como_h2='Two ways to read together.',
   formas=[
     ('📱 One device', 'Side by side', 'On the same phone or tablet, snuggled up: the illustration fills the screen and the text appears below, like a subtitle, for you to read aloud. Nothing to link — just open and read.', 'Father and son cuddled up, reading on the same phone'),
-    ('📱📱 Two devices', 'From afar', "A 6-character code or a QR code links the child's phone or tablet to your account, once. Every page you turn shows up instantly on the other side, with your voice live — through the app or over the phone.", 'Father and son, each with a phone, connected'),
+    ('📱📱 Two devices', 'From afar', "A 6-character code or a QR code links the child's phone or tablet to your account, once. Every page you turn shows up instantly on the other side, with your voice live, and your face if you like, through the app's free call — or over the phone.", 'Father and son, each with a phone, connected'),
   ],
   como_nota='Started side by side and your child grabbed their own tablet? Reading moves to both devices on its own, on the same page.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Voice and video call', voz_h2='Read looking into their eyes. Free and unlimited.',
+  voz_p='While you read, one tap starts the voice call and another turns on video: your child hears your voice and sees your face in a corner of the screen, while the illustrations follow the page you turn.',
+  voz_itens=[
+    ('Free and unlimited', 'Voice and video with no minute limit, on any plan, including the free one. Call whenever you like while you use the app.'),
+    ('Only you turn it on and off', 'The child has no camera button and always sees themselves in a corner of the screen while the camera is on.'),
+    ('Nobody records it, not even us', 'Voice and image go straight from one device to the other, encrypted. Nothing is kept afterwards.'),
+  ],
   mov_sob="✨ In motion", mov_h2="The illustrations come to life — and the voice is still yours.",
   mov_p="In stories marked with ✨, the illustration doesn't just sit there. It breathes: the camera slowly moves in, the scene opens up. Your child watches it like a little film — except you are the one telling it, live.",
   mov_lista=["The motion is <strong>always silent</strong>. No artificial narration ever enters your reading.",
@@ -219,7 +237,7 @@ TEXTOS = {
   quem=[('Snuggled up at bedtime', 'On the same phone, cuddled up in bed: the illustration fills the screen and the text sits below, so you can read without letting go of the hug.'),
         ('Same house, different rooms', "You on the sofa, your child already in bed: each on their own device, the same story, your voice coming through the app's call."),
         ("Parents who travel for work", "You're in another city, in a hotel room, and bedtime has come. The bedtime story happens just the same."),
-        ("Grandparents who live far away", "Grandma reads, her grandchild sees the pictures. No holding the phone up to a book, no shaky video call."),
+        ("Grandparents who live far away", "Grandma reads, her grandchild sees the pictures and her face in a corner of the screen. No holding the phone up to a book."),
         ("Separated parents", "On the nights your child is at the other home, reading together is still your ritual — not an absence."),
         ("Family in another country", "Stories can be read in 8 languages. The adult picks the reading language, and the child follows the same illustrations.")],
   est_sob="Stories", est_h2="Original characters, written and illustrated for this app.",
@@ -236,9 +254,10 @@ TEXTOS = {
   faq=[
     ("How does SameSTORY work from a distance?", "You open the story on your phone and turn the pages as usual while reading aloud. The child's phone follows along and shows the illustration of the same page, at the same moment, even if you are in different cities."),
     ('Can we read together on the same device?', 'Yes. Side by side, one phone or tablet is enough: the illustration fills the screen and the text appears below, like a subtitle, for the adult to read aloud. If the child wants to follow on their own device, just link it and the reading moves to both on its own.'),
-    ("Is the voice recorded, or is it automatic narration?", "Neither. The voice is yours, live. SameSTORY does not use artificial narration and never records the audio of the reading."),
+    ("Is the voice recorded, or is it automatic narration?", "Neither. The voice is yours, live. SameSTORY does not use artificial narration and never records the audio or video of the call."),
     ("Does the child need an account?", "No. Only the responsible adult has an account. The child's device is linked with a code and never asks for a name, email, password or any personal data."),
-    ("Is it free?", "Three complete stories are free, with no time limit. The full catalog is available with the Lua and Estrela Cadente subscription plans, which the adult can cancel anytime on Google Play."),
+    ("Is it free?", "Three complete stories are free, with no time limit. The full catalog is available with the Lua and Estrela Cadente subscription plans, which the adult can cancel anytime on Google Play. Voice and video calls are free and unlimited for everyone, on any plan."),
+    ('Do voice and video calls cost extra?', 'No. They are free and unlimited for everyone, on any plan, including the free one. Only the adult starts the call and turns on video, and nothing is recorded.'),
     ("What are the stories in motion?", "They are stories in which the illustrations move gently on the child's device instead of standing still. The motion is always silent: the only voice in the reading is still yours, live. It is part of the Estrela Cadente plan, and the three free stories already come with motion."),
     ("In which languages?", "Stories can be read in 8 languages: Brazilian Portuguese, European Portuguese, English, Spanish, Italian, German, French and Dutch. For now, the app's menus are in Portuguese, English and Spanish."),
     ("Is it for grandparents, separated parents or people who travel for work?", "Yes. SameSTORY was made for exactly these situations: any adult who loves a child and is far away from them at bedtime."),
@@ -248,6 +267,7 @@ TEXTOS = {
   mail_assunto="Notify me at launch", mail_corpo="Hi! Please let me know when SameSTORY is live.",
   rod_frase="Reading together, even apart. An independent project, made by a dad.",
   rod_app="The app", rod_legal="Legal", rod_idiomas="Languages",
+  l_voz='Free voice and video',
   l_como="How it works", l_mov="Stories in motion", l_est="Stories", l_faq="FAQ",
   l_sobre="About us", l_contato="Contact", l_priv="Privacy", l_termos="Terms of use",
   l_excluir="Delete account", l_criancas="Children and data",
@@ -258,18 +278,18 @@ TEXTOS = {
 "es": dict(
   html_lang="es", og_locale="es_ES",
   title='SameSTORY — Lee cuentos con tu hijo, juntos o a distancia',
-  description='Lee en voz alta y tu hijo sigue las ilustraciones: juntos en un solo dispositivo o cada uno en el suyo, en la misma página, al mismo tiempo, a cualquier distancia.',
+  description='Lee en voz alta y tu hijo sigue las ilustraciones: juntos en un solo dispositivo o cada uno en el suyo, en la misma página, al mismo tiempo, a cualquier distancia. Voz y video gratis e ilimitados.',
   og_title="SameSTORY — Leer juntos, aunque estén lejos",
-  og_desc='Tú lees en voz alta y tu hijo sigue las ilustraciones: juntitos en un solo dispositivo o cada uno en el suyo, en la misma página, a cualquier distancia.',
+  og_desc='Tú lees en voz alta y tu hijo sigue las ilustraciones: juntitos en un solo dispositivo o cada uno en el suyo, en la misma página, a cualquier distancia. Voz y video gratis e ilimitados.',
   og_alt="Un padre lee en su móvil y su hijo, en la cama, sigue el mismo cuento en el suyo",
   org_desc='Aplicación de lectura compartida entre un adulto y un niño, juntos o en dispositivos diferentes, en tiempo real.',
   app_desc='El adulto lee el cuento en voz alta y el niño sigue las ilustraciones: juntos en el mismo dispositivo o sincronizadas en el suyo, en tiempo real, a cualquier distancia.',
-  offer_desc="Tres cuentos gratuitos. Planes de suscripción Lua y Estrela Cadente para el catálogo completo.",
+  offer_desc="Tres cuentos gratuitos y llamada de voz y video gratis e ilimitada. Planes de suscripción Lua y Estrela Cadente para el catálogo completo.",
   idiomas_rotulo="Idioma",
   h1='Lee cuentos con tu hijo, a su lado o aunque estés lejos.',
   chamada='Tú lees en voz alta y él sigue las ilustraciones. Juntitos, en un solo dispositivo — o cada uno en el suyo, en la misma página, en el mismo instante, a cualquier distancia.',
   btn_avisar="Avísame cuando se lance", btn_como="Ver cómo funciona",
-  nota="Android · 3 cuentos gratuitos · el niño no crea cuenta",
+  nota="Android · 3 cuentos gratuitos · voz y video gratis e ilimitados · el niño no crea cuenta",
   heroi_alt="Un padre lee un cuento en su móvil y su hijo sigue las ilustraciones en el suyo",
   vid_sob='Míralo', vid_h2='La hora del cuento, aunque estén lejos — en {seg} segundos.',
   vid_play='Ver el vídeo', vid_nota='Al tocar, el vídeo se abre desde YouTube.',
@@ -277,9 +297,17 @@ TEXTOS = {
   como_sob="Cómo funciona", como_h2='Dos formas de leer juntos.',
   formas=[
     ('📱 Un dispositivo', 'Juntos', 'En el mismo móvil o tableta, bien cerquita: la ilustración ocupa la pantalla y el texto aparece abajo, como un subtítulo, para que lo leas en voz alta. No hay que vincular nada: abrir y leer.', 'Padre e hijo abrazados, leyendo en el mismo móvil'),
-    ('📱📱 Dos dispositivos', 'A distancia', 'Un código de 6 caracteres o un QR conecta el móvil o la tableta del niño a tu cuenta, una sola vez. Cada página que pasas aparece al instante del otro lado, con tu voz en vivo — por la app o por teléfono.', 'Padre e hijo, cada uno con un móvil, conectados'),
+    ('📱📱 Dos dispositivos', 'A distancia', 'Un código de 6 caracteres o un QR conecta el móvil o la tableta del niño a tu cuenta, una sola vez. Cada página que pasas aparece al instante del otro lado, con tu voz en vivo, y tu cara si quieres, por la llamada gratis de la app — o por teléfono.', 'Padre e hijo, cada uno con un móvil, conectados'),
   ],
   como_nota='¿Empezáis juntos y luego el niño quiere su propia tableta? La lectura pasa sola a los dos dispositivos, en la misma página.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Llamada de voz y video', voz_h2='Lee mirándole a los ojos. Gratis y sin límite.',
+  voz_p='Durante la lectura, activas la llamada de voz con un toque y el video con otro: el niño oye tu voz y ve tu cara en un rincón de la pantalla, mientras las ilustraciones siguen la página que pasas.',
+  voz_itens=[
+    ('Gratis e ilimitada', 'Voz y video sin límite de minutos, en cualquier plan, incluido el gratuito. Llama siempre que quieras mientras usáis la app.'),
+    ('Solo tú la enciendes y la apagas', 'El niño no tiene botón de cámara y siempre se ve en un rincón de la pantalla cuando la cámara está encendida.'),
+    ('Nadie graba, ni nosotros', 'La voz y la imagen van directo de un dispositivo al otro, cifradas. No queda nada guardado después.'),
+  ],
   mov_sob="✨ En movimiento", mov_h2="Las ilustraciones cobran vida — y la voz sigue siendo la tuya.",
   mov_p="En los cuentos marcados con ✨, la ilustración no se queda quieta esperando. Respira: la cámara se acerca despacio, la escena se abre. El niño lo sigue del otro lado como una pequeña película — solo que quien la cuenta eres tú, en vivo.",
   mov_lista=["El movimiento es <strong>siempre mudo</strong>. Ninguna narración artificial entra en tu lectura.",
@@ -292,7 +320,7 @@ TEXTOS = {
   quem=[('Juntitos a la hora de dormir', 'En el mismo móvil, abrazados en la cama: la ilustración llena la pantalla y el texto queda abajo, para que leas sin soltar el abrazo.'),
         ('Misma casa, cuartos distintos', 'Tú en el sofá, él ya acostado en su cama: cada uno en su dispositivo, el mismo cuento, tu voz llegando por la llamada de la app.'),
         ("Quien viaja por trabajo", "Estás en otra ciudad, en un hotel, y llegó la hora de dormir. La lectura de la noche sucede igual."),
-        ("Abuelos que viven lejos", "La abuela lee, el nieto ve las ilustraciones. Sin sostener el teléfono frente al libro, sin videollamadas temblorosas."),
+        ("Abuelos que viven lejos", "La abuela lee, el nieto ve las ilustraciones y su cara en un rincón de la pantalla. Sin sostener el teléfono frente al libro."),
         ("Padres y madres separados", "Las noches en que el niño está en la otra casa, la lectura sigue siendo un ritual tuyo — no una ausencia."),
         ("Familia en otro país", "Los cuentos se pueden leer en 8 idiomas. El adulto elige el idioma de la lectura, y el niño sigue las mismas ilustraciones.")],
   est_sob="Cuentos", est_h2="Personajes originales, escritos e ilustrados para esta app.",
@@ -309,9 +337,10 @@ TEXTOS = {
   faq=[
     ("¿Cómo funciona SameSTORY a distancia?", "Abres el cuento en tu móvil y pasas las páginas como siempre mientras lees en voz alta. El móvil del niño te acompaña y muestra la ilustración de la misma página, en el mismo instante, aunque estéis en ciudades diferentes."),
     ('¿Se puede leer juntos en el mismo dispositivo?', 'Sí. Juntos, basta un móvil o una tableta: la ilustración ocupa la pantalla y el texto aparece abajo, como un subtítulo, para que el adulto lo lea en voz alta. Si el niño quiere seguirlo en su propio dispositivo, solo hay que vincularlo y la lectura pasa sola a los dos.'),
-    ("¿La voz se graba o es una narración automática?", "Ni una cosa ni la otra. La voz es la tuya, en vivo. SameSTORY no usa narración artificial y no graba el audio de la lectura en ningún momento."),
+    ("¿La voz se graba o es una narración automática?", "Ni una cosa ni la otra. La voz es la tuya, en vivo. SameSTORY no usa narración artificial y no graba el audio ni el video de la llamada en ningún momento."),
     ("¿El niño necesita crear una cuenta?", "No. Solo el adulto responsable tiene cuenta. El dispositivo del niño se vincula con un código y no pide nombre, correo, contraseña ni ningún dato personal."),
-    ("¿Es gratis?", "Tres cuentos completos son gratuitos, sin límite de tiempo. El catálogo completo está en los planes de suscripción Lua y Estrela Cadente, que el adulto puede cancelar cuando quiera desde Google Play."),
+    ("¿Es gratis?", "Tres cuentos completos son gratuitos, sin límite de tiempo. El catálogo completo está en los planes de suscripción Lua y Estrela Cadente, que el adulto puede cancelar cuando quiera desde Google Play. La llamada de voz y video es gratis e ilimitada para todos, en cualquier plan."),
+    ('¿La llamada de voz y video se paga?', 'No. Es gratis e ilimitada para todos, en cualquier plan, incluido el gratuito. Solo el adulto inicia la llamada y activa el video, y nada se graba.'),
     ("¿Qué son los cuentos en movimiento?", "Son cuentos en los que las ilustraciones se mueven suavemente en el dispositivo del niño, en lugar de quedarse quietas. El movimiento es siempre mudo: la única voz de la lectura sigue siendo la tuya, en vivo. Forma parte del plan Estrela Cadente, y los tres cuentos gratuitos ya vienen con movimiento."),
     ("¿En qué idiomas?", "Los cuentos se pueden leer en 8 idiomas: portugués de Brasil, portugués de Portugal, inglés, español, italiano, alemán, francés y neerlandés. Por ahora, los menús de la app están en portugués, inglés y español."),
     ("¿Sirve para abuelos, padres separados o quien viaja por trabajo?", "Sí. SameSTORY se hizo exactamente para esas situaciones: cualquier adulto que quiera a un niño y esté lejos de él a la hora de dormir."),
@@ -321,6 +350,7 @@ TEXTOS = {
   mail_assunto="Avisadme del lanzamiento", mail_corpo="¡Hola! Avisadme cuando SameSTORY esté disponible.",
   rod_frase="Leer juntos, aunque estén lejos. Un proyecto independiente, hecho por un padre.",
   rod_app="La app", rod_legal="Legal", rod_idiomas="Idiomas",
+  l_voz='Voz y video gratis',
   l_como="Cómo funciona", l_mov="Cuentos en movimiento", l_est="Cuentos", l_faq="Preguntas frecuentes",
   l_sobre="Quiénes somos", l_contato="Contacto", l_priv="Privacidad", l_termos="Términos de uso",
   l_excluir="Eliminar cuenta", l_criancas="Niños y datos",
@@ -331,18 +361,18 @@ TEXTOS = {
 "it": dict(
   html_lang="it", og_locale="it_IT",
   title='SameSTORY — Leggi storie con tuo figlio, vicini o a distanza',
-  description='Leggi ad alta voce e tuo figlio segue le illustrazioni: vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, nello stesso momento, a qualsiasi distanza.',
+  description='Leggi ad alta voce e tuo figlio segue le illustrazioni: vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, nello stesso momento, a qualsiasi distanza. Voce e video gratis e illimitati.',
   og_title="SameSTORY — Leggere insieme, anche lontani",
-  og_desc='Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza.',
+  og_desc='Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza. Voce e video gratis e illimitati.',
   og_alt="Un papà legge sul suo telefono e il figlio, a letto, segue la stessa storia sul suo",
   org_desc='App di lettura condivisa tra un adulto e un bambino, vicini o su dispositivi diversi, in tempo reale.',
   app_desc="L'adulto legge la storia ad alta voce e il bambino segue le illustrazioni: vicini sullo stesso dispositivo o sincronizzate sul suo, in tempo reale, a qualsiasi distanza.",
-  offer_desc="Tre storie gratuite. Piani di abbonamento Lua ed Estrela Cadente per il catalogo completo.",
+  offer_desc="Tre storie gratuite e chiamata vocale e video gratis e illimitata. Piani di abbonamento Lua ed Estrela Cadente per il catalogo completo.",
   idiomas_rotulo="Lingua",
   h1='Leggi storie con tuo figlio, fianco a fianco o anche da lontano.',
   chamada='Tu leggi ad alta voce e lui segue le illustrazioni. Vicini vicini, su un solo dispositivo — oppure ognuno sul suo, alla stessa pagina, nello stesso istante, a qualsiasi distanza.',
   btn_avisar="Avvisami al lancio", btn_como="Scopri come funziona",
-  nota="Android · 3 storie gratuite · il bambino non crea un account",
+  nota="Android · 3 storie gratuite · voce e video gratis e illimitati · il bambino non crea un account",
   heroi_alt="Un papà legge una storia sul telefono e il figlio segue le illustrazioni sul suo",
   vid_sob='Guardalo', vid_h2="L'ora della storia, anche da lontano — in {seg} secondi.",
   vid_play='Guarda il video', vid_nota='Toccando, il video si apre da YouTube.',
@@ -350,9 +380,17 @@ TEXTOS = {
   como_sob="Come funziona", como_h2='Due modi di leggere insieme.',
   formas=[
     ('📱 Un dispositivo', 'Vicini', "Sullo stesso telefono o tablet, stretti stretti: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, da leggere ad alta voce. Niente da collegare: si apre e si legge.", 'Papà e figlio abbracciati che leggono sullo stesso telefono'),
-    ('📱📱 Due dispositivi', 'A distanza', "Un codice di 6 caratteri o un QR collega il telefono o il tablet del bambino al tuo account, una volta sola. Ogni pagina che giri appare subito dall'altra parte, con la tua voce dal vivo — tramite l'app o al telefono.", 'Papà e figlio, ognuno con un telefono, collegati'),
+    ('📱📱 Due dispositivi', 'A distanza', "Un codice di 6 caratteri o un QR collega il telefono o il tablet del bambino al tuo account, una volta sola. Ogni pagina che giri appare subito dall'altra parte, con la tua voce dal vivo, e il tuo viso se vuoi, con la chiamata gratuita dell'app — o al telefono.", 'Papà e figlio, ognuno con un telefono, collegati'),
   ],
   como_nota='Avete iniziato vicini e poi il bambino ha preso il suo tablet? La lettura passa da sola su entrambi i dispositivi, alla stessa pagina.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Chiamata vocale e video', voz_h2='Leggi guardandolo negli occhi. Gratis e senza limiti.',
+  voz_p='Durante la lettura, con un tocco avvii la chiamata vocale e con un altro il video: il bambino sente la tua voce e vede il tuo viso in un angolo dello schermo, mentre le illustrazioni seguono la pagina che giri.',
+  voz_itens=[
+    ('Gratis e illimitata', "Voce e video senza limiti di minuti, con qualsiasi piano, compreso quello gratuito. Chiama quando vuoi mentre usate l'app."),
+    ('Solo tu la accendi e la spegni', 'Il bambino non ha il pulsante della fotocamera e si vede sempre in un angolo dello schermo quando la fotocamera è accesa.'),
+    ('Nessuno registra, nemmeno noi', "La voce e l'immagine vanno direttamente da un dispositivo all'altro, crittografate. Dopo non resta nulla."),
+  ],
   mov_sob="✨ In motion", mov_h2="Le illustrazioni prendono vita — e la voce resta la tua.",
   mov_p="Nelle storie segnate con ✨, l'illustrazione non resta ferma ad aspettare. Respira: la telecamera si avvicina piano, la scena si apre. Il bambino la segue dall'altra parte come un piccolo film — solo che a raccontarla sei tu, dal vivo.",
   mov_lista=["Il movimento è <strong>sempre muto</strong>. Nessuna narrazione artificiale entra nella tua lettura.",
@@ -365,7 +403,7 @@ TEXTOS = {
   quem=[("Vicini vicini all'ora della nanna", "Sullo stesso telefono, abbracciati nel letto: l'illustrazione riempie lo schermo e il testo sta sotto, così leggi senza sciogliere l'abbraccio."),
         ('Stessa casa, stanze diverse', "Tu sul divano, lui già a letto: ognuno sul suo dispositivo, la stessa storia, la tua voce che arriva con la chiamata dell'app."),
         ("Chi viaggia per lavoro", "Sei in un'altra città, in una camera d'albergo, ed è arrivata l'ora della nanna. La lettura della sera avviene lo stesso."),
-        ("Nonni che vivono lontano", "La nonna legge, il nipote vede le illustrazioni. Senza tenere il telefono puntato sul libro, senza videochiamate traballanti."),
+        ("Nonni che vivono lontano", "La nonna legge, il nipote vede le illustrazioni e il suo viso in un angolo dello schermo. Senza tenere il telefono puntato sul libro."),
         ("Genitori separati", "Nelle sere in cui il bambino è nell'altra casa, la lettura resta un vostro rituale — non un'assenza."),
         ("Famiglia in un altro paese", "Le storie si possono leggere in 8 lingue. L'adulto sceglie la lingua della lettura e il bambino segue le stesse illustrazioni.")],
   est_sob="Storie", est_h2="Personaggi originali, scritti e illustrati per questa app.",
@@ -382,9 +420,10 @@ TEXTOS = {
   faq=[
     ("Come funziona SameSTORY a distanza?", "Apri la storia sul tuo telefono e giri le pagine come sempre mentre leggi ad alta voce. Il telefono del bambino ti segue e mostra l'illustrazione della stessa pagina, nello stesso istante, anche se siete in città diverse."),
     ('Si può leggere insieme sullo stesso dispositivo?', "Sì. Vicini, basta un telefono o un tablet: l'illustrazione riempie lo schermo e il testo compare sotto, come un sottotitolo, perché l'adulto lo legga ad alta voce. Se il bambino vuole seguire sul suo dispositivo, basta collegarlo e la lettura passa da sola su entrambi."),
-    ("La voce viene registrata o è una narrazione automatica?", "Né l'una né l'altra. La voce è la tua, dal vivo. SameSTORY non usa narrazione artificiale e non registra mai l'audio della lettura."),
+    ("La voce viene registrata o è una narrazione automatica?", "Né l'una né l'altra. La voce è la tua, dal vivo. SameSTORY non usa narrazione artificiale e non registra mai l'audio né il video della chiamata."),
     ("Il bambino deve creare un account?", "No. Solo l'adulto responsabile ha un account. Il dispositivo del bambino viene collegato con un codice e non chiede nome, e-mail, password né alcun dato personale."),
-    ("È gratis?", "Tre storie complete sono gratuite, senza scadenza. Il catalogo completo è nei piani di abbonamento Lua ed Estrela Cadente, che l'adulto può annullare quando vuole da Google Play."),
+    ("È gratis?", "Tre storie complete sono gratuite, senza scadenza. Il catalogo completo è nei piani di abbonamento Lua ed Estrela Cadente, che l'adulto può annullare quando vuole da Google Play. La chiamata vocale e video è gratis e illimitata per tutti, con qualsiasi piano."),
+    ('La chiamata vocale e video si paga?', "No. È gratis e illimitata per tutti, con qualsiasi piano, compreso quello gratuito. Solo l'adulto avvia la chiamata e attiva il video, e niente viene registrato."),
     ("Cosa sono le storie in movimento?", "Sono storie in cui le illustrazioni si muovono dolcemente sul dispositivo del bambino, invece di restare ferme. Il movimento è sempre muto: l'unica voce della lettura resta la tua, dal vivo. Fa parte del piano Estrela Cadente, e le tre storie gratuite hanno già il movimento."),
     ("In quali lingue?", "Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Per ora i menu dell'app sono in portoghese, inglese e spagnolo."),
     ("Va bene per nonni, genitori separati o chi viaggia per lavoro?", "Sì. SameSTORY è nata proprio per queste situazioni: qualsiasi adulto che voglia bene a un bambino e sia lontano da lui all'ora della nanna."),
@@ -394,6 +433,7 @@ TEXTOS = {
   mail_assunto="Avvisatemi al lancio", mail_corpo="Ciao! Avvisatemi quando SameSTORY sarà disponibile.",
   rod_frase="Leggere insieme, anche lontani. Un progetto indipendente, fatto da un papà.",
   rod_app="L'app", rod_legal="Note legali", rod_idiomas="Lingue",
+  l_voz='Voce e video gratis',
   l_como="Come funziona", l_mov="Storie in movimento", l_est="Storie", l_faq="Domande frequenti",
   l_sobre="Chi siamo", l_contato="Contatti", l_priv="Privacy", l_termos="Termini di utilizzo",
   l_excluir="Elimina account", l_criancas="Bambini e dati",
@@ -404,18 +444,18 @@ TEXTOS = {
 "de": dict(
   html_lang="de", og_locale="de_DE",
   title='SameSTORY — Gemeinsam vorlesen, nebeneinander oder aus der Ferne',
-  description='Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung.',
+  description='Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.',
   og_title="SameSTORY — Gemeinsam lesen, auch aus der Ferne",
-  og_desc='Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung.',
+  og_desc='Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.',
   og_alt="Ein Vater liest auf seinem Handy vor, während sein Sohn im Bett dieselbe Geschichte auf seinem verfolgt",
   org_desc='App zum gemeinsamen Lesen für einen Erwachsenen und ein Kind, nebeneinander oder auf verschiedenen Geräten, in Echtzeit.',
   app_desc='Der Erwachsene liest die Geschichte vor und das Kind verfolgt die Bilder: nebeneinander auf demselben Gerät oder synchronisiert auf seinem eigenen, in Echtzeit, aus jeder Entfernung.',
-  offer_desc="Drei kostenlose Geschichten. Abo-Tarife Lua und Estrela Cadente für den vollständigen Katalog.",
+  offer_desc="Drei kostenlose Geschichten und kostenlose, unbegrenzte Sprach- und Videoanrufe. Abo-Tarife Lua und Estrela Cadente für den vollständigen Katalog.",
   idiomas_rotulo="Sprache",
   h1='Lesen Sie Ihrem Kind vor – Seite an Seite oder auch aus der Ferne.',
   chamada='Sie lesen vor, Ihr Kind verfolgt die Bilder. Eng beieinander auf einem Gerät – oder jeder auf seinem, auf derselben Seite, im selben Augenblick, aus jeder Entfernung.',
   btn_avisar="Zum Start benachrichtigen", btn_como="So funktioniert's",
-  nota="Android · 3 kostenlose Geschichten · das Kind braucht kein Konto",
+  nota="Android · 3 kostenlose Geschichten · Sprache und Video kostenlos und unbegrenzt · das Kind braucht kein Konto",
   heroi_alt="Ein Vater liest eine Geschichte auf dem Handy vor und sein Sohn verfolgt die Bilder auf seinem",
   vid_sob='Ansehen', vid_h2='Vorlesezeit, auch aus der Ferne – in {seg} Sekunden.',
   vid_play='Video ansehen', vid_nota='Beim Antippen wird das Video über YouTube abgespielt.',
@@ -423,9 +463,17 @@ TEXTOS = {
   como_sob="So funktioniert's", como_h2='Zwei Arten, gemeinsam zu lesen.',
   formas=[
     ('📱 Ein Gerät', 'Nebeneinander', 'Auf demselben Handy oder Tablet, eng aneinandergekuschelt: Das Bild füllt den Bildschirm, der Text erscheint darunter wie ein Untertitel zum Vorlesen. Nichts zu koppeln – öffnen und lesen.', 'Vater und Sohn kuscheln sich aneinander und lesen auf demselben Handy'),
-    ('📱📱 Zwei Geräte', 'Aus der Ferne', 'Ein 6-stelliger Code oder ein QR-Code verbindet Handy oder Tablet des Kindes einmalig mit Ihrem Konto. Jede Seite, die Sie umblättern, erscheint sofort auf der anderen Seite – mit Ihrer Stimme, live, über die App oder am Telefon.', 'Vater und Sohn, jeder mit einem Handy, verbunden'),
+    ('📱📱 Zwei Geräte', 'Aus der Ferne', 'Ein 6-stelliger Code oder ein QR-Code verbindet Handy oder Tablet des Kindes einmalig mit Ihrem Konto. Jede Seite, die Sie umblättern, erscheint sofort auf der anderen Seite – mit Ihrer Stimme, live, und auf Wunsch mit Ihrem Gesicht, über den kostenlosen Anruf der App oder am Telefon.', 'Vater und Sohn, jeder mit einem Handy, verbunden'),
   ],
   como_nota='Nebeneinander angefangen, und dann holt das Kind sein eigenes Tablet? Das Lesen wechselt von selbst auf beide Geräte, auf derselben Seite.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Sprach- und Videoanruf', voz_h2='Vorlesen und sich dabei in die Augen sehen. Kostenlos und unbegrenzt.',
+  voz_p='Beim Vorlesen starten Sie mit einem Tippen den Sprachanruf und mit einem zweiten das Video: Ihr Kind hört Ihre Stimme und sieht Ihr Gesicht in einer Ecke des Bildschirms, während die Bilder der Seite folgen, die Sie umblättern.',
+  voz_itens=[
+    ('Kostenlos und unbegrenzt', 'Sprache und Video ohne Minutenlimit, in jedem Tarif, auch im kostenlosen Zugang. Rufen Sie an, wann immer Sie möchten, während Sie die App nutzen.'),
+    ('Nur Sie schalten ein und aus', 'Das Kind hat keinen Kamera-Knopf und sieht sich immer in einer Ecke des Bildschirms, solange die Kamera an ist.'),
+    ('Niemand nimmt auf, auch wir nicht', 'Stimme und Bild gehen direkt von einem Gerät zum anderen, verschlüsselt. Danach bleibt nichts gespeichert.'),
+  ],
   mov_sob="✨ In motion", mov_h2="Die Bilder werden lebendig – und die Stimme bleibt Ihre.",
   mov_p="In den mit ✨ markierten Geschichten steht das Bild nicht still. Es atmet: Die Kamera fährt langsam heran, die Szene öffnet sich. Das Kind schaut zu wie bei einem kleinen Film – nur erzählen Sie, live.",
   mov_lista=["Die Bewegung ist <strong>immer stumm</strong>. Keine künstliche Erzählstimme mischt sich in Ihr Vorlesen.",
@@ -438,7 +486,7 @@ TEXTOS = {
   quem=[('Eng gekuschelt vor dem Einschlafen', 'Auf demselben Handy, aneinandergekuschelt im Bett: Das Bild füllt den Bildschirm, der Text steht darunter – so lesen Sie vor, ohne die Umarmung zu lösen.'),
         ('Gleiches Zuhause, verschiedene Zimmer', 'Sie auf dem Sofa, Ihr Kind schon im Bett: jeder auf seinem Gerät, dieselbe Geschichte, Ihre Stimme über den Anruf in der App.'),
         ("Wer beruflich reist", "Sie sind in einer anderen Stadt, im Hotelzimmer, und es ist Schlafenszeit. Die Gutenachtgeschichte findet trotzdem statt."),
-        ("Großeltern, die weit weg wohnen", "Oma liest, das Enkelkind sieht die Bilder. Kein Handy, das man auf ein Buch halten muss, kein wackeliger Videoanruf."),
+        ("Großeltern, die weit weg wohnen", "Oma liest, das Enkelkind sieht die Bilder und ihr Gesicht in einer Ecke des Bildschirms. Kein Handy, das man auf ein Buch halten muss."),
         ("Getrennte Eltern", "An den Abenden, an denen das Kind im anderen Zuhause ist, bleibt das Vorlesen Ihr Ritual – keine Abwesenheit."),
         ("Familie im Ausland", "Die Geschichten können in 8 Sprachen gelesen werden. Der Erwachsene wählt die Lesesprache, das Kind verfolgt dieselben Bilder.")],
   est_sob="Geschichten", est_h2="Eigene Figuren, für diese App geschrieben und illustriert.",
@@ -455,9 +503,10 @@ TEXTOS = {
   faq=[
     ("Wie funktioniert SameSTORY aus der Ferne?", "Sie öffnen die Geschichte auf Ihrem Handy und blättern wie gewohnt um, während Sie vorlesen. Das Handy des Kindes folgt und zeigt das Bild derselben Seite im selben Moment – auch wenn Sie in verschiedenen Städten sind."),
     ('Kann man auch gemeinsam auf einem Gerät lesen?', 'Ja. Nebeneinander reicht ein Handy oder Tablet: Das Bild füllt den Bildschirm, der Text erscheint darunter wie ein Untertitel, damit der Erwachsene vorlesen kann. Möchte das Kind auf seinem eigenen Gerät mitlesen, koppeln Sie es einfach – das Lesen wechselt von selbst auf beide.'),
-    ("Wird die Stimme aufgenommen oder ist es eine automatische Erzählung?", "Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt das Vorlesen niemals auf."),
+    ("Wird die Stimme aufgenommen oder ist es eine automatische Erzählung?", "Weder noch. Die Stimme ist Ihre, live. SameSTORY verwendet keine künstliche Erzählstimme und nimmt weder Ton noch Bild des Anrufs jemals auf."),
     ("Braucht das Kind ein Konto?", "Nein. Nur der verantwortliche Erwachsene hat ein Konto. Das Gerät des Kindes wird mit einem Code gekoppelt und fragt weder Namen, E-Mail, Passwort noch andere persönliche Daten ab."),
-    ("Ist es kostenlos?", "Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann."),
+    ("Ist es kostenlos?", "Drei vollständige Geschichten sind kostenlos, ohne Zeitlimit. Der vollständige Katalog ist in den Abo-Tarifen Lua und Estrela Cadente enthalten, die der Erwachsene jederzeit über Google Play kündigen kann. Sprach- und Videoanrufe sind für alle kostenlos und unbegrenzt, in jedem Tarif."),
+    ('Kosten Sprach- und Videoanrufe extra?', 'Nein. Sie sind für alle kostenlos und unbegrenzt, in jedem Tarif, auch im kostenlosen Zugang. Nur der Erwachsene startet den Anruf und schaltet das Video ein, und nichts wird aufgezeichnet.'),
     ("Was sind die Geschichten in Bewegung?", "Geschichten, deren Bilder sich auf dem Gerät des Kindes sanft bewegen, statt stillzustehen. Die Bewegung ist immer stumm: Die einzige Stimme beim Lesen bleibt Ihre, live. Sie gehört zum Tarif Estrela Cadente, und die drei kostenlosen Geschichten haben sie bereits."),
     ("In welchen Sprachen?", "Die Geschichten können in 8 Sprachen gelesen werden: brasilianisches Portugiesisch, europäisches Portugiesisch, Englisch, Spanisch, Italienisch, Deutsch, Französisch und Niederländisch. Die Menüs der App gibt es vorerst auf Portugiesisch, Englisch und Spanisch."),
     ("Ist es etwas für Großeltern, getrennte Eltern oder Geschäftsreisende?", "Ja. SameSTORY wurde genau für diese Situationen gemacht: für jeden Erwachsenen, der ein Kind liebt und zur Schlafenszeit weit weg ist."),
@@ -467,6 +516,7 @@ TEXTOS = {
   mail_assunto="Benachrichtigung zum Start", mail_corpo="Hallo! Bitte sagt mir Bescheid, wenn SameSTORY verfügbar ist.",
   rod_frase="Gemeinsam lesen, auch aus der Ferne. Ein unabhängiges Projekt, gemacht von einem Vater.",
   rod_app="Die App", rod_legal="Rechtliches", rod_idiomas="Sprachen",
+  l_voz='Sprache und Video kostenlos',
   l_como="So funktioniert's", l_mov="Geschichten in Bewegung", l_est="Geschichten", l_faq="Häufige Fragen",
   l_sobre="Über uns", l_contato="Kontakt", l_priv="Datenschutz", l_termos="Nutzungsbedingungen",
   l_excluir="Konto löschen", l_criancas="Kinder und Daten",
@@ -477,18 +527,18 @@ TEXTOS = {
 "fr": dict(
   html_lang="fr", og_locale="fr_FR",
   title='SameSTORY — Lisez des histoires à votre enfant, côte à côte ou à distance',
-  description='Lisez à voix haute pendant que votre enfant suit les illustrations : côte à côte sur un seul appareil ou chacun sur le sien, à la même page, au même moment, à toute distance.',
+  description='Lisez à voix haute pendant que votre enfant suit les illustrations : côte à côte sur un seul appareil ou chacun sur le sien, à la même page, au même moment, à toute distance. Voix et vidéo gratuites et illimitées.',
   og_title="SameSTORY — Lire ensemble, même à distance",
-  og_desc='Vous lisez à voix haute et votre enfant suit les illustrations : blottis sur un seul appareil ou chacun sur le sien, à la même page, à toute distance.',
+  og_desc='Vous lisez à voix haute et votre enfant suit les illustrations : blottis sur un seul appareil ou chacun sur le sien, à la même page, à toute distance. Voix et vidéo gratuites et illimitées.',
   og_alt="Un papa lit sur son téléphone et son fils, au lit, suit la même histoire sur le sien",
   org_desc='Application de lecture partagée entre un adulte et un enfant, côte à côte ou sur des appareils différents, en temps réel.',
   app_desc="L'adulte lit l'histoire à voix haute et l'enfant suit les illustrations : côte à côte sur le même appareil, ou synchronisées sur le sien, en temps réel, à toute distance.",
-  offer_desc="Trois histoires gratuites. Offres d'abonnement Lua et Estrela Cadente pour le catalogue complet.",
+  offer_desc="Trois histoires gratuites et appel vocal et vidéo gratuit et illimité. Offres d'abonnement Lua et Estrela Cadente pour le catalogue complet.",
   idiomas_rotulo="Langue",
   h1='Lisez des histoires avec votre enfant, côte à côte ou même à distance.',
   chamada="Vous lisez à voix haute et il suit les illustrations. Blottis l'un contre l'autre sur un seul appareil — ou chacun sur le sien, à la même page, au même instant, à n'importe quelle distance.",
   btn_avisar="Me prévenir au lancement", btn_como="Voir comment ça marche",
-  nota="Android · 3 histoires gratuites · l'enfant ne crée pas de compte",
+  nota="Android · 3 histoires gratuites · voix et vidéo gratuites et illimitées · l'enfant ne crée pas de compte",
   heroi_alt="Un papa lit une histoire sur son téléphone et son fils suit les illustrations sur le sien",
   vid_sob='En vidéo', vid_h2="L'heure de l'histoire, même à distance — en {seg} secondes.",
   vid_play='Regarder la vidéo', vid_nota="En touchant, la vidéo s'ouvre depuis YouTube.",
@@ -496,9 +546,17 @@ TEXTOS = {
   como_sob="Comment ça marche", como_h2='Deux façons de lire ensemble.',
   formas=[
     ('📱 Un appareil', 'Côte à côte', "Sur le même téléphone ou la même tablette, blottis l'un contre l'autre : l'illustration remplit l'écran et le texte s'affiche en dessous, comme un sous-titre, pour que vous le lisiez à voix haute. Rien à relier : on ouvre et on lit.", 'Un papa et son fils blottis, en train de lire sur le même téléphone'),
-    ('📱📱 Deux appareils', 'À distance', "Un code de 6 caractères ou un QR code relie le téléphone ou la tablette de l'enfant à votre compte, une seule fois. Chaque page que vous tournez apparaît aussitôt de l'autre côté, avec votre voix en direct — par l'application ou par téléphone.", 'Un papa et son fils, chacun avec un téléphone, reliés'),
+    ('📱📱 Deux appareils', 'À distance', "Un code de 6 caractères ou un QR code relie le téléphone ou la tablette de l'enfant à votre compte, une seule fois. Chaque page que vous tournez apparaît aussitôt de l'autre côté, avec votre voix en direct, et votre visage si vous le souhaitez, grâce à l'appel gratuit de l'application — ou par téléphone.", 'Un papa et son fils, chacun avec un téléphone, reliés'),
   ],
   como_nota="Vous avez commencé côte à côte et l'enfant prend sa propre tablette ? La lecture passe toute seule sur les deux appareils, à la même page.",
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Appel vocal et vidéo', voz_h2='Lisez en le regardant dans les yeux. Gratuit et illimité.',
+  voz_p="Pendant la lecture, un toucher lance l'appel vocal, un autre active la vidéo : l'enfant entend votre voix et voit votre visage dans un coin de l'écran, pendant que les illustrations suivent la page que vous tournez.",
+  voz_itens=[
+    ('Gratuit et illimité', "Voix et vidéo sans limite de minutes, quelle que soit l'offre, y compris l'accès gratuit. Appelez quand vous voulez pendant que vous utilisez l'application."),
+    ('Vous seul allumez et éteignez', "L'enfant n'a pas de bouton de caméra et se voit toujours dans un coin de l'écran quand la caméra est allumée."),
+    ("Personne n'enregistre, pas même nous", "La voix et l'image vont directement d'un appareil à l'autre, chiffrées. Rien n'est conservé ensuite."),
+  ],
   mov_sob="✨ In motion", mov_h2="Les illustrations prennent vie — et la voix reste la vôtre.",
   mov_p="Dans les histoires marquées ✨, l'illustration ne reste pas figée. Elle respire : la caméra s'approche doucement, la scène s'ouvre. L'enfant la suit de l'autre côté comme un petit film — sauf que c'est vous qui racontez, en direct.",
   mov_lista=["Le mouvement est <strong>toujours muet</strong>. Aucune narration artificielle ne s'invite dans votre lecture.",
@@ -511,7 +569,7 @@ TEXTOS = {
   quem=[("Blottis à l'heure du coucher", "Sur le même téléphone, serrés dans le lit : l'illustration remplit l'écran et le texte est en dessous, pour lire sans lâcher le câlin."),
         ('Même maison, chambres différentes', "Vous sur le canapé, lui déjà au lit : chacun sur son appareil, la même histoire, votre voix qui arrive par l'appel de l'application."),
         ("Ceux qui voyagent pour le travail", "Vous êtes dans une autre ville, dans une chambre d'hôtel, et l'heure du coucher arrive. L'histoire du soir a lieu quand même."),
-        ("Les grands-parents qui vivent loin", "Mamie lit, le petit-enfant voit les illustrations. Sans tenir le téléphone face au livre, sans appel vidéo qui tremble."),
+        ("Les grands-parents qui vivent loin", "Mamie lit, le petit-enfant voit les illustrations et son visage dans un coin de l'écran. Sans tenir le téléphone face au livre."),
         ("Les parents séparés", "Les soirs où l'enfant est dans l'autre maison, la lecture reste votre rituel — pas une absence."),
         ("La famille à l'étranger", "Les histoires peuvent être lues en 8 langues. L'adulte choisit la langue de lecture et l'enfant suit les mêmes illustrations.")],
   est_sob="Histoires", est_h2="Des personnages originaux, écrits et illustrés pour cette application.",
@@ -528,9 +586,10 @@ TEXTOS = {
   faq=[
     ("Comment SameSTORY fonctionne-t-il à distance ?", "Vous ouvrez l'histoire sur votre téléphone et tournez les pages normalement en lisant à voix haute. Le téléphone de l'enfant suit et affiche l'illustration de la même page, au même instant, même si vous êtes dans des villes différentes."),
     ('Peut-on lire ensemble sur le même appareil ?', "Oui. Côte à côte, un seul téléphone ou une tablette suffit : l'illustration remplit l'écran et le texte s'affiche en dessous, comme un sous-titre, pour que l'adulte le lise à voix haute. Si l'enfant veut suivre sur son propre appareil, il suffit de le relier : la lecture passe toute seule sur les deux."),
-    ("La voix est-elle enregistrée ou s'agit-il d'une narration automatique ?", "Ni l'un ni l'autre. La voix est la vôtre, en direct. SameSTORY n'utilise pas de narration artificielle et n'enregistre jamais l'audio de la lecture."),
+    ("La voix est-elle enregistrée ou s'agit-il d'une narration automatique ?", "Ni l'un ni l'autre. La voix est la vôtre, en direct. SameSTORY n'utilise pas de narration artificielle et n'enregistre jamais l'audio ni la vidéo de l'appel."),
     ("L'enfant doit-il créer un compte ?", "Non. Seul l'adulte responsable a un compte. L'appareil de l'enfant est relié par un code et ne demande ni nom, ni e-mail, ni mot de passe, ni aucune donnée personnelle."),
-    ("Est-ce gratuit ?", "Trois histoires complètes sont gratuites, sans limite de durée. Le catalogue complet est inclus dans les offres d'abonnement Lua et Estrela Cadente, que l'adulte peut résilier à tout moment sur Google Play."),
+    ("Est-ce gratuit ?", "Trois histoires complètes sont gratuites, sans limite de durée. Le catalogue complet est inclus dans les offres d'abonnement Lua et Estrela Cadente, que l'adulte peut résilier à tout moment sur Google Play. L'appel vocal et vidéo est gratuit et illimité pour tous, quelle que soit l'offre."),
+    ("L'appel vocal et vidéo est-il payant ?", "Non. Il est gratuit et illimité pour tous, quelle que soit l'offre, y compris l'accès gratuit. Seul l'adulte lance l'appel et active la vidéo, et rien n'est enregistré."),
     ("Que sont les histoires en mouvement ?", "Ce sont des histoires dont les illustrations bougent doucement sur l'appareil de l'enfant, au lieu de rester figées. Le mouvement est toujours muet : la seule voix de la lecture reste la vôtre, en direct. Il fait partie de l'offre Estrela Cadente, et les trois histoires gratuites sont déjà en mouvement."),
     ("Dans quelles langues ?", "Les histoires peuvent être lues en 8 langues : portugais du Brésil, portugais européen, anglais, espagnol, italien, allemand, français et néerlandais. Pour l'instant, les menus de l'application sont en portugais, en anglais et en espagnol."),
     ("Est-ce adapté aux grands-parents, aux parents séparés ou à ceux qui voyagent pour le travail ?", "Oui. SameSTORY a été conçu précisément pour ces situations : tout adulte qui aime un enfant et qui est loin de lui à l'heure du coucher."),
@@ -540,6 +599,7 @@ TEXTOS = {
   mail_assunto="Prévenez-moi au lancement", mail_corpo="Bonjour ! Prévenez-moi quand SameSTORY sera disponible.",
   rod_frase="Lire ensemble, même à distance. Un projet indépendant, créé par un papa.",
   rod_app="L'application", rod_legal="Mentions légales", rod_idiomas="Langues",
+  l_voz='Voix et vidéo gratuites',
   l_como="Comment ça marche", l_mov="Histoires en mouvement", l_est="Histoires", l_faq="Questions fréquentes",
   l_sobre="À propos", l_contato="Contact", l_priv="Confidentialité", l_termos="Conditions d'utilisation",
   l_excluir="Supprimer le compte", l_criancas="Enfants et données",
@@ -550,18 +610,18 @@ TEXTOS = {
 "nl": dict(
   html_lang="nl", og_locale="nl_NL",
   title='SameSTORY — Voorlezen aan je kind, naast elkaar of op afstand',
-  description='Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.',
+  description='Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand. Gratis en onbeperkt bellen met spraak en video.',
   og_title="SameSTORY — Samen lezen, ook op afstand",
-  og_desc='Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand.',
+  og_desc='Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand. Gratis en onbeperkt bellen met spraak en video.',
   og_alt="Een vader leest voor op zijn telefoon en zijn zoon volgt in bed hetzelfde verhaal op de zijne",
   org_desc='App voor samen lezen door een volwassene en een kind, naast elkaar of op verschillende apparaten, in realtime.',
   app_desc='De volwassene leest het verhaal hardop voor en het kind volgt de illustraties: naast elkaar op hetzelfde apparaat, of gesynchroniseerd op het zijne, in realtime, op elke afstand.',
-  offer_desc="Drie gratis verhalen. Abonnementen Lua en Estrela Cadente voor de volledige catalogus.",
+  offer_desc="Drie gratis verhalen en gratis, onbeperkt bellen met spraak en video. Abonnementen Lua en Estrela Cadente voor de volledige catalogus.",
   idiomas_rotulo="Taal",
   h1='Lees verhalen met je kind, naast elkaar of zelfs op afstand.',
   chamada='Jij leest hardop voor en je kind volgt de illustraties. Dicht tegen elkaar aan op één apparaat — of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.',
   btn_avisar="Laat het me weten bij de lancering", btn_como="Zo werkt het",
-  nota="Android · 3 gratis verhalen · het kind heeft geen account nodig",
+  nota="Android · 3 gratis verhalen · spraak en video gratis en onbeperkt · het kind heeft geen account nodig",
   heroi_alt="Een vader leest een verhaal voor op zijn telefoon en zijn zoon volgt de illustraties op de zijne",
   vid_sob='Bekijk het', vid_h2='Voorleestijd, ook op afstand — in {seg} seconden.',
   vid_play='Bekijk de video', vid_nota='Als je tikt, wordt de video via YouTube afgespeeld.',
@@ -569,9 +629,17 @@ TEXTOS = {
   como_sob="Zo werkt het", como_h2='Twee manieren om samen te lezen.',
   formas=[
     ('📱 Eén apparaat', 'Naast elkaar', 'Op dezelfde telefoon of tablet, dicht tegen elkaar aan: de illustratie vult het scherm en de tekst staat eronder, als ondertitel, zodat jij hardop kunt voorlezen. Niets te koppelen — openen en lezen.', 'Vader en zoon dicht tegen elkaar aan, lezend op dezelfde telefoon'),
-    ('📱📱 Twee apparaten', 'Op afstand', 'Een code van 6 tekens of een QR-code koppelt de telefoon of tablet van het kind eenmalig aan je account. Elke pagina die je omslaat, verschijnt meteen aan de andere kant, met jouw stem live — via de app of via de telefoon.', 'Vader en zoon, ieder met een telefoon, verbonden'),
+    ('📱📱 Twee apparaten', 'Op afstand', 'Een code van 6 tekens of een QR-code koppelt de telefoon of tablet van het kind eenmalig aan je account. Elke pagina die je omslaat, verschijnt meteen aan de andere kant, met jouw stem live, en je gezicht als je wilt, via het gratis gesprek in de app — of via de telefoon.', 'Vader en zoon, ieder met een telefoon, verbonden'),
   ],
   como_nota='Naast elkaar begonnen en pakt je kind daarna zijn eigen tablet? Het lezen gaat vanzelf verder op beide apparaten, op dezelfde pagina.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Spraak- en video-oproep', voz_h2='Voorlezen en elkaar in de ogen kijken. Gratis en onbeperkt.',
+  voz_p='Tijdens het lezen start je met één tik het gesprek en met een tweede de video: je kind hoort je stem en ziet je gezicht in een hoekje van het scherm, terwijl de illustraties de pagina volgen die jij omslaat.',
+  voz_itens=[
+    ('Gratis en onbeperkt', 'Spraak en video zonder minutenlimiet, bij elk abonnement, ook bij de gratis toegang. Bel wanneer je wilt terwijl jullie de app gebruiken.'),
+    ('Alleen jij zet het aan en uit', 'Het kind heeft geen cameraknop en ziet zichzelf altijd in een hoekje van het scherm als de camera aan staat.'),
+    ('Niemand neemt op, ook wij niet', 'Spraak en beeld gaan rechtstreeks van het ene apparaat naar het andere, versleuteld. Daarna blijft er niets bewaard.'),
+  ],
   mov_sob="✨ In motion", mov_h2="De illustraties komen tot leven — en de stem blijft de jouwe.",
   mov_p="In verhalen met een ✨ staat de illustratie niet stil. Ze ademt: de camera komt langzaam dichterbij, de scène gaat open. Je kind kijkt mee alsof het een kleine film is — alleen vertel jij het verhaal, live.",
   mov_lista=["De beweging is <strong>altijd zonder geluid</strong>. Er komt geen kunstmatige verteller in jouw voorleesmoment.",
@@ -584,7 +652,7 @@ TEXTOS = {
   quem=[('Dicht tegen elkaar aan bij het slapengaan', 'Op dezelfde telefoon, samen in bed: de illustratie vult het scherm en de tekst staat eronder, zodat je voorleest zonder de knuffel los te laten.'),
         ('Zelfde huis, andere kamers', 'Jij op de bank, je kind al in bed: ieder op zijn eigen apparaat, hetzelfde verhaal, jouw stem via het gesprek in de app.'),
         ("Wie voor het werk reist", "Je bent in een andere stad, in een hotelkamer, en het is bedtijd. Het voorlezen gaat gewoon door."),
-        ("Opa's en oma's die ver weg wonen", "Oma leest, het kleinkind ziet de illustraties. Geen telefoon die je op een boek moet richten, geen schokkerig videogesprek."),
+        ("Opa's en oma's die ver weg wonen", "Oma leest, het kleinkind ziet de illustraties en haar gezicht in een hoekje van het scherm. Geen telefoon die je op een boek moet richten."),
         ("Gescheiden ouders", "Op de avonden dat je kind in het andere huis is, blijft voorlezen jullie ritueel — geen gemis."),
         ("Familie in een ander land", "De verhalen zijn in 8 talen te lezen. De volwassene kiest de leestaal en het kind volgt dezelfde illustraties.")],
   est_sob="Verhalen", est_h2="Eigen personages, geschreven en geïllustreerd voor deze app.",
@@ -601,9 +669,10 @@ TEXTOS = {
   faq=[
     ("Hoe werkt SameSTORY op afstand?", "Je opent het verhaal op je telefoon en slaat de pagina's gewoon om terwijl je hardop voorleest. De telefoon van het kind volgt mee en toont de illustratie van dezelfde pagina, op hetzelfde moment, ook als jullie in verschillende steden zijn."),
     ('Kunnen we ook samen op één apparaat lezen?', 'Ja. Naast elkaar is één telefoon of tablet genoeg: de illustratie vult het scherm en de tekst staat eronder, als ondertitel, zodat de volwassene hardop kan voorlezen. Wil het kind meelezen op zijn eigen apparaat, koppel het dan gewoon; het lezen gaat vanzelf verder op beide.'),
-    ("Wordt de stem opgenomen, of is het een automatische verteller?", "Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt het voorlezen nooit op."),
+    ("Wordt de stem opgenomen, of is het een automatische verteller?", "Geen van beide. De stem is de jouwe, live. SameSTORY gebruikt geen kunstmatige verteller en neemt geluid en beeld van het gesprek nooit op."),
     ("Moet het kind een account aanmaken?", "Nee. Alleen de verantwoordelijke volwassene heeft een account. Het apparaat van het kind wordt gekoppeld met een code en vraagt geen naam, e-mail, wachtwoord of andere persoonsgegevens."),
-    ("Is het gratis?", "Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen."),
+    ("Is het gratis?", "Drie volledige verhalen zijn gratis, zonder tijdslimiet. De volledige catalogus zit in de abonnementen Lua en Estrela Cadente, die de volwassene op elk moment via Google Play kan opzeggen. Bellen met spraak en video is voor iedereen gratis en onbeperkt, bij elk abonnement."),
+    ('Kost bellen met spraak en video extra?', 'Nee. Het is voor iedereen gratis en onbeperkt, bij elk abonnement, ook bij de gratis toegang. Alleen de volwassene start het gesprek en zet de video aan, en er wordt niets opgenomen.'),
     ("Wat zijn de verhalen in beweging?", "Dat zijn verhalen waarin de illustraties zachtjes bewegen op het apparaat van het kind, in plaats van stil te staan. De beweging is altijd zonder geluid: de enige stem tijdens het lezen blijft de jouwe, live. Het hoort bij het abonnement Estrela Cadente, en de drie gratis verhalen hebben al beweging."),
     ("In welke talen?", "De verhalen zijn in 8 talen te lezen: Braziliaans Portugees, Europees Portugees, Engels, Spaans, Italiaans, Duits, Frans en Nederlands. Voorlopig zijn de menu's van de app in het Portugees, Engels en Spaans."),
     ("Is het geschikt voor opa's en oma's, gescheiden ouders of wie voor het werk reist?", "Ja. SameSTORY is precies voor die situaties gemaakt: voor elke volwassene die van een kind houdt en bij het slapengaan ver weg is."),
@@ -613,6 +682,7 @@ TEXTOS = {
   mail_assunto="Laat het me weten bij de lancering", mail_corpo="Hoi! Laat het me weten wanneer SameSTORY beschikbaar is.",
   rod_frase="Samen lezen, ook op afstand. Een onafhankelijk project, gemaakt door een vader.",
   rod_app="De app", rod_legal="Juridisch", rod_idiomas="Talen",
+  l_voz='Gratis spraak en video',
   l_como="Zo werkt het", l_mov="Verhalen in beweging", l_est="Verhalen", l_faq="Veelgestelde vragen",
   l_sobre="Over ons", l_contato="Contact", l_priv="Privacy", l_termos="Gebruiksvoorwaarden",
   l_excluir="Account verwijderen", l_criancas="Kinderen en gegevens",
@@ -737,6 +807,7 @@ MOLDE = """<!DOCTYPE html>
     2  Herói ............... a ilustração do onboarding do app
     2b Vídeo ............... o vídeo da Play; o YouTube só carrega no toque
     3  Como funciona ....... as duas formas: lado a lado ou à distância
+    3b Voz e vídeo ......... a chamada grátis e ilimitada (D-SITE-7)
     4  Em movimento ........ a mesma capa, parada e em vídeo
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
@@ -1043,6 +1114,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
   </div>
 </section>
 
+<!-- ===================== VOZ E VÍDEO (D-SITE-7) =====================
+     A chamada de voz e vídeo é grátis e ilimitada para todos: é o
+     destaque do app desde que a voz deixou de passar pela Agora.
+     Três cartões: grátis e sem limite · só o adulto liga · ninguém grava. -->
+<section class="faixa" id="voz-video">
+  <div class="interno">
+    <p class="sobrancelha">{voz_sob}</p>
+    <h2>{voz_h2}</h2>
+    <p style="color:var(--texto-suave); margin-top:12px; max-width:62ch">{voz_p}</p>
+    <div class="grade-3">
+{voz_itens}
+    </div>
+  </div>
+</section>
+
 <!-- ===================== EM MOVIMENTO =====================
      Regra de posicionamento: o movimento é o SEGUNDO argumento, nunca o
      primeiro. O título amarra movimento + a voz do adulto numa frase só. -->
@@ -1153,6 +1239,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
         <h4>{rod_app}</h4>
         <ul>
           <li><a href="#como-funciona">{l_como}</a></li>
+          <li><a href="#voz-video">{l_voz}</a></li>
           <li><a href="#movimento">{l_mov}</a></li>
           <li><a href="#estorias">{l_est}</a></li>
           <li><a href="#perguntas">{l_faq}</a></li>
@@ -1271,6 +1358,8 @@ def montar(cod, catalogo):
         nome_idioma=NOME_IDIOMA[cod], url=url, dominio=DOMINIO, hreflang=hreflang,
         json_ld=json_ld(cod, T, V), faixa_idiomas=faixa_idiomas(cod),
         passos="\n".join(passos), quem=quem, faq=faq,
+        # Os três cartões da voz e vídeo (D-SITE-7):
+        voz_itens="\n".join(f'      <div class="cartao"><h3>{t}</h3><p>{p}</p></div>' for t, p in T["voz_itens"]),
         mov_lista="\n".join(f"        <li>{li}</li>" for li in T["mov_lista"]),
         fileiras=fileiras_de_estorias(cod, T, catalogo),
         mailto=e(mailto), email=EMAIL,

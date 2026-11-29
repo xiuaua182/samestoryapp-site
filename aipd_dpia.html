@@ -107,7 +107,7 @@
     <div class="sub">Documento de conformidade · uso interno</div>
     <h1>Relatório de Impacto à Proteção de Dados Pessoais (RIPD/AIPD)</h1>
     <div class="sub">SameSTORY — “Na Mesma Estória” · aplicativo de leitura compartilhada à distância</div>
-    <div class="data">Versão 1.1 · Última atualização: 02/07/2026 · Referência regulatória: LGPD (Lei 13.709/2018) e ECA Digital (Lei 15.211/2025)</div>
+    <div class="data">Versão 1.2 · Última atualização: 29/11/2026 · Referência regulatória: LGPD (Lei 13.709/2018) e ECA Digital (Lei 15.211/2025)</div>
   </header>
 
   <div class="nota">
@@ -122,12 +122,12 @@
       <tr><td>Controlador</td><td>Responsável pelo aplicativo SameSTORY (desenvolvedor independente).</td></tr>
       <tr><td>Contato / Encarregado</td><td><a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a></td></tr>
       <tr><td>Público</td><td>Famílias. O aparelho da criança é provisionado por um adulto responsável.</td></tr>
-      <tr><td>Sub-processadores</td><td>Google (Firebase), Agora (voz P2P, sem gravação), RevenueCat (assinaturas), Google Play.</td></tr>
+      <tr><td>Sub-processadores</td><td>Google (Firebase), Cloudflare (retransmissão da chamada de voz e vídeo, já criptografada, sem gravação), RevenueCat (assinaturas), Google Play.</td></tr>
     </table>
   </div>
 
   <h2>2. Descrição do tratamento</h2>
-  <p>O aplicativo conecta dois aparelhos pareados: o do adulto (“Reader”) e o da criança (“Sonhador”). O adulto pode usar o app de forma anônima ou criar conta (e-mail ou Google). A criança <strong>nunca</strong> faz login — usa apenas autenticação anônima do Firebase. O servidor conhece somente o pareamento anônimo de aparelhos e o estado efêmero da sessão de leitura. Recursos Premium (chamada de voz ao vivo) são contratados por assinatura, exclusivamente pelo adulto cadastrado.</p>
+  <p>O aplicativo conecta dois aparelhos pareados: o do adulto (“Reader”) e o da criança (“Sonhador”). O adulto pode usar o app de forma anônima ou criar conta (e-mail ou Google). A criança <strong>nunca</strong> faz login — usa apenas autenticação anônima do Firebase. O servidor conhece somente o pareamento anônimo de aparelhos e o estado efêmero da sessão de leitura. Os planos pagos (catálogo completo e estórias em movimento) são contratados por assinatura, exclusivamente pelo adulto cadastrado. A chamada de voz e vídeo ao vivo é gratuita e ilimitada, e só o adulto a inicia.</p>
   <p><strong>Modo solo (leitura sem pareamento).</strong> O aplicativo também oferece um modo em que o adulto navega e lê as histórias sozinho, sem parear o aparelho de uma criança e sem sessão em tempo real. Nesse modo não há qualquer tratamento de dado de criança — nenhum pareamento, presença ou sessão é criado. O modo existe para demonstração e avaliação do app (inclusive pela revisão da loja) e não altera o inventário de dados deste relatório.</p>
 
   <h3>2.1. Princípios permanentes de proteção à criança</h3>
@@ -136,7 +136,7 @@
     <li><strong>Nenhum dado que identifique a criança como pessoa</strong> é enviado ao servidor. Nome e avatar do filho, quando usados, ficam apenas no aparelho do adulto.</li>
     <li><strong>Zero rastreamento comportamental, perfilamento ou publicidade.</strong> Analytics em modo anônimo, com identificador de publicidade desativado.</li>
     <li><strong>Presença é efêmera</strong> — estado pontual sobrescrito, nunca histórico ou linha do tempo de atividade.</li>
-    <li><strong>Áudio P2P nunca é gravado.</strong> O fornecedor de transporte (Agora) é declarado como sub-processador.</li>
+    <li><strong>Voz e vídeo nunca são gravados.</strong> Vão de aparelho a aparelho, criptografados de ponta a ponta. O retransmissor (Cloudflare) é declarado como sub-processador e não tem acesso ao conteúdo.</li>
     <li><strong>Tudo é apagável</strong> — revogar/desparear o aparelho remove os rastros da criança no servidor.</li>
     <li><strong>Minimização</strong> — na dúvida, não coletar.</li>
   </ul>
@@ -147,7 +147,9 @@
     <tr><td>UID anônimo do aparelho da criança</td><td>Servidor</td><td>Pseudônimo</td><td>Mínimo irredutível; apagável</td></tr>
     <tr><td>Token de notificação (FCM) do aparelho da criança</td><td>Servidor</td><td>Identificador de aparelho</td><td>Mínimo irredutível; apagável</td></tr>
     <tr><td>Presença / estado de sessão</td><td>Servidor</td><td>Atividade pontual</td><td>Efêmero (sobrescrito)</td></tr>
-    <tr><td>Voz da chamada ao vivo</td><td>Trânsito (Agora)</td><td>Tangencia biometria</td><td>Não gravada; Premium; iniciada pelo adulto</td></tr>
+    <tr><td>Voz da chamada ao vivo</td><td>Trânsito direto entre os aparelhos (Cloudflare só retransmite, criptografado)</td><td>Tangencia biometria</td><td>Não gravada; gratuita; iniciada pelo adulto</td></tr>
+    <tr><td>Imagem da chamada ao vivo (vídeo)</td><td>Trânsito direto entre os aparelhos (Cloudflare só retransmite, criptografado)</td><td>Imagem de criança: dado sensível</td><td>Não gravada; nenhuma foto ou quadro guardado; só o adulto liga; a criança vê a própria imagem; a câmera fecha fora da tela</td></tr>
+    <tr><td>Endereço de rede (IP) dos aparelhos durante a chamada</td><td>Servidor, temporário</td><td>Identificador técnico</td><td>Apagado ao fim da chamada; visível ao outro aparelho da família e ao retransmissor</td></tr>
     <tr><td>Nome/avatar do filho (opcional)</td><td>Só no aparelho do adulto</td><td>Sim — por isso é local</td><td>Nunca enviado ao servidor</td></tr>
     <tr><td>Conta do adulto (e-mail, nome opcional)</td><td>Servidor</td><td>Não (é do adulto)</td><td>Dado de adulto</td></tr>
     <tr><td>Assinatura (estado Premium)</td><td>RevenueCat + Firestore</td><td>Não (é do adulto)</td><td>Dado de adulto; ver §5</td></tr>
@@ -171,7 +173,8 @@
     <tr><th>Risco</th><th>Mitigação</th><th>Risco residual</th></tr>
     <tr><td>Criança ser identificada ou perfilada</td><td>Sem login, sem PII, sem perfilamento; nome/avatar só no aparelho do adulto (P1–P3).</td><td><span class="tag baixo">Baixo</span></td></tr>
     <tr><td>Monitoramento comportamental da criança via presença</td><td>Presença é estado pontual sobrescrito, nunca histórico (P6).</td><td><span class="tag baixo">Baixo</span></td></tr>
-    <tr><td>Captura/uso indevido de voz da criança</td><td>Áudio P2P não é gravado; Agora declarado como sub-processador; chamada Premium iniciada pelo adulto (P7).</td><td><span class="tag baixo">Baixo</span></td></tr>
+    <tr><td>Captura/uso indevido de voz da criança</td><td>Áudio de ponta a ponta, não gravado; Cloudflare declarada como sub-processador sem acesso ao conteúdo; chamada iniciada só pelo adulto (P7).</td><td><span class="tag baixo">Baixo</span></td></tr>
+    <tr><td>Captura ou uso indevido da imagem da criança</td><td>Vídeo de ponta a ponta, nunca gravado; nenhuma foto ou quadro guardado; nenhuma análise da imagem; só o adulto liga e desliga; a câmera da criança liga junto com a do adulto e fecha quando o vídeo é desligado, a chamada termina ou o app sai da tela; a criança vê a própria imagem enquanto a câmera está ligada (P12).</td><td><span class="tag baixo">Baixo</span></td></tr>
     <tr><td>Nome real vazar pelo apelido do aparelho</td><td>Rótulo neutro por padrão; apelido amigável fica local no aparelho do adulto.</td><td><span class="tag medio">Médio</span></td></tr>
     <tr><td>Associação da criança a uma assinatura (billing)</td><td>Opção A: anônimo nunca toca o RevenueCat; servidor ignora IDs anônimos (§5).</td><td><span class="tag baixo">Baixo</span></td></tr>
     <tr><td>Retenção indevida após o fim do uso</td><td>Revogar/desparear apaga os rastros da criança no servidor (P8).</td><td><span class="tag baixo">Baixo</span></td></tr>
@@ -201,6 +204,7 @@
     <tr><th>Versão</th><th>Data</th><th>Mudança</th></tr>
     <tr><td>1.0</td><td>23/06/2026</td><td>Versão inicial consolidada; inclui o tratamento de billing (RevenueCat como sub-processador) introduzido no S22.5.</td></tr>
     <tr><td>1.1</td><td>02/07/2026</td><td>Revisão pós-plano de lançamento acelerado (BR nov/2026): inclusão do Modo solo (leitura do adulto sem pareamento — sem dado de criança, §2) e registro do painel do responsável com exclusão em cascata (§7). A média da comunidade (agregado de adultos) segue fora do escopo até ser ativada.</td></tr>
+    <tr><td>1.2</td><td>29/11/2026</td><td>A chamada de voz deixa de usar a Agora e passa a ser direta entre os aparelhos, com a Cloudflare como retransmissor. Inclui o vídeo ao vivo na chamada (imagem da criança em trânsito, sem gravação). A chamada passa a ser gratuita e ilimitada.</td></tr>
   </table>
 </section>
 
@@ -212,7 +216,7 @@
     <div class="sub">Compliance document · internal use</div>
     <h1>Data Protection Impact Assessment (DPIA)</h1>
     <div class="sub">SameSTORY — remote shared-reading application for families</div>
-    <div class="data">Version 1.1 · Last updated: 07/02/2026 · Regulatory reference: UK/EU GDPR, with cross-references to Brazil’s LGPD and India’s DPDP</div>
+    <div class="data">Version 1.2 · Last updated: 11/29/2026 · Regulatory reference: UK/EU GDPR, with cross-references to Brazil’s LGPD and India’s DPDP</div>
   </header>
 
   <div class="nota">
@@ -227,12 +231,12 @@
       <tr><td>Controller</td><td>Owner of the SameSTORY application (independent developer).</td></tr>
       <tr><td>Contact / DPO</td><td><a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a></td></tr>
       <tr><td>Audience</td><td>Families. The child’s device is provisioned by a responsible adult.</td></tr>
-      <tr><td>Sub-processors</td><td>Google (Firebase), Agora (P2P voice, not recorded), RevenueCat (subscriptions), Google Play.</td></tr>
+      <tr><td>Sub-processors</td><td>Google (Firebase), Cloudflare (relay for the voice and video call, already encrypted, not recorded), RevenueCat (subscriptions), Google Play.</td></tr>
     </table>
   </div>
 
   <h2>2. Description of the processing</h2>
-  <p>The app links two paired devices: the adult’s (“Reader”) and the child’s (“Sonhador”). The adult may use the app anonymously or create an account (email or Google). The child <strong>never</strong> signs in — only Firebase anonymous authentication is used. The server knows only the anonymous device pairing and the ephemeral state of the reading session. Premium features (the live voice call) are obtained by subscription, exclusively by the registered adult.</p>
+  <p>The app links two paired devices: the adult’s (“Reader”) and the child’s (“Sonhador”). The adult may use the app anonymously or create an account (email or Google). The child <strong>never</strong> signs in — only Firebase anonymous authentication is used. The server knows only the anonymous device pairing and the ephemeral state of the reading session. The paid plans (full catalog and animated stories) are obtained by subscription, exclusively by the registered adult. The live voice and video call is free and unlimited, and only the adult starts it.</p>
   <p><strong>Solo mode (reading without pairing).</strong> The app also offers a mode in which the adult browses and reads stories alone, without pairing a child device and without a real-time session. In this mode there is no processing of child data whatsoever — no pairing, presence, or session is created. The mode exists for demonstration and evaluation of the app (including store review) and does not change the data inventory of this report.</p>
 
   <h3>2.1. Permanent child-protection principles</h3>
@@ -241,7 +245,7 @@
     <li><strong>No data that identifies the child as a person</strong> is sent to the server. The child’s name and avatar, when used, stay only on the adult’s device.</li>
     <li><strong>No behavioural tracking, profiling, or advertising.</strong> Analytics runs in anonymous mode, with the advertising identifier disabled.</li>
     <li><strong>Presence is ephemeral</strong> — a point-in-time state that is overwritten, never an activity history or timeline.</li>
-    <li><strong>P2P audio is never recorded.</strong> The transport provider (Agora) is declared as a sub-processor.</li>
+    <li><strong>Voice and video are never recorded.</strong> They go from device to device, end-to-end encrypted. The relay (Cloudflare) is declared as a sub-processor and has no access to the content.</li>
     <li><strong>Everything is erasable</strong> — revoking/unpairing the device removes the child’s traces on the server.</li>
     <li><strong>Minimisation</strong> — when in doubt, do not collect.</li>
   </ul>
@@ -252,7 +256,9 @@
     <tr><td>Child device’s anonymous UID</td><td>Server</td><td>Pseudonym</td><td>Irreducible minimum; erasable</td></tr>
     <tr><td>Child device’s notification token (FCM)</td><td>Server</td><td>Device identifier</td><td>Irreducible minimum; erasable</td></tr>
     <tr><td>Presence / session state</td><td>Server</td><td>Point-in-time activity</td><td>Ephemeral (overwritten)</td></tr>
-    <tr><td>Live call voice</td><td>In transit (Agora)</td><td>Borders on biometrics</td><td>Not recorded; Premium; adult-initiated</td></tr>
+    <tr><td>Live call voice</td><td>Direct transit between the devices (Cloudflare only relays, encrypted)</td><td>Borders on biometrics</td><td>Not recorded; free; adult-initiated</td></tr>
+    <tr><td>Live call image (video)</td><td>Direct transit between the devices (Cloudflare only relays, encrypted)</td><td>Image of a child: sensitive data</td><td>Not recorded; no photo or frame kept; only the adult turns it on; the child sees their own image; the camera closes when off screen</td></tr>
+    <tr><td>Network address (IP) of the devices during the call</td><td>Server, temporary</td><td>Technical identifier</td><td>Deleted when the call ends; visible to the family’s other device and to the relay</td></tr>
     <tr><td>Child’s name/avatar (optional)</td><td>Adult’s device only</td><td>Yes — hence local-only</td><td>Never sent to the server</td></tr>
     <tr><td>Adult account (email, optional name)</td><td>Server</td><td>No (it is the adult’s)</td><td>Adult data</td></tr>
     <tr><td>Subscription (Premium state)</td><td>RevenueCat + Firestore</td><td>No (it is the adult’s)</td><td>Adult data; see §5</td></tr>
@@ -276,7 +282,8 @@
     <tr><th>Risk</th><th>Mitigation</th><th>Residual risk</th></tr>
     <tr><td>Child being identified or profiled</td><td>No login, no PII, no profiling; child name/avatar kept on the adult’s device only.</td><td><span class="tag baixo">Low</span></td></tr>
     <tr><td>Behavioural monitoring of the child via presence</td><td>Presence is a point-in-time state, overwritten, never a history.</td><td><span class="tag baixo">Low</span></td></tr>
-    <tr><td>Misuse of the child’s voice</td><td>P2P audio is not recorded; Agora declared as sub-processor; Premium call is adult-initiated.</td><td><span class="tag baixo">Low</span></td></tr>
+    <tr><td>Misuse of the child’s voice</td><td>End-to-end audio, not recorded; Cloudflare declared as sub-processor with no access to the content; call started only by the adult (P7).</td><td><span class="tag baixo">Low</span></td></tr>
+    <tr><td>Capture or misuse of the child’s image</td><td>End-to-end video, never recorded; no photo or frame kept; no image analysis; only the adult turns it on and off; the child’s camera turns on together with the adult’s and closes when video is turned off, the call ends, or the app leaves the screen; the child sees their own image while the camera is on (P12).</td><td><span class="tag baixo">Low</span></td></tr>
     <tr><td>Real name leaking via the device nickname</td><td>Neutral label by default; friendly nickname stays local on the adult’s device.</td><td><span class="tag medio">Medium</span></td></tr>
     <tr><td>Associating the child with a subscription (billing)</td><td>Option A: anonymous never touches RevenueCat; server ignores anonymous IDs (§5).</td><td><span class="tag baixo">Low</span></td></tr>
     <tr><td>Undue retention after use ends</td><td>Revoking/unpairing erases the child’s traces on the server.</td><td><span class="tag baixo">Low</span></td></tr>
@@ -306,6 +313,7 @@
     <tr><th>Version</th><th>Date</th><th>Change</th></tr>
     <tr><td>1.0</td><td>06/23/2026</td><td>Initial consolidated version; includes the billing processing (RevenueCat as sub-processor) introduced in S22.5.</td></tr>
     <tr><td>1.1</td><td>07/02/2026</td><td>Review after the accelerated launch plan (BR Nov/2026): added Solo mode (adult reading without pairing — no child data, §2) and recorded the guardian panel with cascading deletion (§7). The community average (adult aggregate) remains out of scope until enabled.</td></tr>
+    <tr><td>1.2</td><td>11/29/2026</td><td>The voice call no longer uses Agora and becomes direct between the devices, with Cloudflare as the relay. Adds live video to the call (child’s image in transit, not recorded). The call becomes free and unlimited.</td></tr>
   </table>
 </section>
 
@@ -317,7 +325,7 @@
     <div class="sub">Documento de cumplimiento · uso interno</div>
     <h1>Evaluación de Impacto relativa a la Protección de Datos (EIPD/DPIA)</h1>
     <div class="sub">SameSTORY — “En la Misma Historia” · aplicación de lectura compartida a distancia</div>
-    <div class="data">Versión 1.1 · Última actualización: 02/07/2026 · Referencia regulatoria: RGPD (UE/Reino Unido), con referencias a la LGPD de Brasil y la DPDP de la India</div>
+    <div class="data">Versión 1.2 · Última actualización: 29/11/2026 · Referencia regulatoria: RGPD (UE/Reino Unido), con referencias a la LGPD de Brasil y la DPDP de la India</div>
   </header>
 
   <div class="nota">
@@ -332,12 +340,12 @@
       <tr><td>Responsable</td><td>Responsable de la aplicación SameSTORY (desarrollador independiente).</td></tr>
       <tr><td>Contacto / DPO</td><td><a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a></td></tr>
       <tr><td>Público</td><td>Familias. El dispositivo del niño es configurado por un adulto responsable.</td></tr>
-      <tr><td>Subencargados</td><td>Google (Firebase), Agora (voz P2P, sin grabación), RevenueCat (suscripciones), Google Play.</td></tr>
+      <tr><td>Subencargados</td><td>Google (Firebase), Cloudflare (retransmisión de la llamada de voz y video, ya cifrada, sin grabación), RevenueCat (suscripciones), Google Play.</td></tr>
     </table>
   </div>
 
   <h2>2. Descripción del tratamiento</h2>
-  <p>La aplicación conecta dos dispositivos emparejados: el del adulto (“Reader”) y el del niño (“Sonhador”). El adulto puede usar la app de forma anónima o crear una cuenta (correo o Google). El niño <strong>nunca</strong> inicia sesión — solo se usa autenticación anónima de Firebase. El servidor conoce únicamente el emparejamiento anónimo de dispositivos y el estado efímero de la sesión de lectura. Las funciones Premium (la llamada de voz en vivo) se contratan por suscripción, exclusivamente por el adulto registrado.</p>
+  <p>La aplicación conecta dos dispositivos emparejados: el del adulto (“Reader”) y el del niño (“Sonhador”). El adulto puede usar la app de forma anónima o crear una cuenta (correo o Google). El niño <strong>nunca</strong> inicia sesión — solo se usa autenticación anónima de Firebase. El servidor conoce únicamente el emparejamiento anónimo de dispositivos y el estado efímero de la sesión de lectura. Los planes de pago (catálogo completo y cuentos en movimiento) se contratan por suscripción, exclusivamente por el adulto registrado. La llamada de voz y video en vivo es gratuita e ilimitada, y solo el adulto la inicia.</p>
   <p><strong>Modo solo (lectura sin emparejamiento).</strong> La aplicación también ofrece un modo en el que el adulto navega y lee los cuentos solo, sin emparejar el dispositivo de un niño y sin sesión en tiempo real. En ese modo no existe ningún tratamiento de datos del niño — no se crea emparejamiento, presencia ni sesión. El modo existe para demostración y evaluación de la app (incluida la revisión de la tienda) y no altera el inventario de datos de este informe.</p>
 
   <h3>2.1. Principios permanentes de protección del niño</h3>
@@ -346,7 +354,7 @@
     <li><strong>Ningún dato que identifique al niño como persona</strong> se envía al servidor. El nombre y el avatar del niño, cuando se usan, quedan solo en el dispositivo del adulto.</li>
     <li><strong>Cero rastreo del comportamiento, elaboración de perfiles o publicidad.</strong> La analítica funciona en modo anónimo, con el identificador de publicidad desactivado.</li>
     <li><strong>La presencia es efímera</strong> — un estado puntual que se sobrescribe, nunca un historial ni una línea de tiempo de actividad.</li>
-    <li><strong>El audio P2P nunca se graba.</strong> El proveedor de transporte (Agora) se declara como subencargado.</li>
+    <li><strong>La voz y el video nunca se graban.</strong> Van de dispositivo a dispositivo, cifrados de extremo a extremo. El retransmisor (Cloudflare) se declara como subencargado y no tiene acceso al contenido.</li>
     <li><strong>Todo es borrable</strong> — revocar/desemparejar el dispositivo elimina los rastros del niño en el servidor.</li>
     <li><strong>Minimización</strong> — en caso de duda, no recopilar.</li>
   </ul>
@@ -357,7 +365,9 @@
     <tr><td>UID anónimo del dispositivo del niño</td><td>Servidor</td><td>Seudónimo</td><td>Mínimo irreducible; borrable</td></tr>
     <tr><td>Token de notificación (FCM) del dispositivo del niño</td><td>Servidor</td><td>Identificador de dispositivo</td><td>Mínimo irreducible; borrable</td></tr>
     <tr><td>Presencia / estado de sesión</td><td>Servidor</td><td>Actividad puntual</td><td>Efímero (sobrescrito)</td></tr>
-    <tr><td>Voz de la llamada en vivo</td><td>En tránsito (Agora)</td><td>Roza la biometría</td><td>No grabada; Premium; iniciada por el adulto</td></tr>
+    <tr><td>Voz de la llamada en vivo</td><td>Tránsito directo entre los dispositivos (Cloudflare solo retransmite, cifrado)</td><td>Roza la biometría</td><td>No grabada; gratuita; iniciada por el adulto</td></tr>
+    <tr><td>Imagen de la llamada en vivo (video)</td><td>Tránsito directo entre los dispositivos (Cloudflare solo retransmite, cifrado)</td><td>Imagen de un niño: dato sensible</td><td>No grabada; ninguna foto ni fotograma guardado; solo el adulto la activa; el niño ve su propia imagen; la cámara se cierra fuera de la pantalla</td></tr>
+    <tr><td>Dirección de red (IP) de los dispositivos durante la llamada</td><td>Servidor, temporal</td><td>Identificador técnico</td><td>Se borra al terminar la llamada; visible para el otro dispositivo de la familia y para el retransmisor</td></tr>
     <tr><td>Nombre/avatar del niño (opcional)</td><td>Solo en el dispositivo del adulto</td><td>Sí — por eso es local</td><td>Nunca enviado al servidor</td></tr>
     <tr><td>Cuenta del adulto (correo, nombre opcional)</td><td>Servidor</td><td>No (es del adulto)</td><td>Dato de adulto</td></tr>
     <tr><td>Suscripción (estado Premium)</td><td>RevenueCat + Firestore</td><td>No (es del adulto)</td><td>Dato de adulto; ver §5</td></tr>
@@ -381,7 +391,8 @@
     <tr><th>Riesgo</th><th>Mitigación</th><th>Riesgo residual</th></tr>
     <tr><td>Que el niño sea identificado o perfilado</td><td>Sin inicio de sesión, sin PII, sin elaboración de perfiles; nombre/avatar del niño solo en el dispositivo del adulto.</td><td><span class="tag baixo">Bajo</span></td></tr>
     <tr><td>Monitoreo del comportamiento del niño vía presencia</td><td>La presencia es un estado puntual, sobrescrito, nunca un historial.</td><td><span class="tag baixo">Bajo</span></td></tr>
-    <tr><td>Uso indebido de la voz del niño</td><td>El audio P2P no se graba; Agora declarado como subencargado; la llamada Premium la inicia el adulto.</td><td><span class="tag baixo">Bajo</span></td></tr>
+    <tr><td>Uso indebido de la voz del niño</td><td>Audio de extremo a extremo, no grabado; Cloudflare declarada como subencargado sin acceso al contenido; llamada iniciada solo por el adulto (P7).</td><td><span class="tag baixo">Bajo</span></td></tr>
+    <tr><td>Captura o uso indebido de la imagen del niño</td><td>Video de extremo a extremo, nunca grabado; ninguna foto ni fotograma guardado; ningún análisis de la imagen; solo el adulto lo activa y lo desactiva; la cámara del niño se enciende junto con la del adulto y se cierra cuando se desactiva el video, termina la llamada o la app sale de la pantalla; el niño ve su propia imagen mientras la cámara está encendida (P12).</td><td><span class="tag baixo">Bajo</span></td></tr>
     <tr><td>Filtración del nombre real por el apodo del dispositivo</td><td>Etiqueta neutra por defecto; el apodo amigable queda local en el dispositivo del adulto.</td><td><span class="tag medio">Medio</span></td></tr>
     <tr><td>Asociar al niño con una suscripción (billing)</td><td>Opción A: el anónimo nunca toca RevenueCat; el servidor ignora los IDs anónimos (§5).</td><td><span class="tag baixo">Bajo</span></td></tr>
     <tr><td>Retención indebida tras el fin del uso</td><td>Revocar/desemparejar elimina los rastros del niño en el servidor.</td><td><span class="tag baixo">Bajo</span></td></tr>
@@ -411,6 +422,7 @@
     <tr><th>Versión</th><th>Fecha</th><th>Cambio</th></tr>
     <tr><td>1.0</td><td>23/06/2026</td><td>Versión inicial consolidada; incluye el tratamiento de billing (RevenueCat como subencargado) introducido en S22.5.</td></tr>
     <tr><td>1.1</td><td>02/07/2026</td><td>Revisión tras el plan de lanzamiento acelerado (BR nov/2026): inclusión del Modo solo (lectura del adulto sin emparejamiento — sin datos del niño, §2) y registro del panel del responsable con eliminación en cascada (§7). El promedio de la comunidad (agregado de adultos) sigue fuera del alcance hasta su activación.</td></tr>
+    <tr><td>1.2</td><td>29/11/2026</td><td>La llamada de voz deja de usar Agora y pasa a ser directa entre los dispositivos, con Cloudflare como retransmisor. Incluye el video en vivo en la llamada (imagen del niño en tránsito, sin grabación). La llamada pasa a ser gratuita e ilimitada.</td></tr>
   </table>
 </section>
 
