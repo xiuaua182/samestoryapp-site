@@ -33,7 +33,7 @@
 #     Sternschnuppe, Étoile Filante, Vallende Ster. Nunca "Lua" nem "Premium";
 #   · grátis = a primeira estória de cada personagem (D-TIER-25); o movimento
 #     é grátis só em algumas delas — não dizer "todas as grátis têm movimento";
-#   · leitura em 8 idiomas; menus do app em 3 (pt, en, es);
+#   · leitura em 8 idiomas; menus do app também nos 8 (D-INT, 26/11/2026);
 #   · "estória" no português da página; o <h1> usa "história" porque é o
 #     que as pessoas digitam no Google.
 # =============================================================================
@@ -180,7 +180,7 @@ TEXTOS = {
     ("É gratuito?", "A primeira estória de cada personagem é gratuita, completa e sem prazo. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura."),
     ('A chamada de voz e vídeo é paga?', 'Não. É grátis e ilimitada para todos, em qualquer plano, inclusive no gratuito. Só o adulto liga a chamada e o vídeo, e nada é gravado.'),
     ("O que são as estórias em movimento?", "São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e algumas estórias gratuitas já vêm com movimento."),
-    ("Em quais idiomas?", "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Por enquanto, os menus do app estão em português, inglês e espanhol."),
+    ("Em quais idiomas?", "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas."),
     ("Serve para avós, pais separados ou quem viaja a trabalho?", "Sim. O SameSTORY foi feito exatamente para essas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir."),
   ],
   avisar_h2="O app está chegando.", avisar_p="Deixe seu e-mail e avisamos assim que ele entrar no ar. Sem lista de spam, sem propaganda.",
@@ -263,7 +263,7 @@ TEXTOS = {
     ("Is it free?", "The first story of each character is free, complete, with no time limit. The full catalog, with the illustrations in motion, is available with the Shooting Star subscription plan, which the adult can cancel anytime on Google Play. Voice and video calls are free and unlimited for everyone, with or without a subscription."),
     ('Do voice and video calls cost extra?', 'No. They are free and unlimited for everyone, on any plan, including the free one. Only the adult starts the call and turns on video, and nothing is recorded.'),
     ("What are the stories in motion?", "They are stories in which the illustrations move gently on the child's device instead of standing still. The motion is always silent: the only voice in the reading is still yours, live. It is part of the Shooting Star plan, and some free stories already come with motion."),
-    ("In which languages?", "Stories can be read in 8 languages: Brazilian Portuguese, European Portuguese, English, Spanish, Italian, German, French and Dutch. For now, the app's menus are in Portuguese, English and Spanish."),
+    ("In which languages?", "Stories can be read in 8 languages: Brazilian Portuguese, European Portuguese, English, Spanish, Italian, German, French and Dutch. The app's menus are also available in these 8 languages."),
     ("Is it for grandparents, separated parents or people who travel for work?", "Yes. SameSTORY was made for exactly these situations: any adult who loves a child and is far away from them at bedtime."),
   ],
   avisar_h2="The app is coming soon.", avisar_p="Leave your email and we'll let you know as soon as it's live. No spam lists, no advertising.",
@@ -346,7 +346,7 @@ TEXTOS = {
     ("¿Es gratis?", "El primer cuento de cada personaje es gratuito, completo y sin límite de tiempo. El catálogo completo, con las ilustraciones en movimiento, está en el plan de suscripción Estrella Fugaz, que el adulto puede cancelar cuando quiera desde Google Play. La llamada de voz y video es gratis e ilimitada para todos, con o sin suscripción."),
     ('¿La llamada de voz y video se paga?', 'No. Es gratis e ilimitada para todos, en cualquier plan, incluido el gratuito. Solo el adulto inicia la llamada y activa el video, y nada se graba.'),
     ("¿Qué son los cuentos en movimiento?", "Son cuentos en los que las ilustraciones se mueven suavemente en el dispositivo del niño, en lugar de quedarse quietas. El movimiento es siempre mudo: la única voz de la lectura sigue siendo la tuya, en vivo. Forma parte del plan Estrella Fugaz, y algunos cuentos gratuitos ya vienen con movimiento."),
-    ("¿En qué idiomas?", "Los cuentos se pueden leer en 8 idiomas: portugués de Brasil, portugués de Portugal, inglés, español, italiano, alemán, francés y neerlandés. Por ahora, los menús de la app están en portugués, inglés y español."),
+    ("¿En qué idiomas?", "Los cuentos se pueden leer en 8 idiomas: portugués de Brasil, portugués de Portugal, inglés, español, italiano, alemán, francés y neerlandés. Los menús de la app también están en estos 8 idiomas."),
     ("¿Sirve para abuelos, padres separados o quien viaja por trabajo?", "Sí. SameSTORY se hizo exactamente para esas situaciones: cualquier adulto que quiera a un niño y esté lejos de él a la hora de dormir."),
   ],
   avisar_h2="La app está por llegar.", avisar_p="Déjanos tu correo y te avisamos en cuanto esté disponible. Sin listas de spam, sin publicidad.",
@@ -429,7 +429,7 @@ TEXTOS = {
     ("È gratis?", "La prima storia di ogni personaggio è gratuita, completa e senza scadenza. Il catalogo completo, con le illustrazioni in movimento, è nel piano di abbonamento Stella Cadente, che l'adulto può annullare quando vuole da Google Play. La chiamata vocale e video è gratis e illimitata per tutti, con o senza abbonamento."),
     ('La chiamata vocale e video si paga?', "No. È gratis e illimitata per tutti, con qualsiasi piano, compreso quello gratuito. Solo l'adulto avvia la chiamata e attiva il video, e niente viene registrato."),
     ("Cosa sono le storie in movimento?", "Sono storie in cui le illustrazioni si muovono dolcemente sul dispositivo del bambino, invece di restare ferme. Il movimento è sempre muto: l'unica voce della lettura resta la tua, dal vivo. Fa parte del piano Stella Cadente, e alcune storie gratuite hanno già il movimento."),
-    ("In quali lingue?", "Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Per ora i menu dell'app sono in portoghese, inglese e spagnolo."),
+    ("In quali lingue?", "Le storie si possono leggere in 8 lingue: portoghese del Brasile, portoghese europeo, inglese, spagnolo, italiano, tedesco, francese e olandese. Anche i menu dell'app sono in queste 8 lingue."),
     ("Va bene per nonni, genitori separati o chi viaggia per lavoro?", "Sì. SameSTORY è nata proprio per queste situazioni: qualsiasi adulto che voglia bene a un bambino e sia lontano da lui all'ora della nanna."),
   ],
   avisar_h2="L'app sta arrivando.", avisar_p="Lasciaci la tua e-mail e ti avvisiamo appena sarà disponibile. Niente spam, niente pubblicità.",
@@ -512,7 +512,7 @@ TEXTOS = {
     ("Ist es kostenlos?", "Die erste Geschichte jeder Figur ist kostenlos, vollständig und ohne Zeitlimit. Der vollständige Katalog, mit bewegten Bildern, ist im Abo-Tarif Sternschnuppe enthalten, den der Erwachsene jederzeit über Google Play kündigen kann. Sprach- und Videoanrufe sind für alle kostenlos und unbegrenzt, mit oder ohne Abo."),
     ('Kosten Sprach- und Videoanrufe extra?', 'Nein. Sie sind für alle kostenlos und unbegrenzt, in jedem Tarif, auch im kostenlosen Zugang. Nur der Erwachsene startet den Anruf und schaltet das Video ein, und nichts wird aufgezeichnet.'),
     ("Was sind die Geschichten in Bewegung?", "Geschichten, deren Bilder sich auf dem Gerät des Kindes sanft bewegen, statt stillzustehen. Die Bewegung ist immer stumm: Die einzige Stimme beim Lesen bleibt Ihre, live. Sie gehört zum Tarif Sternschnuppe, und einige kostenlose Geschichten haben sie bereits."),
-    ("In welchen Sprachen?", "Die Geschichten können in 8 Sprachen gelesen werden: brasilianisches Portugiesisch, europäisches Portugiesisch, Englisch, Spanisch, Italienisch, Deutsch, Französisch und Niederländisch. Die Menüs der App gibt es vorerst auf Portugiesisch, Englisch und Spanisch."),
+    ("In welchen Sprachen?", "Die Geschichten können in 8 Sprachen gelesen werden: brasilianisches Portugiesisch, europäisches Portugiesisch, Englisch, Spanisch, Italienisch, Deutsch, Französisch und Niederländisch. Auch die Menüs der App gibt es in diesen 8 Sprachen."),
     ("Ist es etwas für Großeltern, getrennte Eltern oder Geschäftsreisende?", "Ja. SameSTORY wurde genau für diese Situationen gemacht: für jeden Erwachsenen, der ein Kind liebt und zur Schlafenszeit weit weg ist."),
   ],
   avisar_h2="Die App kommt bald.", avisar_p="Hinterlassen Sie Ihre E-Mail-Adresse, und wir melden uns, sobald sie verfügbar ist. Kein Spam, keine Werbung.",
@@ -595,7 +595,7 @@ TEXTOS = {
     ("Est-ce gratuit ?", "La première histoire de chaque personnage est gratuite, complète et sans limite de durée. Le catalogue complet, avec les illustrations en mouvement, est inclus dans l'offre d'abonnement Étoile Filante, que l'adulte peut résilier à tout moment sur Google Play. L'appel vocal et vidéo est gratuit et illimité pour tous, avec ou sans abonnement."),
     ("L'appel vocal et vidéo est-il payant ?", "Non. Il est gratuit et illimité pour tous, quelle que soit l'offre, y compris l'accès gratuit. Seul l'adulte lance l'appel et active la vidéo, et rien n'est enregistré."),
     ("Que sont les histoires en mouvement ?", "Ce sont des histoires dont les illustrations bougent doucement sur l'appareil de l'enfant, au lieu de rester figées. Le mouvement est toujours muet : la seule voix de la lecture reste la vôtre, en direct. Il fait partie de l'offre Étoile Filante, et certaines histoires gratuites sont déjà en mouvement."),
-    ("Dans quelles langues ?", "Les histoires peuvent être lues en 8 langues : portugais du Brésil, portugais européen, anglais, espagnol, italien, allemand, français et néerlandais. Pour l'instant, les menus de l'application sont en portugais, en anglais et en espagnol."),
+    ("Dans quelles langues ?", "Les histoires peuvent être lues en 8 langues : portugais du Brésil, portugais européen, anglais, espagnol, italien, allemand, français et néerlandais. Les menus de l'application sont aussi disponibles dans ces 8 langues."),
     ("Est-ce adapté aux grands-parents, aux parents séparés ou à ceux qui voyagent pour le travail ?", "Oui. SameSTORY a été conçu précisément pour ces situations : tout adulte qui aime un enfant et qui est loin de lui à l'heure du coucher."),
   ],
   avisar_h2="L'application arrive bientôt.", avisar_p="Laissez votre e-mail et nous vous prévenons dès qu'elle sera disponible. Pas de spam, pas de publicité.",
@@ -678,7 +678,7 @@ TEXTOS = {
     ("Is het gratis?", "Het eerste verhaal van elk personage is gratis, volledig en zonder tijdslimiet. De volledige catalogus, met bewegende illustraties, zit in het abonnement Vallende Ster, dat de volwassene op elk moment via Google Play kan opzeggen. Bellen met spraak en video is voor iedereen gratis en onbeperkt, met of zonder abonnement."),
     ('Kost bellen met spraak en video extra?', 'Nee. Het is voor iedereen gratis en onbeperkt, bij elk abonnement, ook bij de gratis toegang. Alleen de volwassene start het gesprek en zet de video aan, en er wordt niets opgenomen.'),
     ("Wat zijn de verhalen in beweging?", "Dat zijn verhalen waarin de illustraties zachtjes bewegen op het apparaat van het kind, in plaats van stil te staan. De beweging is altijd zonder geluid: de enige stem tijdens het lezen blijft de jouwe, live. Het hoort bij het abonnement Vallende Ster, en sommige gratis verhalen hebben al beweging."),
-    ("In welke talen?", "De verhalen zijn in 8 talen te lezen: Braziliaans Portugees, Europees Portugees, Engels, Spaans, Italiaans, Duits, Frans en Nederlands. Voorlopig zijn de menu's van de app in het Portugees, Engels en Spaans."),
+    ("In welke talen?", "De verhalen zijn in 8 talen te lezen: Braziliaans Portugees, Europees Portugees, Engels, Spaans, Italiaans, Duits, Frans en Nederlands. Ook de menu's van de app zijn in deze 8 talen beschikbaar."),
     ("Is het geschikt voor opa's en oma's, gescheiden ouders of wie voor het werk reist?", "Ja. SameSTORY is precies voor die situaties gemaakt: voor elke volwassene die van een kind houdt en bij het slapengaan ver weg is."),
   ],
   avisar_h2="De app komt eraan.", avisar_p="Laat je e-mailadres achter en we laten het je weten zodra hij beschikbaar is. Geen spam, geen reclame.",
