@@ -107,7 +107,7 @@
     <div class="sub">Documento de conformidade · uso interno</div>
     <h1>Relatório de Impacto à Proteção de Dados Pessoais (RIPD/AIPD)</h1>
     <div class="sub">SameSTORY — “Na Mesma Estória” · aplicativo de leitura compartilhada à distância</div>
-    <div class="data">Versão 1.2 · Última atualização: 29/11/2026 · Referência regulatória: LGPD (Lei 13.709/2018) e ECA Digital (Lei 15.211/2025)</div>
+    <div class="data">Versão 1.3 · Última atualização: 07/12/2026 · Referência regulatória: LGPD (Lei 13.709/2018) e ECA Digital (Lei 15.211/2025)</div>
   </header>
 
   <div class="nota">
@@ -152,6 +152,7 @@
     <tr><td>Endereço de rede (IP) dos aparelhos durante a chamada</td><td>Servidor, temporário</td><td>Identificador técnico</td><td>Apagado ao fim da chamada; visível ao outro aparelho da família e ao retransmissor</td></tr>
     <tr><td>Nome/avatar do filho (opcional)</td><td>Só no aparelho do adulto</td><td>Sim — por isso é local</td><td>Nunca enviado ao servidor</td></tr>
     <tr><td>Conta do adulto (e-mail, nome opcional)</td><td>Servidor</td><td>Não (é do adulto)</td><td>Dado de adulto</td></tr>
+    <tr><td>Avaliação de história (1 a 5 estrelas) e média da comunidade</td><td>Nota: na conta do adulto (servidor). Média: servidor, só soma e quantidade por história</td><td>Não (é do adulto; a criança não avalia)</td><td>Agregado sem identidade; exibido na capa da história só com 10 avaliações ou mais; as notas de uma conta apagada são descontadas</td></tr>
     <tr><td>Assinatura (estado Premium)</td><td>RevenueCat + Firestore</td><td>Não (é do adulto)</td><td>Dado de adulto; ver §5</td></tr>
   </table>
 
@@ -177,6 +178,7 @@
     <tr><td>Captura ou uso indevido da imagem da criança</td><td>Vídeo de ponta a ponta, nunca gravado; nenhuma foto ou quadro guardado; nenhuma análise da imagem; só o adulto liga e desliga; a câmera da criança liga junto com a do adulto e fecha quando o vídeo é desligado, a chamada termina ou o app sai da tela; a criança vê a própria imagem enquanto a câmera está ligada (P12).</td><td><span class="tag baixo">Baixo</span></td></tr>
     <tr><td>Nome real vazar pelo apelido do aparelho</td><td>Rótulo neutro por padrão; apelido amigável fica local no aparelho do adulto.</td><td><span class="tag medio">Médio</span></td></tr>
     <tr><td>Associação da criança a uma assinatura (billing)</td><td>Opção A: anônimo nunca toca o RevenueCat; servidor ignora IDs anônimos (§5).</td><td><span class="tag baixo">Baixo</span></td></tr>
+    <tr><td>Média da comunidade expor quem avaliou ou envolver a criança</td><td>Só o adulto com conta avalia; a criança não avalia e o aparelho dela não mostra a capa da história, onde a média aparece; o servidor guarda por história só soma e quantidade, sem identidade; a média só aparece com 10 avaliações ou mais; ao apagar a conta, as notas daquele adulto são descontadas (P10).</td><td><span class="tag baixo">Baixo</span></td></tr>
     <tr><td>Retenção indevida após o fim do uso</td><td>Revogar/desparear apaga os rastros da criança no servidor (P8).</td><td><span class="tag baixo">Baixo</span></td></tr>
   </table>
 
@@ -197,7 +199,7 @@
   <p><strong>Estratégia:</strong> projetar para a régua mais alta (Índia). Quem cumpre Índia + ECA Digital cumpre quase todo o resto.</p>
 
   <h2>9. Conclusão</h2>
-  <p>O tratamento foi desenhado para minimizar o risco a menores ao <strong>não coletar</strong> dados pessoais da criança: a criança permanece anônima e não-perfilada, e tudo é apagável. O billing é dado de adulto e não toca a criança. Os riscos residuais identificados são, em sua maioria, <span class="tag baixo">baixos</span>, com um ponto <span class="tag medio">médio</span> (apelido do aparelho) já mitigado por padrão. Próxima revisão: ao ativar a média de avaliação da comunidade por estória (agregado de adultos) ou em qualquer mudança que amplie a coleta.</p>
+  <p>O tratamento foi desenhado para minimizar o risco a menores ao <strong>não coletar</strong> dados pessoais da criança: a criança permanece anônima e não-perfilada, e tudo é apagável. O billing é dado de adulto e não toca a criança. Os riscos residuais identificados são, em sua maioria, <span class="tag baixo">baixos</span>, com um ponto <span class="tag medio">médio</span> (apelido do aparelho) já mitigado por padrão. A média de avaliação da comunidade por história (agregado de adultos) foi incluída na versão 1.3, com risco <span class="tag baixo">baixo</span>. Próxima revisão: em qualquer mudança que amplie a coleta.</p>
 
   <h2>10. Histórico de revisões</h2>
   <table class="riscos">
@@ -205,6 +207,7 @@
     <tr><td>1.0</td><td>23/06/2026</td><td>Versão inicial consolidada; inclui o tratamento de billing (RevenueCat como sub-processador) introduzido no S22.5.</td></tr>
     <tr><td>1.1</td><td>02/07/2026</td><td>Revisão pós-plano de lançamento acelerado (BR nov/2026): inclusão do Modo solo (leitura do adulto sem pareamento — sem dado de criança, §2) e registro do painel do responsável com exclusão em cascata (§7). A média da comunidade (agregado de adultos) segue fora do escopo até ser ativada.</td></tr>
     <tr><td>1.2</td><td>29/11/2026</td><td>A chamada de voz deixa de usar a Agora e passa a ser direta entre os aparelhos, com a Cloudflare como retransmissor. Inclui o vídeo ao vivo na chamada (imagem da criança em trânsito, sem gravação). A chamada passa a ser gratuita e ilimitada.</td></tr>
+    <tr><td>1.3</td><td>07/12/2026</td><td>Inclui a média da comunidade por história, exibida na capa da história (lado do adulto) a partir de 10 avaliações: agregado só de adultos com conta, sem identidade (soma e quantidade), com as notas descontadas quando a conta é apagada. A criança não avalia (§3, §6).</td></tr>
   </table>
 </section>
 
@@ -216,7 +219,7 @@
     <div class="sub">Compliance document · internal use</div>
     <h1>Data Protection Impact Assessment (DPIA)</h1>
     <div class="sub">SameSTORY — remote shared-reading application for families</div>
-    <div class="data">Version 1.2 · Last updated: 11/29/2026 · Regulatory reference: UK/EU GDPR, with cross-references to Brazil’s LGPD and India’s DPDP</div>
+    <div class="data">Version 1.3 · Last updated: 12/07/2026 · Regulatory reference: UK/EU GDPR, with cross-references to Brazil’s LGPD and India’s DPDP</div>
   </header>
 
   <div class="nota">
@@ -261,6 +264,7 @@
     <tr><td>Network address (IP) of the devices during the call</td><td>Server, temporary</td><td>Technical identifier</td><td>Deleted when the call ends; visible to the family’s other device and to the relay</td></tr>
     <tr><td>Child’s name/avatar (optional)</td><td>Adult’s device only</td><td>Yes — hence local-only</td><td>Never sent to the server</td></tr>
     <tr><td>Adult account (email, optional name)</td><td>Server</td><td>No (it is the adult’s)</td><td>Adult data</td></tr>
+    <tr><td>Story rating (1 to 5 stars) and community average</td><td>Rating: in the adult’s account (server). Average: server, only sum and count per story</td><td>No (it is the adult’s; the child does not rate)</td><td>Aggregate with no identity; shown on the story cover only with 10 or more ratings; ratings from a deleted account are subtracted</td></tr>
     <tr><td>Subscription (Premium state)</td><td>RevenueCat + Firestore</td><td>No (it is the adult’s)</td><td>Adult data; see §5</td></tr>
   </table>
 
@@ -286,6 +290,7 @@
     <tr><td>Capture or misuse of the child’s image</td><td>End-to-end video, never recorded; no photo or frame kept; no image analysis; only the adult turns it on and off; the child’s camera turns on together with the adult’s and closes when video is turned off, the call ends, or the app leaves the screen; the child sees their own image while the camera is on (P12).</td><td><span class="tag baixo">Low</span></td></tr>
     <tr><td>Real name leaking via the device nickname</td><td>Neutral label by default; friendly nickname stays local on the adult’s device.</td><td><span class="tag medio">Medium</span></td></tr>
     <tr><td>Associating the child with a subscription (billing)</td><td>Option A: anonymous never touches RevenueCat; server ignores anonymous IDs (§5).</td><td><span class="tag baixo">Low</span></td></tr>
+    <tr><td>Community average exposing who rated or involving the child</td><td>Only the adult with an account rates; the child does not rate and the child’s device does not show the story cover, where the average appears; the server keeps only the sum and count per story, with no identity; the average only appears with 10 or more ratings; when the account is deleted, that adult’s ratings are subtracted (P10).</td><td><span class="tag baixo">Low</span></td></tr>
     <tr><td>Undue retention after use ends</td><td>Revoking/unpairing erases the child’s traces on the server.</td><td><span class="tag baixo">Low</span></td></tr>
   </table>
 
@@ -306,7 +311,7 @@
   <p><strong>Strategy:</strong> design for the highest bar (India). Meeting India + ECA Digital covers almost everything else.</p>
 
   <h2>9. Conclusion</h2>
-  <p>The processing is designed to minimise risk to minors by <strong>not collecting</strong> the child’s personal data: the child stays anonymous and unprofiled, and everything is erasable. Billing is adult data and does not touch the child. The identified residual risks are mostly <span class="tag baixo">low</span>, with one <span class="tag medio">medium</span> point (device nickname) already mitigated by default. Next review: when the community per-story rating average (an aggregate of adult ratings) is enabled, or on any change that broadens collection.</p>
+  <p>The processing is designed to minimise risk to minors by <strong>not collecting</strong> the child’s personal data: the child stays anonymous and unprofiled, and everything is erasable. Billing is adult data and does not touch the child. The identified residual risks are mostly <span class="tag baixo">low</span>, with one <span class="tag medio">medium</span> point (device nickname) already mitigated by default. The community per-story rating average (an aggregate of adult ratings) was included in version 1.3, with <span class="tag baixo">low</span> risk. Next review: on any change that broadens collection.</p>
 
   <h2>10. Revision history</h2>
   <table class="riscos">
@@ -314,6 +319,7 @@
     <tr><td>1.0</td><td>06/23/2026</td><td>Initial consolidated version; includes the billing processing (RevenueCat as sub-processor) introduced in S22.5.</td></tr>
     <tr><td>1.1</td><td>07/02/2026</td><td>Review after the accelerated launch plan (BR Nov/2026): added Solo mode (adult reading without pairing — no child data, §2) and recorded the guardian panel with cascading deletion (§7). The community average (adult aggregate) remains out of scope until enabled.</td></tr>
     <tr><td>1.2</td><td>11/29/2026</td><td>The voice call no longer uses Agora and becomes direct between the devices, with Cloudflare as the relay. Adds live video to the call (child’s image in transit, not recorded). The call becomes free and unlimited.</td></tr>
+    <tr><td>1.3</td><td>12/07/2026</td><td>Adds the community average per story, shown on the story cover (adult side) from 10 ratings: an aggregate of adults with an account only, with no identity (sum and count), with ratings subtracted when the account is deleted. The child does not rate (§3, §6).</td></tr>
   </table>
 </section>
 
@@ -325,7 +331,7 @@
     <div class="sub">Documento de cumplimiento · uso interno</div>
     <h1>Evaluación de Impacto relativa a la Protección de Datos (EIPD/DPIA)</h1>
     <div class="sub">SameSTORY — “En la Misma Historia” · aplicación de lectura compartida a distancia</div>
-    <div class="data">Versión 1.2 · Última actualización: 29/11/2026 · Referencia regulatoria: RGPD (UE/Reino Unido), con referencias a la LGPD de Brasil y la DPDP de la India</div>
+    <div class="data">Versión 1.3 · Última actualización: 07/12/2026 · Referencia regulatoria: RGPD (UE/Reino Unido), con referencias a la LGPD de Brasil y la DPDP de la India</div>
   </header>
 
   <div class="nota">
@@ -370,6 +376,7 @@
     <tr><td>Dirección de red (IP) de los dispositivos durante la llamada</td><td>Servidor, temporal</td><td>Identificador técnico</td><td>Se borra al terminar la llamada; visible para el otro dispositivo de la familia y para el retransmisor</td></tr>
     <tr><td>Nombre/avatar del niño (opcional)</td><td>Solo en el dispositivo del adulto</td><td>Sí — por eso es local</td><td>Nunca enviado al servidor</td></tr>
     <tr><td>Cuenta del adulto (correo, nombre opcional)</td><td>Servidor</td><td>No (es del adulto)</td><td>Dato de adulto</td></tr>
+    <tr><td>Valoración de cuento (1 a 5 estrellas) y promedio de la comunidad</td><td>Valoración: en la cuenta del adulto (servidor). Promedio: servidor, solo suma y cantidad por cuento</td><td>No (es del adulto; el niño no valora)</td><td>Agregado sin identidad; se muestra en la portada del cuento solo con 10 valoraciones o más; las valoraciones de una cuenta eliminada se descuentan</td></tr>
     <tr><td>Suscripción (estado Premium)</td><td>RevenueCat + Firestore</td><td>No (es del adulto)</td><td>Dato de adulto; ver §5</td></tr>
   </table>
 
@@ -395,6 +402,7 @@
     <tr><td>Captura o uso indebido de la imagen del niño</td><td>Video de extremo a extremo, nunca grabado; ninguna foto ni fotograma guardado; ningún análisis de la imagen; solo el adulto lo activa y lo desactiva; la cámara del niño se enciende junto con la del adulto y se cierra cuando se desactiva el video, termina la llamada o la app sale de la pantalla; el niño ve su propia imagen mientras la cámara está encendida (P12).</td><td><span class="tag baixo">Bajo</span></td></tr>
     <tr><td>Filtración del nombre real por el apodo del dispositivo</td><td>Etiqueta neutra por defecto; el apodo amigable queda local en el dispositivo del adulto.</td><td><span class="tag medio">Medio</span></td></tr>
     <tr><td>Asociar al niño con una suscripción (billing)</td><td>Opción A: el anónimo nunca toca RevenueCat; el servidor ignora los IDs anónimos (§5).</td><td><span class="tag baixo">Bajo</span></td></tr>
+    <tr><td>Que el promedio de la comunidad exponga a quien valoró o involucre al niño</td><td>Solo el adulto con cuenta valora; el niño no valora y su dispositivo no muestra la portada del cuento, donde aparece el promedio; el servidor guarda por cuento solo la suma y la cantidad, sin identidad; el promedio solo aparece con 10 valoraciones o más; al eliminar la cuenta, las valoraciones de ese adulto se descuentan (P10).</td><td><span class="tag baixo">Bajo</span></td></tr>
     <tr><td>Retención indebida tras el fin del uso</td><td>Revocar/desemparejar elimina los rastros del niño en el servidor.</td><td><span class="tag baixo">Bajo</span></td></tr>
   </table>
 
@@ -415,7 +423,7 @@
   <p><strong>Estrategia:</strong> diseñar para el estándar más alto (India). Cumplir con India + ECA Digital cubre casi todo lo demás.</p>
 
   <h2>9. Conclusión</h2>
-  <p>El tratamiento se diseñó para minimizar el riesgo a los menores al <strong>no recopilar</strong> datos personales del niño: el niño permanece anónimo y sin perfilar, y todo es borrable. El billing es dato de adulto y no toca al niño. Los riesgos residuales identificados son, en su mayoría, <span class="tag baixo">bajos</span>, con un punto <span class="tag medio">medio</span> (apodo del dispositivo) ya mitigado por defecto. Próxima revisión: al activar el promedio de valoración de la comunidad por cuento (un agregado de valoraciones de adultos), o ante cualquier cambio que amplíe la recopilación.</p>
+  <p>El tratamiento se diseñó para minimizar el riesgo a los menores al <strong>no recopilar</strong> datos personales del niño: el niño permanece anónimo y sin perfilar, y todo es borrable. El billing es dato de adulto y no toca al niño. Los riesgos residuales identificados son, en su mayoría, <span class="tag baixo">bajos</span>, con un punto <span class="tag medio">medio</span> (apodo del dispositivo) ya mitigado por defecto. El promedio de valoración de la comunidad por cuento (un agregado de valoraciones de adultos) se incluyó en la versión 1.3, con riesgo <span class="tag baixo">bajo</span>. Próxima revisión: ante cualquier cambio que amplíe la recopilación.</p>
 
   <h2>10. Historial de revisiones</h2>
   <table class="riscos">
@@ -423,6 +431,7 @@
     <tr><td>1.0</td><td>23/06/2026</td><td>Versión inicial consolidada; incluye el tratamiento de billing (RevenueCat como subencargado) introducido en S22.5.</td></tr>
     <tr><td>1.1</td><td>02/07/2026</td><td>Revisión tras el plan de lanzamiento acelerado (BR nov/2026): inclusión del Modo solo (lectura del adulto sin emparejamiento — sin datos del niño, §2) y registro del panel del responsable con eliminación en cascada (§7). El promedio de la comunidad (agregado de adultos) sigue fuera del alcance hasta su activación.</td></tr>
     <tr><td>1.2</td><td>29/11/2026</td><td>La llamada de voz deja de usar Agora y pasa a ser directa entre los dispositivos, con Cloudflare como retransmisor. Incluye el video en vivo en la llamada (imagen del niño en tránsito, sin grabación). La llamada pasa a ser gratuita e ilimitada.</td></tr>
+    <tr><td>1.3</td><td>07/12/2026</td><td>Incluye el promedio de la comunidad por cuento, mostrado en la portada del cuento (lado del adulto) a partir de 10 valoraciones: agregado solo de adultos con cuenta, sin identidad (suma y cantidad), con las valoraciones descontadas cuando se elimina la cuenta. El niño no valora (§3, §6).</td></tr>
   </table>
 </section>
 
