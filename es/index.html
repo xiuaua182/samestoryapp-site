@@ -16,7 +16,7 @@
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
     7  Perguntas ........... também alimenta o Google (JSON-LD)
-    8  Avise-me ............ e-mail de quem quer saber do lançamento
+    8  Avise-me / Baixar ... antes do lançamento, o e-mail; depois, as lojas
     9  Rodapé .............. redes, links legais e os 7 idiomas
   ============================================================================
 -->
@@ -445,8 +445,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <h1>Lee cuentos con tu hijo, a su lado o aunque estés lejos.</h1>
       <p class="chamada">Tú lees en voz alta y él sigue las ilustraciones. Juntitos, en un solo dispositivo — o cada uno en el suyo, en la misma página, en el mismo instante, a cualquier distancia.</p>
       <div class="acoes">
-        <!-- Antes do lançamento: "Avise-me". No dia da publicação na Play,
-             trocar este botão pelo link da loja (no gerar_home.py). -->
+        <!-- Antes do lançamento: "Avise-me". Depois: os botões das lojas.
+             Quem escolhe é a chave APP_PUBLICADO do gerar_home.py (D-SITE-8). -->
         <a class="botao" href="#avisar">Avísame cuando se lance</a>
         <a class="botao botao-secundario" href="#como-funciona">Ver cómo funciona</a>
       </div>
@@ -786,9 +786,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
   </div>
 </section>
 
-<!-- ===================== AVISE-ME =====================
-     Um link "mailto" abre o e-mail do visitante já preenchido. O endereço
-     fica escrito embaixo para quem não tem programa de e-mail. -->
+<!-- ===================== AVISE-ME / BAIXAR (D-SITE-8) =====================
+     Antes do lançamento: um link "mailto" abre o e-mail do visitante já
+     preenchido. Depois do lançamento: os botões das lojas. Nos dois casos,
+     o endereço fica escrito embaixo para quem não tem programa de e-mail. -->
 <section class="faixa avisar" id="avisar">
   <div class="interno" style="max-width:640px">
     <div class="turma" aria-hidden="true">

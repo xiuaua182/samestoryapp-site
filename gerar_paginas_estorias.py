@@ -58,14 +58,31 @@ PASTA_SAIDA = Path(__file__).parent / "e"
 # Endereço público do site (usado nos links e na prévia do WhatsApp):
 DOMINIO = "https://samestoryapp.com"
 
-# Endereço do app na Play Store + o "bilhetinho" (referrer) com o id da estória.
+# Os endereços das lojas e a chave do lançamento moram num lugar só: o topo
+# do gerar_home.py (D-SITE-8). Aqui eles são IMPORTADOS, nunca copiados:
+#   LINK_PLAY_BASE ... o endereço do app na Play Store (sem bilhete)
+#   LINK_APP_STORE ... o endereço na App Store (vazio = sem botão da Apple)
+#   APP_PUBLICADO .... False = página igual à de antes do lançamento
+# O texto do botão da App Store também vem de lá (TEXTOS_HOME), nos 7 idiomas.
+from gerar_home import (LINK_PLAY as LINK_PLAY_BASE, LINK_APP_STORE, APP_PUBLICADO,
+                        TEXTOS as TEXTOS_HOME, idioma_na_play)
+
+# O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
 # para o bilhetinho sobreviver à viagem até a Play Store.
-LINK_PLAY = (
-    "https://play.google.com/store/apps/details?id=com.samestoryapp.app"
+BILHETE_ESTORIA = (
     "&referrer=utm_source%3Dsamestoryapp%26utm_medium%3Dstory_page"
     "%26utm_content%3D{id_estoria}"
 )
+
+
+def link_play_da_estoria(id_estoria, cod):
+    """O endereço do botão da Play nesta estória.
+    Antes do lançamento: exatamente o de sempre (Play + bilhete).
+    Depois (APP_PUBLICADO = True): ganha também o idioma da página (&hl=),
+    para a ficha da loja abrir na mesma língua. O bilhete não muda."""
+    idioma = f"&hl={idioma_na_play(cod)}" if APP_PUBLICADO else ""
+    return LINK_PLAY_BASE + idioma + BILHETE_ESTORIA.format(id_estoria=id_estoria)
 
 # Os 7 idiomas do site. Cada linha diz: código, sufixo usado no catalog.json,
 # bandeirinha, arquivo da política de privacidade nesse idioma, o código de
@@ -316,7 +333,7 @@ __SELOS__
     <h1>__TITULO__</h1>
     <p class="descricao">__DESCRICAO__</p>
     <p class="como">__COMO__</p>
-    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>
+    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
   </div>
 </main>
 
@@ -415,6 +432,13 @@ def montar_versao(estoria, idioma):
         versoes = {i[0]: caminho(id_estoria, i[0]) for i in IDIOMAS if i[0] != "pt"}
         ir = SCRIPT_IR_PARA_O_IDIOMA.replace("__VERSOES_JSON__", json.dumps(versoes))
 
+    # Botão da App Store (D-SITE-8): só depois do lançamento E se o app já
+    # estiver na loja da Apple. Fica embaixo do da Play, do mesmo jeito.
+    botao_apple = ""
+    if APP_PUBLICADO and LINK_APP_STORE:
+        botao_apple = (f'\n    <a class="botao-play" href="{e(LINK_APP_STORE)}">'
+                       f'{e(TEXTOS_HOME[cod]["btn_app_store"])}</a>')
+
     trocas = {
         "__HTML_LANG__": html_lang,
         "__OG_LOCALE__": og_locale,
@@ -433,8 +457,9 @@ def montar_versao(estoria, idioma):
         "__SELOS__": selos,
         "__DESCRICAO__": e(descricao),
         "__COMO__": e(ui["como"]),
-        "__LINK_PLAY__": e(LINK_PLAY.format(id_estoria=id_estoria)),
+        "__LINK_PLAY__": e(link_play_da_estoria(id_estoria, cod)),
         "__BOTAO__": e(ui["botao"]),
+        "__BOTAO_APPLE__": botao_apple,
         "__HOME__": ui["home"],
         "__INICIO__": e(ui["inicio"]),
         "__POLITICA_ARQ__": arquivo_politica,

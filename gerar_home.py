@@ -48,6 +48,29 @@ PASTA_ESTORIAS = APP / "assets" / "stories"
 DOMINIO = "https://samestoryapp.com"
 EMAIL = "contact@samestoryapp.com"
 
+# =============================================================================
+# LOJAS — os três interruptores do botão de baixar (D-SITE-8)
+#
+# Ficam AQUI, num lugar só. O gerar_paginas_estorias.py lê estes mesmos
+# três (ele importa daqui; não copie para lá).
+#
+#   LINK_PLAY ....... o endereço do app na Google Play. O site acrescenta
+#                     sozinho o idioma da página (&hl=) e, quando dá, o
+#                     "bilhetinho" de onde a pessoa veio (&referrer=).
+#   LINK_APP_STORE .. o endereço do app na App Store (iPhone). Vazio = o
+#                     app ainda não está lá, e o botão da Apple não aparece.
+#   APP_PUBLICADO ... False = a página fica como antes do lançamento, com
+#                     "Avise-me quando lançar". True = os botões de baixar
+#                     aparecem no lugar do "Avise-me".
+#
+# NO DIA DO LANÇAMENTO: mude APP_PUBLICADO para True, rode
+#   python3 gerar_home.py   (e o gerar_paginas_estorias.py antes dele)
+# e publique. O passo a passo está no README.md do site.
+# =============================================================================
+LINK_PLAY = "https://play.google.com/store/apps/details?id=com.samestoryapp.app"
+LINK_APP_STORE = ""
+APP_PUBLICADO = False
+
 # Ordem dos idiomas na faixa de troca (igual à das políticas).
 ORDEM = ["pt", "en", "es", "it", "de", "fr", "nl"]
 NOME_IDIOMA = {"pt": "Português", "en": "English", "es": "Español", "it": "Italiano",
@@ -127,6 +150,8 @@ TEXTOS = {
   h1='Leia histórias com o seu filho, lado a lado ou mesmo estando longe.',
   chamada='Você lê em voz alta e ele acompanha as ilustrações. Juntinhos, num aparelho só — ou cada um no seu, na mesma página, no mesmo instante, de qualquer distância.',
   btn_avisar="Avise-me quando lançar", btn_como="Ver como funciona",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Disponível no Google Play', btn_app_store='Baixar na App Store',
   nota="Android · a primeira estória de cada personagem é grátis · voz e vídeo grátis e ilimitados · a criança não cria conta",
   heroi_alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele",
   vid_sob='Veja como é', vid_h2='A hora da estória, mesmo de longe — em {seg} segundos.',
@@ -185,6 +210,10 @@ TEXTOS = {
   ],
   avisar_h2="O app está chegando.", avisar_p="Deixe seu e-mail e avisamos assim que ele entrar no ar. Sem lista de spam, sem propaganda.",
   avisar_btn="Quero ser avisado", avisar_ou="Ou escreva direto para",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Leiam juntos hoje à noite.',
+  baixar_p='O SameSTORY é grátis para baixar. A primeira estória de cada personagem e a chamada de voz e vídeo não custam nada.',
+  baixar_ou='Dúvidas? Escreva para',
   mail_assunto="Quero ser avisado do lançamento", mail_corpo="Oi! Me avisem quando o SameSTORY estiver no ar.",
   rod_frase="Ler juntos, mesmo distantes. Um projeto independente, feito por um pai.",
   rod_app="O app", rod_legal="Legal", rod_idiomas="Idiomas",
@@ -210,6 +239,8 @@ TEXTOS = {
   h1="Read stories with your child, side by side or even when you're far away.",
   chamada='You read aloud and your child follows the illustrations. Snuggled up on one device — or each on their own, on the same page, at the same moment, from any distance.',
   btn_avisar="Notify me at launch", btn_como="See how it works",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Get it on Google Play', btn_app_store='Download on the App Store',
   nota="Android · the first story of each character is free · free, unlimited voice and video · the child doesn't need an account",
   heroi_alt="A father reads a story on his phone and his son follows the illustrations on his",
   vid_sob='Watch it', vid_h2='Story time, even from afar — in {seg} seconds.',
@@ -268,6 +299,10 @@ TEXTOS = {
   ],
   avisar_h2="The app is coming soon.", avisar_p="Leave your email and we'll let you know as soon as it's live. No spam lists, no advertising.",
   avisar_btn="Notify me", avisar_ou="Or write directly to",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Read together tonight.',
+  baixar_p='SameSTORY is free to download. The first story of each character and voice and video calls cost nothing.',
+  baixar_ou='Questions? Write to',
   mail_assunto="Notify me at launch", mail_corpo="Hi! Please let me know when SameSTORY is live.",
   rod_frase="Reading together, even apart. An independent project, made by a dad.",
   rod_app="The app", rod_legal="Legal", rod_idiomas="Languages",
@@ -293,6 +328,8 @@ TEXTOS = {
   h1='Lee cuentos con tu hijo, a su lado o aunque estés lejos.',
   chamada='Tú lees en voz alta y él sigue las ilustraciones. Juntitos, en un solo dispositivo — o cada uno en el suyo, en la misma página, en el mismo instante, a cualquier distancia.',
   btn_avisar="Avísame cuando se lance", btn_como="Ver cómo funciona",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Disponible en Google Play', btn_app_store='Descárgalo en el App Store',
   nota="Android · el primer cuento de cada personaje es gratis · voz y video gratis e ilimitados · el niño no crea cuenta",
   heroi_alt="Un padre lee un cuento en su móvil y su hijo sigue las ilustraciones en el suyo",
   vid_sob='Míralo', vid_h2='La hora del cuento, aunque estén lejos — en {seg} segundos.',
@@ -351,6 +388,10 @@ TEXTOS = {
   ],
   avisar_h2="La app está por llegar.", avisar_p="Déjanos tu correo y te avisamos en cuanto esté disponible. Sin listas de spam, sin publicidad.",
   avisar_btn="Quiero que me avisen", avisar_ou="O escribe directamente a",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Esta noche, a leer juntos.',
+  baixar_p='SameSTORY se descarga gratis. El primer cuento de cada personaje y la llamada de voz y video no cuestan nada.',
+  baixar_ou='¿Dudas? Escribe a',
   mail_assunto="Avisadme del lanzamiento", mail_corpo="¡Hola! Avisadme cuando SameSTORY esté disponible.",
   rod_frase="Leer juntos, aunque estén lejos. Un proyecto independiente, hecho por un padre.",
   rod_app="La app", rod_legal="Legal", rod_idiomas="Idiomas",
@@ -376,6 +417,8 @@ TEXTOS = {
   h1='Leggi storie con tuo figlio, fianco a fianco o anche da lontano.',
   chamada='Tu leggi ad alta voce e lui segue le illustrazioni. Vicini vicini, su un solo dispositivo — oppure ognuno sul suo, alla stessa pagina, nello stesso istante, a qualsiasi distanza.',
   btn_avisar="Avvisami al lancio", btn_como="Scopri come funziona",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Disponibile su Google Play', btn_app_store='Scarica su App Store',
   nota="Android · la prima storia di ogni personaggio è gratis · voce e video gratis e illimitati · il bambino non crea un account",
   heroi_alt="Un papà legge una storia sul telefono e il figlio segue le illustrazioni sul suo",
   vid_sob='Guardalo', vid_h2="L'ora della storia, anche da lontano — in {seg} secondi.",
@@ -434,6 +477,10 @@ TEXTOS = {
   ],
   avisar_h2="L'app sta arrivando.", avisar_p="Lasciaci la tua e-mail e ti avvisiamo appena sarà disponibile. Niente spam, niente pubblicità.",
   avisar_btn="Voglio essere avvisato", avisar_ou="Oppure scrivi direttamente a",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Stasera, leggete insieme.',
+  baixar_p='SameSTORY si scarica gratis. La prima storia di ogni personaggio e la chiamata vocale e video non costano nulla.',
+  baixar_ou='Domande? Scrivi a',
   mail_assunto="Avvisatemi al lancio", mail_corpo="Ciao! Avvisatemi quando SameSTORY sarà disponibile.",
   rod_frase="Leggere insieme, anche lontani. Un progetto indipendente, fatto da un papà.",
   rod_app="L'app", rod_legal="Note legali", rod_idiomas="Lingue",
@@ -459,6 +506,8 @@ TEXTOS = {
   h1='Lesen Sie Ihrem Kind vor – Seite an Seite oder auch aus der Ferne.',
   chamada='Sie lesen vor, Ihr Kind verfolgt die Bilder. Eng beieinander auf einem Gerät – oder jeder auf seinem, auf derselben Seite, im selben Augenblick, aus jeder Entfernung.',
   btn_avisar="Zum Start benachrichtigen", btn_como="So funktioniert's",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Jetzt bei Google Play', btn_app_store='Laden im App Store',
   nota="Android · die erste Geschichte jeder Figur ist kostenlos · Sprache und Video kostenlos und unbegrenzt · das Kind braucht kein Konto",
   heroi_alt="Ein Vater liest eine Geschichte auf dem Handy vor und sein Sohn verfolgt die Bilder auf seinem",
   vid_sob='Ansehen', vid_h2='Vorlesezeit, auch aus der Ferne – in {seg} Sekunden.',
@@ -517,6 +566,10 @@ TEXTOS = {
   ],
   avisar_h2="Die App kommt bald.", avisar_p="Hinterlassen Sie Ihre E-Mail-Adresse, und wir melden uns, sobald sie verfügbar ist. Kein Spam, keine Werbung.",
   avisar_btn="Benachrichtigt mich", avisar_ou="Oder schreiben Sie direkt an",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Heute Abend gemeinsam lesen.',
+  baixar_p='SameSTORY ist kostenlos herunterzuladen. Die erste Geschichte jeder Figur sowie Sprach- und Videoanrufe kosten nichts.',
+  baixar_ou='Fragen? Schreiben Sie an',
   mail_assunto="Benachrichtigung zum Start", mail_corpo="Hallo! Bitte sagt mir Bescheid, wenn SameSTORY verfügbar ist.",
   rod_frase="Gemeinsam lesen, auch aus der Ferne. Ein unabhängiges Projekt, gemacht von einem Vater.",
   rod_app="Die App", rod_legal="Rechtliches", rod_idiomas="Sprachen",
@@ -542,6 +595,8 @@ TEXTOS = {
   h1='Lisez des histoires avec votre enfant, côte à côte ou même à distance.',
   chamada="Vous lisez à voix haute et il suit les illustrations. Blottis l'un contre l'autre sur un seul appareil — ou chacun sur le sien, à la même page, au même instant, à n'importe quelle distance.",
   btn_avisar="Me prévenir au lancement", btn_como="Voir comment ça marche",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Disponible sur Google Play', btn_app_store="Télécharger dans l'App Store",
   nota="Android · la première histoire de chaque personnage est gratuite · voix et vidéo gratuites et illimitées · l'enfant ne crée pas de compte",
   heroi_alt="Un papa lit une histoire sur son téléphone et son fils suit les illustrations sur le sien",
   vid_sob='En vidéo', vid_h2="L'heure de l'histoire, même à distance — en {seg} secondes.",
@@ -600,6 +655,10 @@ TEXTOS = {
   ],
   avisar_h2="L'application arrive bientôt.", avisar_p="Laissez votre e-mail et nous vous prévenons dès qu'elle sera disponible. Pas de spam, pas de publicité.",
   avisar_btn="Je veux être prévenu", avisar_ou="Ou écrivez directement à",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Ce soir, lisez ensemble.',
+  baixar_p="SameSTORY se télécharge gratuitement. La première histoire de chaque personnage et l'appel vocal et vidéo ne coûtent rien.",
+  baixar_ou='Des questions ? Écrivez à',
   mail_assunto="Prévenez-moi au lancement", mail_corpo="Bonjour ! Prévenez-moi quand SameSTORY sera disponible.",
   rod_frase="Lire ensemble, même à distance. Un projet indépendant, créé par un papa.",
   rod_app="L'application", rod_legal="Mentions légales", rod_idiomas="Langues",
@@ -625,6 +684,8 @@ TEXTOS = {
   h1='Lees verhalen met je kind, naast elkaar of zelfs op afstand.',
   chamada='Jij leest hardop voor en je kind volgt de illustraties. Dicht tegen elkaar aan op één apparaat — of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand.',
   btn_avisar="Laat het me weten bij de lancering", btn_como="Zo werkt het",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Ontdek het op Google Play', btn_app_store='Download in de App Store',
   nota="Android · het eerste verhaal van elk personage is gratis · spraak en video gratis en onbeperkt · het kind heeft geen account nodig",
   heroi_alt="Een vader leest een verhaal voor op zijn telefoon en zijn zoon volgt de illustraties op de zijne",
   vid_sob='Bekijk het', vid_h2='Voorleestijd, ook op afstand — in {seg} seconden.',
@@ -683,6 +744,10 @@ TEXTOS = {
   ],
   avisar_h2="De app komt eraan.", avisar_p="Laat je e-mailadres achter en we laten het je weten zodra hij beschikbaar is. Geen spam, geen reclame.",
   avisar_btn="Houd me op de hoogte", avisar_ou="Of mail direct naar",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Vanavond samen lezen.',
+  baixar_p='SameSTORY is gratis te downloaden. Het eerste verhaal van elk personage en bellen met spraak en video kosten niets.',
+  baixar_ou='Vragen? Mail naar',
   mail_assunto="Laat het me weten bij de lancering", mail_corpo="Hoi! Laat het me weten wanneer SameSTORY beschikbaar is.",
   rod_frase="Samen lezen, ook op afstand. Een onafhankelijk project, gemaakt door een vader.",
   rod_app="De app", rod_legal="Juridisch", rod_idiomas="Talen",
@@ -793,6 +858,66 @@ def json_ld(cod, T, V):
     ]}
     return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
+
+# =============================================================================
+# BOTÕES DAS LOJAS (D-SITE-8) — só aparecem com APP_PUBLICADO = True
+# =============================================================================
+def idioma_na_play(cod):
+    """O código de idioma que a Play entende no &hl= ("pt_BR", "en", "de"...).
+    Faz a página da loja abrir no mesmo idioma da página do site."""
+    return "pt_BR" if cod == "pt" else cod
+
+
+def link_play(cod):
+    """O endereço da Play com o idioma da página. O "bilhetinho" de origem
+    (&referrer=) NÃO entra aqui: quem o põe é o script da página, e só
+    quando a pessoa chegou por um link nosso (ver SCRIPT_LOJA)."""
+    return f"{LINK_PLAY}&hl={idioma_na_play(cod)}"
+
+
+def botoes_das_lojas(cod, T, recuo):
+    """Os botões de baixar, um por linha: Google Play sempre; App Store só
+    se LINK_APP_STORE tiver endereço. São botões de texto com as cores do
+    site (não a imagem do selo: as regras do Google e da Apple exigem o
+    selo oficial sem alteração, e um botão de texto não corre esse risco).
+    O data-loja="play" é a marca que o script usa para achar o botão."""
+    linhas = [f'{recuo}<a class="botao" href="{e(link_play(cod))}" data-loja="play">{e(T["btn_play"])}</a>']
+    if LINK_APP_STORE:
+        linhas.append(f'{recuo}<a class="botao" href="{e(LINK_APP_STORE)}">{e(T["btn_app_store"])}</a>')
+    return "\n".join(linhas)
+
+
+# O script que repassa a ORIGEM da visita para a Play (D-SITE-8).
+# Em palavras simples: se a pessoa abriu a página por um link nosso — por
+# exemplo o da memória compartilhada, que termina em
+#   ?utm_source=samestoryapp&utm_medium=share&utm_campaign=memoria
+# — o botão da Play leva junto um "bilhetinho" com esses três dados. Assim
+# os relatórios da Play mostram quantas instalações vieram das memórias.
+#   · Sem cookie, sem guardar nada: o script só lê o endereço da página.
+#   · Origem que não é "samestoryapp": o botão vai SEM bilhete. O app lê o
+#     bilhete uma vez só na vida e só aceita a nossa origem (D-COLOR-4);
+#     um bilhete de outra origem gastaria essa leitura à toa.
+#   · Valores esquisitos (com espaço, símbolo, muito longos): sem bilhete.
+#   · O bilhete das páginas de estória é outro e não muda (D-LINK-5).
+# Fica fora do MOLDE de propósito: assim as chaves { } não precisam ser
+# dobradas aqui.
+SCRIPT_LOJA = """
+<script>
+// 4) Botão da Play (D-SITE-8): repassa a origem da visita, se for nossa.
+(function () {
+  if (!window.URLSearchParams) return;
+  var q = new URLSearchParams(location.search);
+  var origem = q.get('utm_source'), meio = q.get('utm_medium'), campanha = q.get('utm_campaign');
+  var valido = /^[A-Za-z0-9_-]{1,50}$/;
+  if (origem !== 'samestoryapp' || !valido.test(meio || '') || !valido.test(campanha || '')) return;
+  var bilhete = 'utm_source=samestoryapp&utm_medium=' + meio + '&utm_campaign=' + campanha;
+  var botoes = document.querySelectorAll('a[data-loja="play"]');
+  for (var i = 0; i < botoes.length; i++) {
+    botoes[i].href = botoes[i].getAttribute('href') + '&referrer=' + encodeURIComponent(bilhete);
+  }
+})();
+</script>"""
+
 # =============================================================================
 # O MOLDE — o desenho da página. Lacunas no formato {nome} são preenchidas
 # pelo script. Chaves de CSS aparecem dobradas ({{ }}) porque o Python usa
@@ -816,7 +941,7 @@ MOLDE = """<!DOCTYPE html>
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
     7  Perguntas ........... também alimenta o Google (JSON-LD)
-    8  Avise-me ............ e-mail de quem quer saber do lançamento
+    8  Avise-me / Baixar ... antes do lançamento, o e-mail; depois, as lojas
     9  Rodapé .............. redes, links legais e os 7 idiomas
   ============================================================================
 -->
@@ -1074,9 +1199,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
       <h1>{h1}</h1>
       <p class="chamada">{chamada}</p>
       <div class="acoes">
-        <!-- Antes do lançamento: "Avise-me". No dia da publicação na Play,
-             trocar este botão pelo link da loja (no gerar_home.py). -->
-        <a class="botao" href="#avisar">{btn_avisar}</a>
+        <!-- Antes do lançamento: "Avise-me". Depois: os botões das lojas.
+             Quem escolhe é a chave APP_PUBLICADO do gerar_home.py (D-SITE-8). -->
+{botoes_topo}
         <a class="botao botao-secundario" href="#como-funciona">{btn_como}</a>
       </div>
       <p class="nota-loja">{nota}</p>
@@ -1202,19 +1327,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
   </div>
 </section>
 
-<!-- ===================== AVISE-ME =====================
-     Um link "mailto" abre o e-mail do visitante já preenchido. O endereço
-     fica escrito embaixo para quem não tem programa de e-mail. -->
-<section class="faixa avisar" id="avisar">
+<!-- ===================== AVISE-ME / BAIXAR (D-SITE-8) =====================
+     Antes do lançamento: um link "mailto" abre o e-mail do visitante já
+     preenchido. Depois do lançamento: os botões das lojas. Nos dois casos,
+     o endereço fica escrito embaixo para quem não tem programa de e-mail. -->
+<section class="faixa avisar" id="{fim_id}">
   <div class="interno" style="max-width:640px">
     <div class="turma" aria-hidden="true">
 {turma}
     </div>
-    <h2>{avisar_h2}</h2>
-    <p style="color:var(--texto-suave); margin:14px 0 26px">{avisar_p}</p>
-    <a class="botao" href="{mailto}">{avisar_btn}</a>
+    <h2>{fim_h2}</h2>
+    <p style="color:var(--texto-suave); margin:14px 0 26px">{fim_p}</p>
+{botoes_fim}
     <p style="color:var(--texto-suave); font-size:14px; margin-top:16px">
-      {avisar_ou} <a href="mailto:{email}" style="color:var(--verde-pai); font-weight:800">{email}</a>
+      {fim_ou} <a href="mailto:{email}" style="color:var(--verde-pai); font-weight:800">{email}</a>
     </p>
   </div>
 </section>
@@ -1310,7 +1436,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     player.focus();
   }});
 }})();
-</script>
+</script>{script_loja}
 </body>
 </html>
 """
@@ -1371,6 +1497,26 @@ def montar(cod, catalogo):
         a_priv=A["priv"], a_termos=A["termos"], a_excluir=A["excluir"],
         a_criancas=A["criancas"], a_sobre=A["sobre"],
     )
+    # O topo e o fim da página dependem da chave APP_PUBLICADO (D-SITE-8).
+    if APP_PUBLICADO:
+        # Depois do lançamento: botões das lojas no topo e no fim. No fim,
+        # eles ficam lado a lado e centralizados no computador; no celular,
+        # a regra ".acoes .botao" do CSS já os empilha em largura cheia.
+        campos.update(
+            botoes_topo=botoes_das_lojas(cod, T, " " * 8),
+            fim_id="baixar", fim_h2=T["baixar_h2"], fim_p=T["baixar_p"], fim_ou=T["baixar_ou"],
+            botoes_fim=('    <div class="acoes" style="justify-content:center">\n'
+                        + botoes_das_lojas(cod, T, " " * 6) + "\n    </div>"),
+            script_loja=SCRIPT_LOJA,
+        )
+    else:
+        # Antes do lançamento: exatamente a página de antes, com "Avise-me".
+        campos.update(
+            botoes_topo=f'        <a class="botao" href="#avisar">{T["btn_avisar"]}</a>',
+            fim_id="avisar", fim_h2=T["avisar_h2"], fim_p=T["avisar_p"], fim_ou=T["avisar_ou"],
+            botoes_fim=f'    <a class="botao" href="{e(mailto)}">{T["avisar_btn"]}</a>',
+            script_loja="",
+        )
     return MOLDE.format(**campos)
 
 

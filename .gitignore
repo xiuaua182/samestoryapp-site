@@ -1,3 +1,7 @@
 # Cópias de segurança dos scripts: o git já é o backup, e o que está
 # nesta pasta vira página pública no site.
 *.bak*
+
+# Pasta que o Python cria sozinho quando o gerar_paginas_estorias.py
+# importa o gerar_home.py (D-SITE-8). Não é página; não vai para o site.
+__pycache__/
