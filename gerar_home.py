@@ -255,9 +255,26 @@ PERSONAGENS = ["bebe_luca", "veloz", "fernando_o_lobisomem_vegano", "dudu", "hom
 #   publicado .. data e hora da publicação no YouTube (o Google pede)
 #   idioma ..... a língua falada/escrita no vídeo
 # =============================================================================
+# Versão final da Play (14/12/2026): um vídeo por idioma, os 8 com 38 s.
+# O inglês e o espanhol são os mesmos para todas as variantes da Play
+# (en-US/en-GB e es-ES/es-419).
 VIDEOS = {
-    "pt": dict(id="64I3shAXxiQ", titulo="SameSTORY: ler juntos", segundos=35,
-               publicado="2026-11-26T09:22:02-08:00", idioma="pt-BR"),
+    "pt":    dict(id="Qy7_-6vYR-Y", titulo="SameSTORY: ler juntos — histórias para pais e filhos, perto ou longe",
+                  segundos=38, publicado="2026-12-10T20:17:47-08:00", idioma="pt-BR"),
+    "pt_PT": dict(id="mAHuwJrjr8g", titulo="SameSTORY: ler juntos — histórias para pais e filhos, perto ou longe",
+                  segundos=38, publicado="2026-12-10T20:17:44-08:00", idioma="pt-PT"),
+    "en":    dict(id="CBGM9TOR-Fk", titulo="SameSTORY: Read Together — bedtime stories for parents and kids, near or far",
+                  segundos=38, publicado="2026-12-10T12:59:32-08:00", idioma="en"),
+    "es":    dict(id="eZeXfkx4Heo", titulo="SameSTORY: leer juntos — cuentos para padres e hijos, cerca o lejos",
+                  segundos=38, publicado="2026-12-10T12:58:51-08:00", idioma="es"),
+    "fr":    dict(id="N33lY_outxc", titulo="SameSTORY : lire ensemble — des histoires pour parents et enfants, de près ou de loin",
+                  segundos=38, publicado="2026-12-10T12:58:48-08:00", idioma="fr"),
+    "de":    dict(id="3X5i599tjfM", titulo="SameSTORY: Gemeinsam lesen – Geschichten für Eltern und Kinder, nah oder fern",
+                  segundos=38, publicado="2026-12-10T12:58:45-08:00", idioma="de"),
+    "it":    dict(id="WCcG52YzvfE", titulo="SameSTORY: leggere insieme — storie per genitori e figli, vicini o lontani",
+                  segundos=38, publicado="2026-12-10T12:58:42-08:00", idioma="it"),
+    "nl":    dict(id="M2pNqfkSKpQ", titulo="SameSTORY: samen lezen — verhalen voor ouders en kinderen, dichtbij of ver weg",
+                  segundos=38, publicado="2026-12-10T12:58:40-08:00", idioma="nl"),
 }
 
 def video_de(cod):
@@ -386,7 +403,7 @@ TEXTOS = {
   heroi_alt="Um pai lê uma história no telemóvel e o filho acompanha as ilustrações no telemóvel dele",
   vid_sob='Veja como é', vid_h2='A hora da história, mesmo à distância — em {seg} segundos.',
   vid_play='Ver o vídeo', vid_nota='Ao tocar, o vídeo abre no YouTube.',
-  vid_outro_idioma='Por agora, o vídeo está em português do Brasil.',   # o vídeo de Portugal ainda não existe
+  vid_outro_idioma='Por agora, o vídeo está em português do Brasil.',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
   formas=[
     ('📱 Um aparelho', 'Lado a lado', 'No mesmo telemóvel ou tablet, bem pertinho: a ilustração ocupa o ecrã e o texto aparece em baixo, como uma legenda, para ler em voz alta. Não é preciso ligar nada — é abrir e ler.', 'Pai e filho abraçados, a ler no mesmo telemóvel'),
