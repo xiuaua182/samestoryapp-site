@@ -4,32 +4,33 @@
 #
 # O QUE ESTE SCRIPT FAZ (em palavras simples):
 #   Ele lê o catalog.json (a lista de estórias do app) e, para cada estória,
-#   fabrica 7 pequenas páginas de internet — uma por idioma — com a capa,
+#   fabrica 8 pequenas páginas de internet — uma por idioma — com a capa,
 #   o título e a descrição já escritos. Também copia a imagem da capa.
 #
 #   Onde cada página vai parar (D-SITE-5):
-#       português  → e/<id>/index.html        (samestoryapp.com/e/<id>/)
-#       inglês     → e/<id>/en/index.html     (samestoryapp.com/e/<id>/en/)
+#       português (Brasil)   → e/<id>/index.html        (samestoryapp.com/e/<id>/)
+#       português (Portugal) → e/<id>/pt-pt/index.html  (D-SITE-9)
+#       inglês               → e/<id>/en/index.html     (samestoryapp.com/e/<id>/en/)
 #       ... e assim por diante: es, it, de, fr, nl
 #
 #   O endereço em português é o que o app compartilha e o que vai nos QR
 #   das folhas de colorir: ele NUNCA muda. Quem chega nele vindo de fora
-#   (WhatsApp, QR, app) com o celular em outra das 7 línguas é levado
-#   sozinho para a versão dela. Robôs de busca não são levados.
+#   (WhatsApp, QR, app) é levado sozinho para o idioma do navegador; fora
+#   dos 8, para o inglês (D-SITE-9). Robôs de busca não são levados.
 #
-#   Por que 7 páginas e não uma que troca o idioma? Porque o Google lê o
+#   Por que uma página por idioma e não uma que troca o idioma? Porque o Google lê o
 #   texto que já vem escrito na página. Com uma página só, ele via um
-#   idioma no título e outro no texto, e as outras 6 línguas nem existiam
+#   idioma no título e outro no texto, e as outras línguas nem existiam
 #   para ele.
 #
 #   O botão "Baixar no Google Play" carrega um "bilhetinho" (o referrer)
 #   dizendo QUAL estória trouxe a pessoa. O formato dele nunca muda
-#   (D-LINK-5) e é o mesmo nas 7 versões.
+#   (D-LINK-5) e é o mesmo nas 8 versões.
 #
 # COMO RODAR (no Terminal do Mac, dentro da pasta do site):
 #   python3 gerar_paginas_estorias.py
 #   Depois rode também o gerar_home.py: ele monta a página principal com
-#   as capas e refaz o sitemap.xml com as 7 versões de cada estória.
+#   as capas e refaz o sitemap.xml com as 8 versões de cada estória.
 #
 # É IDEMPOTENTE: pode rodar quantas vezes quiser; ele sempre refaz as páginas
 # a partir do catálogo atual. Estória nova no catálogo = rodar de novo.
@@ -63,9 +64,13 @@ DOMINIO = "https://samestoryapp.com"
 #   LINK_PLAY_BASE ... o endereço do app na Play Store (sem bilhete)
 #   LINK_APP_STORE ... o endereço na App Store (vazio = sem botão da Apple)
 #   APP_PUBLICADO .... False = página igual à de antes do lançamento
-# O texto do botão da App Store também vem de lá (TEXTOS_HOME), nos 7 idiomas.
+# O texto do botão da App Store também vem de lá (TEXTOS_HOME), nos 8 idiomas.
 from gerar_home import (LINK_PLAY as LINK_PLAY_BASE, LINK_APP_STORE, APP_PUBLICADO,
                         TEXTOS as TEXTOS_HOME, idioma_na_play)
+# A pasta de cada idioma ("" no Brasil, "pt-pt" em Portugal, "en"...) e os
+# dois scripts do idioma pelo navegador também vêm de lá (D-SITE-9), para
+# as páginas de estória e a principal seguirem exatamente a mesma regra.
+from gerar_home import PASTA, script_porta_de_entrada, SCRIPT_LEMBRAR_IDIOMA
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -84,13 +89,15 @@ def link_play_da_estoria(id_estoria, cod):
     idioma = f"&hl={idioma_na_play(cod)}" if APP_PUBLICADO else ""
     return LINK_PLAY_BASE + idioma + BILHETE_ESTORIA.format(id_estoria=id_estoria)
 
-# Os 7 idiomas do site. Cada linha diz: código, sufixo usado no catalog.json,
+# Os 8 idiomas do site. Cada linha diz: código, sufixo usado no catalog.json,
 # bandeirinha, arquivo da política de privacidade nesse idioma, o código de
 # idioma que o Google entende, o "locale" da prévia do WhatsApp e o nome do
 # idioma escrito nele mesmo (para quem usa leitor de tela).
 IDIOMAS = [
     # (código, sufixo, bandeira, política, idioma p/ Google, locale, nome)
-    ("pt", "",    "🇧🇷", "privacidade.html",         "pt-BR", "pt_BR", "Português"),
+    ("pt", "",    "🇧🇷", "privacidade.html",         "pt-BR", "pt_BR", "Português (Brasil)"),
+    # Portugal (D-SITE-9): a política ainda é a do Brasil (não há versão própria).
+    ("pt_PT", "_pt_PT", "🇵🇹", "privacidade.html",   "pt-PT", "pt_PT", "Português (Portugal)"),
     ("en", "_en", "🇺🇸", "privacy.html",             "en",    "en_US", "English"),
     ("es", "_es", "🇪🇸", "privacidad.html",          "es",    "es_ES", "Español"),
     ("it", "_it", "🇮🇹", "informativa-privacy.html", "it",    "it_IT", "Italiano"),
@@ -113,6 +120,20 @@ TEXTOS_UI = {
         "inicio": "Conheça o SameSTORY",
         "home": "/",
         "marca": "Na Mesma Estória",   # o nome do app em português, no título da aba
+        "idiomas": "Idioma",
+    },
+    # Português de Portugal (D-SITE-9): vocabulário do app_pt_PT.arb.
+    "pt_PT": {
+        "app": "SameSTORY",
+        "tagline": "Ler juntos, mesmo à distância.",
+        "botao": "Disponível no Google Play",
+        "como": "Lê em voz alta no seu aparelho e o seu filho acompanha as imagens no dele — mesmo à distância.",
+        "politica": "Política de privacidade",
+        "parte_de": "Parte {p} de {t}",
+        "gratis": "Grátis",
+        "inicio": "Conheça o SameSTORY",
+        "home": "/pt-pt/",
+        "marca": "Na Mesma Estória",   # a marca não muda (D-INT-8)
         "idiomas": "Idioma",
     },
     "en": {
@@ -338,27 +359,13 @@ __SELOS__
 </main>
 
 <footer><a href="__HOME__">__INICIO__</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
+__LEMBRAR_IDIOMA__
 </body>
 </html>
 """
 
-# Só na versão em português (o endereço que o app e o QR usam): leva quem
-# chega DE FORA do site para a versão no idioma do celular dele.
-#   · robôs de busca ficam aqui (o Google pede que não sejam desviados);
-#   · quem já está navegando no site também fica (assim a bandeira 🇧🇷
-#     funciona: ela vem de outra página do site).
-# Vai no <head> para a troca acontecer antes de a página aparecer.
-SCRIPT_IR_PARA_O_IDIOMA = """<script>
-(function () {
-  var versoes = __VERSOES_JSON__;
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
-  var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
-  if (robo || veioDoSite) return;
-  var cod = (navigator.language || "").slice(0, 2).toLowerCase();   // "de-DE" vira "de"
-  if (versoes[cod]) location.replace(versoes[cod]);
-})();
-</script>
-"""
+# O script de "ir para o idioma" e o de "lembrar a escolha" moram no
+# gerar_home.py (D-SITE-9) e são importados lá em cima.
 
 # -----------------------------------------------------------------------------
 # BLOCO 3 — FUNÇÕES DE APOIO (pedacinhos reutilizáveis)
@@ -370,8 +377,9 @@ def e(texto):
 
 
 def caminho(id_estoria, cod):
-    """Endereço de uma versão: /e/<id>/ em português, /e/<id>/<cod>/ nas outras."""
-    return f"/e/{id_estoria}/" if cod == "pt" else f"/e/{id_estoria}/{cod}/"
+    """Endereço de uma versão: /e/<id>/ no Brasil, /e/<id>/pt-pt/ em Portugal,
+    /e/<id>/<cod>/ nas outras."""
+    return f"/e/{id_estoria}/{PASTA[cod]}/" if PASTA[cod] else f"/e/{id_estoria}/"
 
 
 def texto_no_idioma(estoria, campo, sufixo):
@@ -404,15 +412,17 @@ def montar_versao(estoria, idioma):
     # A CURTA vai para o Google e para a prévia do WhatsApp.
     desc_curta = texto_no_idioma(estoria, "description", sufixo)
 
-    # As 7 versões se apontam umas às outras; a portuguesa é a "padrão".
+    # As 8 versões se apontam umas às outras; a inglesa é a "padrão"
+    # (x-default), como na página principal (D-SITE-9).
     hreflang = "\n".join(
         f'<link rel="alternate" hreflang="{i[4]}" href="{DOMINIO}{caminho(id_estoria, i[0])}">'
         for i in IDIOMAS)
-    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}{caminho(id_estoria, "pt")}">'
+    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}{caminho(id_estoria, "en")}">'
 
-    # Bandeiras: links de verdade, a da versão atual acesa.
+    # Bandeiras: links de verdade, a da versão atual acesa. O data-idioma
+    # faz o navegador lembrar a escolha (D-SITE-9).
     bandeiras = "\n".join(
-        f'    <a href="{caminho(id_estoria, i[0])}" hreflang="{i[4]}" lang="{i[4]}" aria-label="{i[6]}"'
+        f'    <a href="{caminho(id_estoria, i[0])}" hreflang="{i[4]}" lang="{i[4]}" data-idioma="{i[0]}" aria-label="{i[6]}"'
         + (' class="ativa" aria-current="page"' if i[0] == cod else "")
         + f'>{i[2]}</a>'
         for i in IDIOMAS)
@@ -426,11 +436,12 @@ def montar_versao(estoria, idioma):
         selos += f'<span class="selo selo-parte">{e(parte)}</span>'
     selos = f'    <div class="selos">{selos}</div>' if selos else ""
 
-    # O script de "ir para o idioma" só existe na versão em português.
+    # O script de "ir para o idioma" só existe na porta de entrada: a versão
+    # sem idioma no endereço (/e/<id>/), que o app e o QR usam (D-SITE-9).
     ir = ""
-    if cod == "pt":
-        versoes = {i[0]: caminho(id_estoria, i[0]) for i in IDIOMAS if i[0] != "pt"}
-        ir = SCRIPT_IR_PARA_O_IDIOMA.replace("__VERSOES_JSON__", json.dumps(versoes))
+    if not PASTA[cod]:
+        versoes = {i[0]: caminho(id_estoria, i[0]) for i in IDIOMAS}
+        ir = script_porta_de_entrada(versoes, cod) + "\n"
 
     # Botão da App Store (D-SITE-8): só depois do lançamento E se o app já
     # estiver na loja da Apple. Fica embaixo do da Play, do mesmo jeito.
@@ -448,6 +459,7 @@ def montar_versao(estoria, idioma):
         "__URL__": DOMINIO + caminho(id_estoria, cod),
         "__HREFLANG__": hreflang,
         "__IR_PARA_O_IDIOMA__": ir,
+        "__LEMBRAR_IDIOMA__": SCRIPT_LEMBRAR_IDIOMA.strip(),
         "__URL_CAPA__": f"{DOMINIO}/e/{id_estoria}/cover.webp",
         "__APP__": e(ui["app"]),
         "__TAGLINE__": e(ui["tagline"]),
@@ -472,7 +484,7 @@ def montar_versao(estoria, idioma):
 
 
 def gerar_pagina(estoria):
-    """Fabrica as 7 versões de UMA estória e copia a capa."""
+    """Fabrica as 8 versões de UMA estória e copia a capa."""
     id_estoria = estoria["id"]
     pasta = PASTA_SAIDA / id_estoria          # ex.: e/dudu_03.../
     pasta.mkdir(parents=True, exist_ok=True)  # cria a pasta (se já existe, ok)
@@ -488,12 +500,13 @@ def gerar_pagina(estoria):
 
     # --- 2) Grava uma página por idioma ---
     for idioma in IDIOMAS:
-        destino = pasta / "index.html" if idioma[0] == "pt" else pasta / idioma[0] / "index.html"
+        sub = PASTA[idioma[0]]                  # "" no Brasil, "pt-pt" em Portugal, "en"...
+        destino = pasta / sub / "index.html" if sub else pasta / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(montar_versao(estoria, idioma), encoding="utf-8")
 
     aviso_capa = "" if tem_capa else "  (SEM CAPA)"
-    print(f"  ✅ /e/{id_estoria}/ (+6 idiomas){aviso_capa}")
+    print(f"  ✅ /e/{id_estoria}/ (+{len(IDIOMAS) - 1} idiomas){aviso_capa}")
 
 
 # -----------------------------------------------------------------------------
@@ -528,7 +541,7 @@ def main():
     if sobras:
         print("\n⚠️  Pastas em e/ fora do catálogo:", ", ".join(sorted(sobras)))
 
-    print(f"\nPronto: {geradas} estória(s) × 7 idiomas, {puladas} pulada(s).")
+    print(f"\nPronto: {geradas} estória(s) × {len(IDIOMAS)} idiomas, {puladas} pulada(s).")
     print(f"Resultado em: {PASTA_SAIDA}")
     print("Próximo passo: rodar o gerar_home.py e conferir com 'git status'.")
 

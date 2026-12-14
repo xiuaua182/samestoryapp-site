@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  SameSTORY — página principal (Português)
+  SameSTORY — página principal (Português (Brasil))
   ⚠️ NÃO EDITE ESTE ARQUIVO À MÃO: ele é gerado pelo gerar_home.py.
   Para mudar um texto ou o desenho, mude o gerar_home.py e rode de novo.
   Decisões: D-SITE-1 (arte do app) e D-SITE-2 (7 idiomas), no repositório do app.
@@ -30,6 +30,7 @@
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
 <link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/pt-pt/">
 <link rel="alternate" hreflang="en" href="https://samestoryapp.com/en/">
 <link rel="alternate" hreflang="es" href="https://samestoryapp.com/es/">
 <link rel="alternate" hreflang="it" href="https://samestoryapp.com/it/">
@@ -37,6 +38,29 @@
 <link rel="alternate" hreflang="fr" href="https://samestoryapp.com/fr/">
 <link rel="alternate" hreflang="nl" href="https://samestoryapp.com/nl/">
 <link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/en/">
+<script>
+// Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
+(function () {
+  var versoes = {"pt": "/", "pt_PT": "/pt-pt/", "en": "/en/", "es": "/es/", "it": "/it/", "de": "/de/", "fr": "/fr/", "nl": "/nl/"}, aqui = "pt", padrao = "en";
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
+  if (robo || veioDoSite) return;
+  // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.
+  var escolha = null;
+  try { escolha = localStorage.getItem("ss_idioma"); } catch (erro) {}
+  // 2) Senão, o primeiro idioma do navegador que o site tem; senão, inglês.
+  if (!versoes[escolha]) {
+    escolha = padrao;
+    var lista = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < lista.length; i++) {
+      var partes = String(lista[i]).toLowerCase().replace("_", "-").split("-");   // "pt-PT" vira ["pt","pt"]
+      var cod = partes[0] === "pt" ? (partes[partes.length - 1] === "pt" && partes.length > 1 ? "pt_PT" : "pt") : partes[0];
+      if (versoes[cod]) { escolha = cod; break; }
+    }
+  }
+  if (escolha !== aqui) location.replace(versoes[escolha] + location.search + location.hash);
+})();
+</script>
 <meta name="theme-color" content="#1A7A5E">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -51,7 +75,7 @@
 <meta property="og:image" content="https://samestoryapp.com/og-capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Um pai lê no celular dele e o filho, na cama, acompanha a mesma estória no dele">
+<meta property="og:image:alt" content="Um pai lê no celular dele e o filho, na cama, acompanha a mesma história no dele">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SameSTORYapp">
 <meta name="twitter:title" content="SameSTORY — Ler juntos, mesmo distantes">
@@ -119,7 +143,7 @@
         "fr",
         "nl"
       ],
-      "description": "O adulto lê a estória em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.",
+      "description": "O adulto lê a história em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.",
       "url": "https://samestoryapp.com/",
       "publisher": {
         "@id": "https://samestoryapp.com/#organizacao"
@@ -128,7 +152,7 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "BRL",
-        "description": "Três estórias são gratuitas, e a chamada de voz e vídeo é grátis e ilimitada. O plano de assinatura Estrela Cadente libera o catálogo completo, com as ilustrações em movimento."
+        "description": "Três histórias são gratuitas, e a chamada de voz e vídeo é grátis e ilimitada. O plano de assinatura Estrela Cadente libera o catálogo completo, com as ilustrações em movimento."
       }
     },
     {
@@ -154,7 +178,7 @@
           "name": "Como o SameSTORY funciona à distância?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Você abre a estória no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."
+            "text": "Você abre a história no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."
           }
         },
         {
@@ -186,15 +210,15 @@
           "name": "É gratuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Três estórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura."
+            "text": "Três histórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura."
           }
         },
         {
           "@type": "Question",
-          "name": "Quanto tempo leva cada estória?",
+          "name": "Quanto tempo leva cada história?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pouco. As estórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem."
+            "text": "Pouco. As histórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem."
           }
         },
         {
@@ -207,10 +231,10 @@
         },
         {
           "@type": "Question",
-          "name": "O que são as estórias em movimento?",
+          "name": "O que são as histórias em movimento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 estórias gratuitas já vêm com movimento."
+            "text": "São histórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 histórias gratuitas já vêm com movimento."
           }
         },
         {
@@ -218,7 +242,7 @@
           "name": "Em quais idiomas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas."
+            "text": "As histórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas."
           }
         },
         {
@@ -433,13 +457,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 <body>
 
 <nav class="langbar" aria-label="Idioma">
-  <a href="/" hreflang="pt-BR" lang="pt-BR" class="atual" aria-current="page">Português</a>
-  <a href="/en/" hreflang="en" lang="en">English</a>
-  <a href="/es/" hreflang="es" lang="es">Español</a>
-  <a href="/it/" hreflang="it" lang="it">Italiano</a>
-  <a href="/de/" hreflang="de" lang="de">Deutsch</a>
-  <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-  <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+  <a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" class="atual" aria-current="page">Português (Brasil)</a>
+  <a href="/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT">Português (Portugal)</a>
+  <a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a>
+  <a href="/es/" hreflang="es" lang="es" data-idioma="es">Español</a>
+  <a href="/it/" hreflang="it" lang="it" data-idioma="it">Italiano</a>
+  <a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a>
+  <a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a>
+  <a href="/nl/" hreflang="nl" lang="nl" data-idioma="nl">Nederlands</a>
 </nav>
 
 <!-- ===================== HERÓI ===================== -->
@@ -458,10 +483,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <a class="botao" href="#avisar">Avise-me quando lançar</a>
         <a class="botao botao-secundario" href="#como-funciona">Ver como funciona</a>
       </div>
-      <p class="nota-loja">Android · 3 estórias grátis · estórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta</p>
+      <p class="nota-loja">Android · 3 histórias grátis · histórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta</p>
     </div>
     <div class="heroi-arte">
-      <img src="/img/heroi.webp" alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele" width="1000" height="659" fetchpriority="high">
+      <img src="/img/heroi.webp" alt="Um pai lê uma história no celular e o filho acompanha as ilustrações no celular dele" width="1000" height="659" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -475,7 +500,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 <section class="faixa video-faixa" id="video" aria-labelledby="video-titulo">
   <div class="interno video-interno">
     <p class="sobrancelha">Veja como é</p>
-    <h2 id="video-titulo">A hora da estória, mesmo de longe — em 35 segundos.</h2>
+    <h2 id="video-titulo">A hora da história, mesmo de longe — em 35 segundos.</h2>
     <a class="video-caixa" id="video-yt" href="https://www.youtube.com/watch?v=64I3shAXxiQ"
        data-id="64I3shAXxiQ" data-titulo="SameSTORY: ler juntos" target="_blank" rel="noopener" aria-label="Assistir ao vídeo">
       <img src="/img/video-pt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
@@ -537,13 +562,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
     <div>
       <p class="sobrancelha">✨ Em movimento</p>
       <h2>As ilustrações ganham vida — e a voz continua sendo a sua.</h2>
-      <p style="color:rgba(255,255,255,.78); margin-top:12px">Nas estórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.</p>
+      <p style="color:rgba(255,255,255,.78); margin-top:12px">Nas histórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.</p>
       <ul class="mov-lista">
         <li>O movimento é <strong>sempre mudo</strong>. Nenhuma narração artificial entra na sua leitura.</li>
         <li>Você continua no comando: a cena só avança quando você vira a página.</li>
-        <li>Se a internet estiver ruim, a estória cai para a versão parada sozinha e a leitura não trava.</li>
+        <li>Se a internet estiver ruim, a história cai para a versão parada sozinha e a leitura não trava.</li>
       </ul>
-      <p class="mov-nota">O movimento faz parte do plano Estrela Cadente. As 3 estórias gratuitas já vêm com ele.</p>
+      <p class="mov-nota">O movimento faz parte do plano Estrela Cadente. As 3 histórias gratuitas já vêm com ele.</p>
     </div>
     <div class="mov-demo" role="img" aria-label="Capa da Bebê Luca 01, parada e em movimento">
       <figure class="quadro">
@@ -571,11 +596,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
     <h2>Feito para quem ama uma criança — pertinho ou longe na hora de dormir.</h2>
     <div class="grade-2">
       <div class="cartao"><h3>Na hora de dormir, juntinhos</h3><p>No mesmo celular, abraçados na cama: a ilustração enche a tela e o texto fica embaixo, para você ler sem soltar o abraço.</p></div>
-      <div class="cartao"><h3>Na mesma casa, em quartos diferentes</h3><p>Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma estória, a sua voz chegando pela chamada do app.</p></div>
+      <div class="cartao"><h3>Na mesma casa, em quartos diferentes</h3><p>Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma história, a sua voz chegando pela chamada do app.</p></div>
       <div class="cartao"><h3>Quem viaja a trabalho</h3><p>Você está em outro estado, num quarto de hotel, e a hora de dormir chegou. A leitura da noite acontece do mesmo jeito.</p></div>
       <div class="cartao"><h3>Avós que moram longe</h3><p>A vó lê, o neto vê as ilustrações e o rosto dela num cantinho da tela. Sem precisar segurar o telefone apontado para o livro.</p></div>
       <div class="cartao"><h3>Pais e mães separados</h3><p>Nas noites em que a criança está na outra casa, a leitura continua sendo um ritual seu — não uma ausência.</p></div>
-      <div class="cartao"><h3>Família em outro país</h3><p>As estórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.</p></div>
+      <div class="cartao"><h3>Família em outro país</h3><p>As histórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.</p></div>
     </div>
   </div>
 </section>
@@ -585,9 +610,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
      mostra as capas reais, como a Biblioteca do app. -->
 <section class="faixa" id="estorias" style="background:#fff; border-top:1px solid var(--borda)">
   <div class="interno">
-    <p class="sobrancelha">Estórias</p>
+    <p class="sobrancelha">Histórias</p>
     <h2>Personagens originais, escritos e ilustrados para este app.</h2>
-    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Nada de conteúdo genérico: cada personagem nasceu aqui. Estórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a estória.</p>
+    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Nada de conteúdo genérico: cada personagem nasceu aqui. Histórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.</p>
     <div class="serie">
       <div class="serie-topo">
         <img src="/img/personagens/bebe_luca.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
@@ -596,7 +621,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <p>Um zumbinho não tão doce que só quer fazer o bem, às vezes.</p>
         </div>
       </div>
-      <div class="fileira" role="list" aria-label="Estórias de Bebê Luca, o Zumbi do Bem">
+      <div class="fileira" role="list" aria-label="Histórias de Bebê Luca, o Zumbi do Bem">
         <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_01/">
           <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Grátis</span></span></span>
           <strong>Bebê Luca, o Zumbi do Bem</strong>
@@ -631,7 +656,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <p>A tartaruga que descobriu a sua própria velocidade.</p>
         </div>
       </div>
-      <div class="fileira" role="list" aria-label="Estórias de Veloz, a Tartaruga Ligeira">
+      <div class="fileira" role="list" aria-label="Histórias de Veloz, a Tartaruga Ligeira">
         <a class="capa-card" href="/e/veloz_a_tartaruga_ligeira_01/">
           <span class="capa-img"><img src="/img/capas/veloz_a_tartaruga_ligeira_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Grátis</span></span></span>
           <strong>Veloz, a tartaruga ligeira</strong>
@@ -662,7 +687,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <p>Um lobisomem apaixonado por beterrabas e pelo meio ambiente.</p>
         </div>
       </div>
-      <div class="fileira" role="list" aria-label="Estórias de Fernando, o Lobisomem Vegano">
+      <div class="fileira" role="list" aria-label="Histórias de Fernando, o Lobisomem Vegano">
         <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_01/">
           <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-gratis">Grátis</span></span></span>
           <strong>Fernando, o Lobisomem Vegano</strong>
@@ -693,7 +718,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <p>O menino que diz não pra tudo… até descobrir o sim.</p>
         </div>
       </div>
-      <div class="fileira" role="list" aria-label="Estórias de Dudu, o Menino do Contra">
+      <div class="fileira" role="list" aria-label="Histórias de Dudu, o Menino do Contra">
         <a class="capa-card" href="/e/dudu_o_menino_do_contra_01/">
           <span class="capa-img"><img src="/img/capas/dudu_o_menino_do_contra_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <strong>Dudu, o menino do contra</strong>
@@ -728,7 +753,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <p>O herói do sertão alagoano.</p>
         </div>
       </div>
-      <div class="fileira" role="list" aria-label="Estórias de O Homem Catenga">
+      <div class="fileira" role="list" aria-label="Histórias de O Homem Catenga">
         <a class="capa-card" href="/e/homem_catenga_01/">
           <span class="capa-img"><img src="/img/capas/homem_catenga_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
           <strong>A origem do Homem Catenga</strong>
@@ -756,7 +781,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
     <div class="faq">
       <details open>
         <summary>Como o SameSTORY funciona à distância?</summary>
-        <p>Você abre a estória no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes.</p>
+        <p>Você abre a história no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes.</p>
       </details>
       <details>
         <summary>Dá para ler junto, no mesmo aparelho?</summary>
@@ -772,23 +797,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       </details>
       <details>
         <summary>É gratuito?</summary>
-        <p>Três estórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura.</p>
+        <p>Três histórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura.</p>
       </details>
       <details>
-        <summary>Quanto tempo leva cada estória?</summary>
-        <p>Pouco. As estórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem.</p>
+        <summary>Quanto tempo leva cada história?</summary>
+        <p>Pouco. As histórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem.</p>
       </details>
       <details>
         <summary>A chamada de voz e vídeo é paga?</summary>
         <p>Não. É grátis e ilimitada para todos, em qualquer plano, inclusive no gratuito. Só o adulto liga a chamada e o vídeo, e nada é gravado.</p>
       </details>
       <details>
-        <summary>O que são as estórias em movimento?</summary>
-        <p>São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 estórias gratuitas já vêm com movimento.</p>
+        <summary>O que são as histórias em movimento?</summary>
+        <p>São histórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 histórias gratuitas já vêm com movimento.</p>
       </details>
       <details>
         <summary>Em quais idiomas?</summary>
-        <p>As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas.</p>
+        <p>As histórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas.</p>
       </details>
       <details>
         <summary>Serve para avós, pais separados ou quem viaja a trabalho?</summary>
@@ -845,8 +870,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <ul>
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#voz-video">Voz e vídeo grátis</a></li>
-          <li><a href="#movimento">Estórias em movimento</a></li>
-          <li><a href="#estorias">Estórias</a></li>
+          <li><a href="#movimento">Histórias em movimento</a></li>
+          <li><a href="#estorias">Histórias</a></li>
           <li><a href="#perguntas">Perguntas frequentes</a></li>
           <li><a href="/sobre.html">Sobre nós</a></li>
           <li><a href="mailto:contact@samestoryapp.com">Contato</a></li>
@@ -864,13 +889,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div>
         <h4>Idiomas</h4>
         <ul>
-          <li><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
-          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
-          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
-          <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
-          <li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">Português (Brasil)</a></li>
+          <li><a href="/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT">Português (Portugal)</a></li>
+          <li><a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-idioma="es">Español</a></li>
+          <li><a href="/it/" hreflang="it" lang="it" data-idioma="it">Italiano</a></li>
+          <li><a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl" data-idioma="nl">Nederlands</a></li>
         </ul>
       </div>
     </div>
@@ -917,6 +943,14 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     player.focus();
   });
 })();
+</script>
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
+});
 </script>
 </body>
 </html>

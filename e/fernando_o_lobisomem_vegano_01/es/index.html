@@ -11,13 +11,14 @@
      É assim que o Google sabe qual mostrar para quem busca em cada língua. -->
 <link rel="canonical" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/es/">
 <link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/pt-pt/">
 <link rel="alternate" hreflang="en" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/en/">
 <link rel="alternate" hreflang="es" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/es/">
 <link rel="alternate" hreflang="it" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/it/">
 <link rel="alternate" hreflang="de" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/de/">
 <link rel="alternate" hreflang="fr" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/fr/">
 <link rel="alternate" hreflang="nl" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/nl/">
-<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/">
+<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/e/fernando_o_lobisomem_vegano_01/en/">
 
 <!-- Estas linhas "og:" controlam a PRÉVIA que aparece quando alguém
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
@@ -122,13 +123,14 @@ footer a{color:var(--azul-noite)}
   <div class="app">SameSTORY</div>
   <div class="tagline">Leer juntos, aunque estén lejos.</div>
   <nav class="bandeiras" aria-label="Idioma">
-    <a href="/e/fernando_o_lobisomem_vegano_01/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">🇧🇷</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/en/" hreflang="en" lang="en" aria-label="English">🇺🇸</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/es/" hreflang="es" lang="es" aria-label="Español" class="ativa" aria-current="page">🇪🇸</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/it/" hreflang="it" lang="it" aria-label="Italiano">🇮🇹</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/de/" hreflang="de" lang="de" aria-label="Deutsch">🇩🇪</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/fr/" hreflang="fr" lang="fr" aria-label="Français">🇫🇷</a>
-    <a href="/e/fernando_o_lobisomem_vegano_01/nl/" hreflang="nl" lang="nl" aria-label="Nederlands">🇳🇱</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="Português (Brasil)">🇧🇷</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT" aria-label="Português (Portugal)">🇵🇹</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/en/" hreflang="en" lang="en" data-idioma="en" aria-label="English">🇺🇸</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/es/" hreflang="es" lang="es" data-idioma="es" aria-label="Español" class="ativa" aria-current="page">🇪🇸</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/it/" hreflang="it" lang="it" data-idioma="it" aria-label="Italiano">🇮🇹</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/de/" hreflang="de" lang="de" data-idioma="de" aria-label="Deutsch">🇩🇪</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/fr/" hreflang="fr" lang="fr" data-idioma="fr" aria-label="Français">🇫🇷</a>
+    <a href="/e/fernando_o_lobisomem_vegano_01/nl/" hreflang="nl" lang="nl" data-idioma="nl" aria-label="Nederlands">🇳🇱</a>
   </nav>
 </header>
 
@@ -147,5 +149,13 @@ En un paseo por el bosque, él y sus amigos monstruos encuentran un ciervo herid
 </main>
 
 <footer><a href="/es/">Conoce SameSTORY</a> · <a href="/privacidad.html">Política de privacidad</a></footer>
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
+});
+</script>
 </body>
 </html>

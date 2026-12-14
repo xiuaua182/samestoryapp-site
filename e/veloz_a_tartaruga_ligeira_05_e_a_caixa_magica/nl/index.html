@@ -11,13 +11,14 @@
      É assim que o Google sabe qual mostrar para quem busca em cada língua. -->
 <link rel="canonical" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/nl/">
 <link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/pt-pt/">
 <link rel="alternate" hreflang="en" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/en/">
 <link rel="alternate" hreflang="es" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/es/">
 <link rel="alternate" hreflang="it" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/it/">
 <link rel="alternate" hreflang="de" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/de/">
 <link rel="alternate" hreflang="fr" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/fr/">
 <link rel="alternate" hreflang="nl" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/nl/">
-<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/">
+<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/en/">
 
 <!-- Estas linhas "og:" controlam a PRÉVIA que aparece quando alguém
      compartilha este link no WhatsApp: título, texto e a imagem da capa. -->
@@ -122,13 +123,14 @@ footer a{color:var(--azul-noite)}
   <div class="app">SameSTORY</div>
   <div class="tagline">Samen lezen, ook op afstand.</div>
   <nav class="bandeiras" aria-label="Taal">
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">🇧🇷</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/en/" hreflang="en" lang="en" aria-label="English">🇺🇸</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/es/" hreflang="es" lang="es" aria-label="Español">🇪🇸</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/it/" hreflang="it" lang="it" aria-label="Italiano">🇮🇹</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/de/" hreflang="de" lang="de" aria-label="Deutsch">🇩🇪</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/fr/" hreflang="fr" lang="fr" aria-label="Français">🇫🇷</a>
-    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/nl/" hreflang="nl" lang="nl" aria-label="Nederlands" class="ativa" aria-current="page">🇳🇱</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="Português (Brasil)">🇧🇷</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT" aria-label="Português (Portugal)">🇵🇹</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/en/" hreflang="en" lang="en" data-idioma="en" aria-label="English">🇺🇸</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/es/" hreflang="es" lang="es" data-idioma="es" aria-label="Español">🇪🇸</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/it/" hreflang="it" lang="it" data-idioma="it" aria-label="Italiano">🇮🇹</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/de/" hreflang="de" lang="de" data-idioma="de" aria-label="Deutsch">🇩🇪</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/fr/" hreflang="fr" lang="fr" data-idioma="fr" aria-label="Français">🇫🇷</a>
+    <a href="/e/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/nl/" hreflang="nl" lang="nl" data-idioma="nl" aria-label="Nederlands" class="ativa" aria-current="page">🇳🇱</a>
   </nav>
 </header>
 
@@ -147,5 +149,13 @@ Wat als angst begon, wordt een spel — tot hun nek pijn doet.</p>
 </main>
 
 <footer><a href="/nl/">Ontdek SameSTORY</a> · <a href="/privacybeleid.html">Privacybeleid</a></footer>
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
+});
+</script>
 </body>
 </html>

@@ -30,6 +30,7 @@
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
 <link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/pt-pt/">
 <link rel="alternate" hreflang="en" href="https://samestoryapp.com/en/">
 <link rel="alternate" hreflang="es" href="https://samestoryapp.com/es/">
 <link rel="alternate" hreflang="it" href="https://samestoryapp.com/it/">
@@ -433,13 +434,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 <body>
 
 <nav class="langbar" aria-label="Lingua">
-  <a href="/" hreflang="pt-BR" lang="pt-BR">Português</a>
-  <a href="/en/" hreflang="en" lang="en">English</a>
-  <a href="/es/" hreflang="es" lang="es">Español</a>
-  <a href="/it/" hreflang="it" lang="it" class="atual" aria-current="page">Italiano</a>
-  <a href="/de/" hreflang="de" lang="de">Deutsch</a>
-  <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-  <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+  <a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">Português (Brasil)</a>
+  <a href="/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT">Português (Portugal)</a>
+  <a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a>
+  <a href="/es/" hreflang="es" lang="es" data-idioma="es">Español</a>
+  <a href="/it/" hreflang="it" lang="it" data-idioma="it" class="atual" aria-current="page">Italiano</a>
+  <a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a>
+  <a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a>
+  <a href="/nl/" hreflang="nl" lang="nl" data-idioma="nl">Nederlands</a>
 </nav>
 
 <!-- ===================== HERÓI ===================== -->
@@ -864,13 +866,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div>
         <h4>Lingue</h4>
         <ul>
-          <li><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
-          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
-          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
-          <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
-          <li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt">Português (Brasil)</a></li>
+          <li><a href="/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT">Português (Portugal)</a></li>
+          <li><a href="/en/" hreflang="en" lang="en" data-idioma="en">English</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-idioma="es">Español</a></li>
+          <li><a href="/it/" hreflang="it" lang="it" data-idioma="it">Italiano</a></li>
+          <li><a href="/de/" hreflang="de" lang="de" data-idioma="de">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr" data-idioma="fr">Français</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl" data-idioma="nl">Nederlands</a></li>
         </ul>
       </div>
     </div>
@@ -917,6 +920,14 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     player.focus();
   });
 })();
+</script>
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
+});
 </script>
 </body>
 </html>

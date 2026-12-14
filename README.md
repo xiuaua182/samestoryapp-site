@@ -8,9 +8,16 @@ no repositório do app.
 ## Gerar as páginas
 
 ```bash
-python3 gerar_paginas_estorias.py   # as páginas /e/<id>/ das estórias (7 idiomas)
-python3 gerar_home.py               # a página principal (7 idiomas) e o sitemap.xml
+python3 gerar_paginas_estorias.py   # as páginas /e/<id>/ das estórias (8 idiomas)
+python3 gerar_home.py               # a página principal (8 idiomas) e o sitemap.xml
 ```
+
+Os 8 idiomas: português do Brasil (na raiz, `/`), português de Portugal
+(`/pt-pt/`), inglês, espanhol, italiano, alemão, francês e holandês. Quem
+chega de fora em `samestoryapp.com/` ou `/e/<id>/` vai para o idioma do
+navegador; fora dos 8, para o inglês. A escolha feita na faixa de idiomas
+fica lembrada no navegador (D-SITE-9). As políticas, termos e "Sobre nós"
+continuam em 7 idiomas (Portugal usa as do Brasil).
 
 ## No dia do lançamento (D-SITE-8)
 

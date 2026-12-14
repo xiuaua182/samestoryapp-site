@@ -59,23 +59,23 @@ TRADUCOES = {
         "arquivo": "sobre.html", "lang": "pt-BR", "rotulo": "Português",
         "titulo": "Sobre nós",
         "meta": "A história por trás do SameSTORY: um pai, um filho e as "
-                "estórias que nasceram do dia a dia para manter a conexão "
+                "histórias que nasceram do dia a dia para manter a conexão "
                 "mesmo à distância.",
         "p1": "Eu sou o Gustavo, o braço motor por trás da criação do "
               "SameSTORY e ajudante do meu filho, Luca, que pediu a criação "
               "de vários dos personagens e que me ajuda com ideias de enredo "
               "e até na criação de algumas imagens.",
-        "p2": "Essas estórias nasceram de momentos cotidianos em que um pai "
+        "p2": "Essas histórias nasceram de momentos cotidianos em que um pai "
               "incondicionalmente apaixonado pelo filho tentava convencê-lo a "
               "escovar os dentes, comer, tomar banho, entre outras tarefas "
               "simples que sempre têm a capacidade de se tornarem "
               "extremamente complexas com uma criança pequena.",
         "p3": "Com a possibilidade iminente de voltar a viajar muito a "
-              "trabalho, decidi transformar as ideias e estórias que "
+              "trabalho, decidi transformar as ideias e histórias que "
               "compartilhávamos em algo concreto, que me ajudasse a manter a "
               "conexão com meu filho em um momento tão íntimo e bacana quanto "
               "o da leitura antes de dormir, mesmo à distância.",
-        "p4": "Espero que essas estórias tragam momentos especiais para você "
+        "p4": "Espero que essas histórias tragam momentos especiais para você "
               "e o seu pequeno sonhador ou a sua pequena sonhadora. Foi para "
               "isso que elas foram criadas: a partir do sonho de um pai que "
               "queria fazer o máximo para estar sempre próximo do seu filho.",

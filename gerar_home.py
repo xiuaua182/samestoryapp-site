@@ -3,15 +3,19 @@
 # gerar_home.py — SameSTORY · a página principal nos 7 idiomas (D-SITE-1/2)
 #
 # O QUE ESTE SCRIPT FAZ (em palavras simples):
-#   Monta a página principal do site em 7 idiomas a partir de UM molde só.
+#   Monta a página principal do site em 8 idiomas a partir de UM molde só.
 #   O texto de cada idioma mora no dicionário TEXTOS, mais abaixo; o desenho
 #   da página (HTML e CSS) mora no MOLDE. Mudou um texto? Mude no TEXTOS.
-#   Mudou o desenho? Mude no MOLDE e as 7 páginas mudam juntas.
+#   Mudou o desenho? Mude no MOLDE e as 8 páginas mudam juntas.
 #
 #   Onde cada página vai parar:
-#       português  → index.html          (samestoryapp.com/)
-#       inglês     → en/index.html       (samestoryapp.com/en/)
-#       espanhol   → es/index.html       ... e assim por diante: it, de, fr, nl
+#       português (Brasil)   → index.html        (samestoryapp.com/)
+#       português (Portugal) → pt-pt/index.html  (samestoryapp.com/pt-pt/) — D-SITE-9
+#       inglês               → en/index.html     (samestoryapp.com/en/)
+#       espanhol             → es/index.html     ... e assim por diante: it, de, fr, nl
+#
+#   Quem chega de fora em samestoryapp.com/ é levado para o idioma do
+#   navegador; fora dos 8, para o inglês (D-SITE-9, ver IDIOMA PELO NAVEGADOR).
 #
 #   As estórias (títulos e capas) vêm do catalog.json do app, no idioma de
 #   cada página. As miniaturas das capas ficam em img/capas/<id>.webp.
@@ -37,8 +41,8 @@
 #   · estórias curtas: "a maioria se lê em até 5 minutos" (D-TIER-31). Não
 #     dizer "todas" nem "de 2 a 5 minutos": 4 das 25 passam de 5 minutos;
 #   · leitura em 8 idiomas; menus do app também nos 8 (D-INT, 26/11/2026);
-#   · "estória" no português da página; o <h1> usa "história" porque é o
-#     que as pessoas digitam no Google.
+#   · "história" no português, como no app desde o D-INT-8; a marca
+#     "Na Mesma Estória" é a única "estória" que fica (D-SITE-9).
 # =============================================================================
 
 import html, json, re, urllib.parse
@@ -74,11 +78,19 @@ LINK_PLAY = "https://play.google.com/store/apps/details?id=com.samestoryapp.app"
 LINK_APP_STORE = ""
 APP_PUBLICADO = False
 
-# Ordem dos idiomas na faixa de troca (igual à das políticas).
-ORDEM = ["pt", "en", "es", "it", "de", "fr", "nl"]
-NOME_IDIOMA = {"pt": "Português", "en": "English", "es": "Español", "it": "Italiano",
-               "de": "Deutsch", "fr": "Français", "nl": "Nederlands"}
-CAMINHO = {c: ("/" if c == "pt" else f"/{c}/") for c in ORDEM}   # endereço de cada página
+# Ordem dos idiomas na faixa de troca. O português de Portugal (pt_PT) vem
+# logo depois do do Brasil (D-SITE-9).
+ORDEM = ["pt", "pt_PT", "en", "es", "it", "de", "fr", "nl"]
+# As páginas fixas (políticas, termos, exclusão de conta, crianças, "Sobre
+# nós") existem só nestes 7: a versão de Portugal usa as do Brasil.
+ORDEM_FIXAS = [c for c in ORDEM if c != "pt_PT"]
+NOME_IDIOMA = {"pt": "Português (Brasil)", "pt_PT": "Português (Portugal)", "en": "English",
+               "es": "Español", "it": "Italiano", "de": "Deutsch", "fr": "Français", "nl": "Nederlands"}
+# A pasta de cada idioma no site: o português do Brasil fica na raiz (é o
+# endereço que o app compartilha) e o de Portugal em "pt-pt" (com hífen e
+# minúsculas, como se escreve em endereço de internet).
+PASTA = {c: ("" if c == "pt" else "pt-pt" if c == "pt_PT" else c) for c in ORDEM}
+CAMINHO = {c: (f"/{PASTA[c]}/" if PASTA[c] else "/") for c in ORDEM}   # endereço de cada página
 
 # Arquivos das outras páginas do site, por idioma (já publicados).
 ARQ = {
@@ -97,6 +109,8 @@ ARQ = {
     "nl": dict(priv="privacybeleid.html", termos="gebruiksvoorwaarden.html", excluir="account-verwijderen.html",
                criancas="privacy-kinderen.html", sobre="over-ons.html"),
 }
+# Portugal ainda não tem páginas fixas próprias: o rodapé leva às do Brasil.
+ARQ["pt_PT"] = ARQ["pt"]
 
 # Ordem dos personagens na página: primeiro os que têm estória grátis
 # (Bebê Luca, Veloz e Fernando — D-TIER-30).
@@ -146,19 +160,19 @@ TEXTOS = {
   description='Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_title="SameSTORY — Ler juntos, mesmo distantes",
   og_desc='Você lê em voz alta e seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, de qualquer distância. Voz e vídeo grátis e ilimitados.',
-  og_alt="Um pai lê no celular dele e o filho, na cama, acompanha a mesma estória no dele",
+  og_alt="Um pai lê no celular dele e o filho, na cama, acompanha a mesma história no dele",
   org_desc='Aplicativo de leitura compartilhada entre um adulto e uma criança, lado a lado ou em aparelhos diferentes, em tempo real.',
-  app_desc='O adulto lê a estória em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.',
-  offer_desc="Três estórias são gratuitas, e a chamada de voz e vídeo é grátis e ilimitada. O plano de assinatura Estrela Cadente libera o catálogo completo, com as ilustrações em movimento.",
+  app_desc='O adulto lê a história em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.',
+  offer_desc="Três histórias são gratuitas, e a chamada de voz e vídeo é grátis e ilimitada. O plano de assinatura Estrela Cadente libera o catálogo completo, com as ilustrações em movimento.",
   idiomas_rotulo="Idioma",
   h1='Leia histórias com o seu filho, lado a lado ou mesmo estando longe.',
   chamada='Você lê em voz alta e ele acompanha as ilustrações. Juntinhos, num aparelho só — ou cada um no seu, na mesma página, no mesmo instante, de qualquer distância.',
   btn_avisar="Avise-me quando lançar", btn_como="Ver como funciona",
   # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
   btn_play='Disponível no Google Play', btn_app_store='Baixar na App Store',
-  nota="Android · 3 estórias grátis · estórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta",
-  heroi_alt="Um pai lê uma estória no celular e o filho acompanha as ilustrações no celular dele",
-  vid_sob='Veja como é', vid_h2='A hora da estória, mesmo de longe — em {seg} segundos.',
+  nota="Android · 3 histórias grátis · histórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta",
+  heroi_alt="Um pai lê uma história no celular e o filho acompanha as ilustrações no celular dele",
+  vid_sob='Veja como é', vid_h2='A hora da história, mesmo de longe — em {seg} segundos.',
   vid_play='Assistir ao vídeo', vid_nota='Ao tocar, o vídeo abre pelo YouTube.',
   vid_outro_idioma='',   # aparece só quando o vídeo não é do idioma da página
   como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
@@ -176,23 +190,23 @@ TEXTOS = {
     ('Ninguém grava, nem nós', 'A voz e a imagem vão direto de um aparelho ao outro, criptografadas. Nada fica guardado depois.'),
   ],
   mov_sob="✨ Em movimento", mov_h2="As ilustrações ganham vida — e a voz continua sendo a sua.",
-  mov_p="Nas estórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.",
+  mov_p="Nas histórias marcadas com ✨, a ilustração não fica parada esperando. Ela respira: a câmera se aproxima devagar, a cena se abre. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é você, ao vivo.",
   mov_lista=["O movimento é <strong>sempre mudo</strong>. Nenhuma narração artificial entra na sua leitura.",
              "Você continua no comando: a cena só avança quando você vira a página.",
-             "Se a internet estiver ruim, a estória cai para a versão parada sozinha e a leitura não trava."],
-  mov_nota="O movimento faz parte do plano Estrela Cadente. As 3 estórias gratuitas já vêm com ele.",
+             "Se a internet estiver ruim, a história cai para a versão parada sozinha e a leitura não trava."],
+  mov_nota="O movimento faz parte do plano Estrela Cadente. As 3 histórias gratuitas já vêm com ele.",
   cap_classico="Clássico", cap_mov="Em movimento", selo_mov="✨ Em movimento", selo_gratis="Grátis",
   mov_alt="Capa da Bebê Luca 01, parada e em movimento",
   quem_sob="Para quem é", quem_h2='Feito para quem ama uma criança — pertinho ou longe na hora de dormir.',
   quem=[('Na hora de dormir, juntinhos', 'No mesmo celular, abraçados na cama: a ilustração enche a tela e o texto fica embaixo, para você ler sem soltar o abraço.'),
-        ('Na mesma casa, em quartos diferentes', 'Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma estória, a sua voz chegando pela chamada do app.'),
+        ('Na mesma casa, em quartos diferentes', 'Você no sofá, ele já deitado na cama dele: cada um no seu aparelho, a mesma história, a sua voz chegando pela chamada do app.'),
         ("Quem viaja a trabalho", "Você está em outro estado, num quarto de hotel, e a hora de dormir chegou. A leitura da noite acontece do mesmo jeito."),
         ("Avós que moram longe", "A vó lê, o neto vê as ilustrações e o rosto dela num cantinho da tela. Sem precisar segurar o telefone apontado para o livro."),
         ("Pais e mães separados", "Nas noites em que a criança está na outra casa, a leitura continua sendo um ritual seu — não uma ausência."),
-        ("Família em outro país", "As estórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
-  est_sob="Estórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
-  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Estórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a estória.",
-  parte_de="Parte {p} de {t}", fila_rotulo="Estórias de",
+        ("Família em outro país", "As histórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
+  est_sob="Histórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
+  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Histórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.",
+  parte_de="Parte {p} de {t}", fila_rotulo="Histórias de",
   personagens={
     "bebe_luca": ("Bebê Luca, o Zumbi do Bem", "Um zumbinho não tão doce que só quer fazer o bem, às vezes."),
     "veloz": ("Veloz, a Tartaruga Ligeira", "A tartaruga que descobriu a sua própria velocidade."),
@@ -202,31 +216,124 @@ TEXTOS = {
   },
   faq_sob="Perguntas frequentes", faq_h2="O que as pessoas perguntam antes de baixar.",
   faq=[
-    ("Como o SameSTORY funciona à distância?", "Você abre a estória no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."),
+    ("Como o SameSTORY funciona à distância?", "Você abre a história no seu celular e vira as páginas normalmente enquanto lê em voz alta. O celular da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que vocês estejam em cidades diferentes."),
     ('Dá para ler junto, no mesmo aparelho?', 'Sim. Lado a lado, basta um celular ou tablet: a ilustração ocupa a tela e o texto aparece embaixo, como legenda, para o adulto ler em voz alta. Se a criança quiser acompanhar no aparelho dela, é só vincular, e a leitura passa para os dois sozinha.'),
     ("A voz é gravada ou é uma narração automática?", "Nenhuma das duas. A voz é a sua, ao vivo. O SameSTORY não usa narração artificial e não grava o áudio nem o vídeo da chamada em nenhum momento."),
     ("A criança precisa criar uma conta?", "Não. Só o adulto responsável tem conta. O aparelho da criança é vinculado por um código e não pede nome, e-mail, senha nem qualquer dado pessoal."),
-    ("É gratuito?", "Três estórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura."),
-    ("Quanto tempo leva cada estória?", "Pouco. As estórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem."),
+    ("É gratuito?", "Três histórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, fica no plano de assinatura Estrela Cadente, que o adulto pode cancelar quando quiser pela Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem assinatura."),
+    ("Quanto tempo leva cada história?", "Pouco. As histórias são curtas: a maioria se lê em voz alta em até 5 minutos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem."),
     ('A chamada de voz e vídeo é paga?', 'Não. É grátis e ilimitada para todos, em qualquer plano, inclusive no gratuito. Só o adulto liga a chamada e o vídeo, e nada é gravado.'),
-    ("O que são as estórias em movimento?", "São estórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 estórias gratuitas já vêm com movimento."),
-    ("Em quais idiomas?", "As estórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas."),
+    ("O que são as histórias em movimento?", "São histórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua sendo a sua, ao vivo. Ele faz parte do plano Estrela Cadente, e as 3 histórias gratuitas já vêm com movimento."),
+    ("Em quais idiomas?", "As histórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas."),
     ("Serve para avós, pais separados ou quem viaja a trabalho?", "Sim. O SameSTORY foi feito exatamente para essas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir."),
   ],
   avisar_h2="O app está chegando.", avisar_p="Deixe seu e-mail e avisamos assim que ele entrar no ar. Sem lista de spam, sem propaganda.",
   avisar_btn="Quero ser avisado", avisar_ou="Ou escreva direto para",
   # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
   baixar_h2='Leiam juntos hoje à noite.',
-  baixar_p='O SameSTORY é grátis para baixar. Três estórias e a chamada de voz e vídeo não custam nada.',
+  baixar_p='O SameSTORY é grátis para baixar. Três histórias e a chamada de voz e vídeo não custam nada.',
   baixar_ou='Dúvidas? Escreva para',
   mail_assunto="Quero ser avisado do lançamento", mail_corpo="Oi! Me avisem quando o SameSTORY estiver no ar.",
   rod_frase="Ler juntos, mesmo distantes. Um projeto independente, feito por um pai.",
   rod_app="O app", rod_legal="Legal", rod_idiomas="Idiomas",
   l_voz='Voz e vídeo grátis',
-  l_como="Como funciona", l_mov="Estórias em movimento", l_est="Estórias", l_faq="Perguntas frequentes",
+  l_como="Como funciona", l_mov="Histórias em movimento", l_est="Histórias", l_faq="Perguntas frequentes",
   l_sobre="Sobre nós", l_contato="Contato", l_priv="Privacidade", l_termos="Termos de uso",
   l_excluir="Excluir conta", l_criancas="Crianças e dados",
   creditos="SameSTORY · Na Mesma Estória. Marca com pedido de registro no INPI.",
+  social="SameSTORY no",
+),
+# ------------------------------------------------- PORTUGUÊS DE PORTUGAL (D-SITE-9)
+# Mesmo conteúdo do "pt", com o vocabulário que o app usa em Portugal
+# (app_pt_PT.arb): ecrã, telemóvel, partilhar, "a app", subscrição, câmara,
+# tratamento por "o seu"/"si". Nomes dos personagens = title_pt_PT do catálogo.
+"pt_PT": dict(
+  html_lang="pt-PT", og_locale="pt_PT",
+  title='SameSTORY — Leia histórias com o seu filho, lado a lado ou à distância',
+  description='Lê em voz alta e o seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, a qualquer distância. Voz e vídeo grátis e ilimitados.',
+  og_title="SameSTORY — Ler juntos, mesmo à distância",
+  og_desc='Lê em voz alta e o seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, a qualquer distância. Voz e vídeo grátis e ilimitados.',
+  og_alt="Um pai lê no telemóvel dele e o filho, na cama, acompanha a mesma história no seu",
+  org_desc='Aplicação de leitura partilhada entre um adulto e uma criança, lado a lado ou em aparelhos diferentes, em tempo real.',
+  app_desc='O adulto lê a história em voz alta e a criança acompanha as ilustrações: lado a lado no mesmo aparelho, ou sincronizadas no aparelho dela, em tempo real, a qualquer distância.',
+  offer_desc="Três histórias são gratuitas, e a chamada de voz e vídeo é grátis e ilimitada. O plano de subscrição Estrela Cadente desbloqueia o catálogo completo, com as ilustrações em movimento.",
+  idiomas_rotulo="Idioma",
+  h1='Leia histórias com o seu filho, lado a lado ou mesmo estando longe.',
+  chamada='Lê em voz alta e ele acompanha as ilustrações. Juntinhos, num aparelho só — ou cada um no seu, na mesma página, no mesmo instante, a qualquer distância.',
+  btn_avisar="Avise-me quando for lançada", btn_como="Ver como funciona",
+  # Botões das lojas (D-SITE-8): o texto oficial dos selos. Só aparecem com APP_PUBLICADO = True.
+  btn_play='Disponível no Google Play', btn_app_store='Descarregar na App Store',
+  nota="Android · 3 histórias grátis · histórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta",
+  heroi_alt="Um pai lê uma história no telemóvel e o filho acompanha as ilustrações no telemóvel dele",
+  vid_sob='Veja como é', vid_h2='A hora da história, mesmo à distância — em {seg} segundos.',
+  vid_play='Ver o vídeo', vid_nota='Ao tocar, o vídeo abre no YouTube.',
+  vid_outro_idioma='Por agora, o vídeo está em português do Brasil.',   # o vídeo de Portugal ainda não existe
+  como_sob="Como funciona", como_h2='Duas formas de ler juntos.',
+  formas=[
+    ('📱 Um aparelho', 'Lado a lado', 'No mesmo telemóvel ou tablet, bem pertinho: a ilustração ocupa o ecrã e o texto aparece em baixo, como uma legenda, para ler em voz alta. Não é preciso ligar nada — é abrir e ler.', 'Pai e filho abraçados, a ler no mesmo telemóvel'),
+    ('📱📱 Dois aparelhos', 'À distância', 'Um código de 6 caracteres ou um QR liga o telemóvel ou tablet da criança à sua conta, uma única vez. Cada página que vira aparece logo do outro lado, com a sua voz ao vivo, e o seu rosto se quiser, pela chamada grátis da app — ou pelo telefone.', 'Pai e filho, cada um com um telemóvel, ligados'),
+  ],
+  como_nota='Começaram lado a lado e a criança pegou no tablet dela? A leitura passa sozinha para os dois aparelhos, na mesma página.',
+  # Voz e vídeo grátis e ilimitados (D-SITE-7)
+  voz_sob='Chamada de voz e vídeo', voz_h2='Leia a olhar nos olhos dele. De graça e sem limite.',
+  voz_p='Durante a leitura, liga a chamada de voz com um toque, e o vídeo com outro: ele ouve a sua voz e vê o seu rosto num cantinho do ecrã, enquanto as ilustrações seguem a página que vira.',
+  voz_itens=[
+    ('Grátis e ilimitada', 'Voz e vídeo sem limite de minutos, em qualquer plano, incluindo o gratuito. Ligue sempre que quiser, enquanto usam a app.'),
+    ('Só o adulto liga e desliga', 'A criança não tem botão de câmara e vê-se sempre num cantinho do ecrã quando a câmara está ligada.'),
+    ('Ninguém grava, nem nós', 'A voz e a imagem vão diretamente de um aparelho para o outro, encriptadas. Nada fica guardado depois.'),
+  ],
+  mov_sob="✨ Em movimento", mov_h2="As ilustrações ganham vida — e a voz continua a ser a sua.",
+  mov_p="Nas histórias marcadas com ✨, a ilustração não fica parada à espera. Ela respira: a câmara aproxima-se devagar, a cena abre-se. A criança acompanha do outro lado como se fosse um pequeno filme — só que quem conta é o adulto, ao vivo.",
+  mov_lista=["O movimento é <strong>sempre mudo</strong>. Nenhuma narração artificial entra na sua leitura.",
+             "Continua a ser o adulto a comandar: a cena só avança quando vira a página.",
+             "Se a internet estiver fraca, a história passa sozinha para a versão parada e a leitura não encrava."],
+  mov_nota="O movimento faz parte do plano Estrela Cadente. As 3 histórias gratuitas já o incluem.",
+  cap_classico="Clássico", cap_mov="Em movimento", selo_mov="✨ Em movimento", selo_gratis="Grátis",
+  mov_alt="Capa do Bebé Luca 01, parada e em movimento",
+  quem_sob="Para quem é", quem_h2='Feito para quem ama uma criança — pertinho ou longe na hora de dormir.',
+  quem=[('Na hora de dormir, juntinhos', 'No mesmo telemóvel, abraçados na cama: a ilustração enche o ecrã e o texto fica em baixo, para ler sem largar o abraço.'),
+        ('Na mesma casa, em quartos diferentes', 'O adulto no sofá, a criança já deitada na cama dela: cada um no seu aparelho, a mesma história, a sua voz a chegar pela chamada da app.'),
+        ("Quem viaja em trabalho", "Está noutra cidade, num quarto de hotel, e chegou a hora de dormir. A leitura da noite acontece na mesma."),
+        ("Avós que vivem longe", "A avó lê, o neto vê as ilustrações e o rosto dela num cantinho do ecrã. Sem ter de segurar o telefone apontado para o livro."),
+        ("Pais e mães separados", "Nas noites em que a criança está na outra casa, a leitura continua a ser um ritual seu — não uma ausência."),
+        ("Família noutro país", "As histórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
+  est_sob="Histórias", est_h2="Personagens originais, escritas e ilustradas para esta app.",
+  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Histórias curtas: a maioria lê-se em 5 minutos ou menos. Toque numa capa para ver a história.",
+  parte_de="Parte {p} de {t}", fila_rotulo="Histórias de",
+  personagens={
+    "bebe_luca": ("Bebé Luca, o Zombie Bonzinho", "Um zombiezinho não tão doce que só quer fazer o bem, às vezes."),
+    "veloz": ("Veloz, a Tartaruga Despachada", "A tartaruga que descobriu a sua própria velocidade."),
+    "fernando_o_lobisomem_vegano": ("Fernando, o Lobisomem Vegano", "Um lobisomem apaixonado por beterrabas e pelo ambiente."),
+    "dudu": ("Dudu, o Menino do Contra", "O menino que diz não a tudo… até descobrir o sim."),
+    "homem_catenga": ("O Homem Lagartixa", "O herói do sertão de Alagoas, no Brasil."),
+  },
+  faq_sob="Perguntas frequentes", faq_h2="O que as pessoas perguntam antes de descarregar.",
+  faq=[
+    ("Como funciona o SameSTORY à distância?", "Abre a história no seu telemóvel e vira as páginas normalmente enquanto lê em voz alta. O telemóvel da criança acompanha e mostra a ilustração da mesma página, no mesmo instante, mesmo que estejam em cidades diferentes."),
+    ('Dá para ler juntos, no mesmo aparelho?', 'Sim. Lado a lado, basta um telemóvel ou tablet: a ilustração ocupa o ecrã e o texto aparece em baixo, como uma legenda, para o adulto ler em voz alta. Se a criança quiser acompanhar no aparelho dela, basta ligá-lo, e a leitura passa sozinha para os dois.'),
+    ("A voz é gravada ou é uma narração automática?", "Nem uma coisa nem outra. A voz é a sua, ao vivo. O SameSTORY não usa narração artificial e nunca grava o áudio nem o vídeo da chamada."),
+    ("A criança precisa de criar uma conta?", "Não. Só o adulto responsável tem conta. O aparelho da criança é ligado por um código e não pede nome, e-mail, palavra-passe nem qualquer dado pessoal."),
+    ("É gratuito?", "Três histórias são gratuitas, completas, sem prazo e também em movimento. O catálogo completo, com as ilustrações em movimento, está no plano de subscrição Estrela Cadente, que o adulto pode cancelar quando quiser no Google Play. A chamada de voz e vídeo é grátis e ilimitada para todos, com ou sem subscrição."),
+    ("Quanto tempo demora cada história?", "Pouco. As histórias são curtas: a maioria lê-se em voz alta em 5 minutos ou menos. Cabem na hora de dormir de um dia corrido, numa pausa do trabalho ou numa viagem."),
+    ('A chamada de voz e vídeo é paga?', 'Não. É grátis e ilimitada para todos, em qualquer plano, incluindo o gratuito. Só o adulto liga a chamada e o vídeo, e nada é gravado.'),
+    ("O que são as histórias em movimento?", "São histórias em que as ilustrações se movem suavemente no aparelho da criança, em vez de ficarem paradas. O movimento é sempre mudo: a única voz da leitura continua a ser a sua, ao vivo. Faz parte do plano Estrela Cadente, e as 3 histórias gratuitas já incluem movimento."),
+    ("Em que idiomas?", "As histórias podem ser lidas em 8 idiomas: português de Portugal, português do Brasil, inglês, espanhol, italiano, alemão, francês e neerlandês. Os menus da app também estão nestes 8 idiomas."),
+    ("Serve para avós, pais separados ou quem viaja em trabalho?", "Sim. O SameSTORY foi feito exatamente para estas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir."),
+  ],
+  avisar_h2="A app está a chegar.", avisar_p="Deixe o seu e-mail e avisamos assim que estiver disponível. Sem listas de spam, sem publicidade.",
+  avisar_btn="Quero ser avisado", avisar_ou="Ou escreva diretamente para",
+  # A faixa do fim da página depois do lançamento (D-SITE-8), no lugar do "Avise-me":
+  baixar_h2='Leiam juntos esta noite.',
+  baixar_p='O SameSTORY é grátis para descarregar. Três histórias e a chamada de voz e vídeo não custam nada.',
+  baixar_ou='Dúvidas? Escreva para',
+  mail_assunto="Quero ser avisado do lançamento", mail_corpo="Olá! Avisem-me quando o SameSTORY estiver disponível.",
+  rod_frase="Ler juntos, mesmo à distância. Um projeto independente, feito por um pai.",
+  rod_app="A app", rod_legal="Legal", rod_idiomas="Idiomas",
+  l_voz='Voz e vídeo grátis',
+  l_como="Como funciona", l_mov="Histórias em movimento", l_est="Histórias", l_faq="Perguntas frequentes",
+  l_sobre="Sobre nós", l_contato="Contacto", l_priv="Privacidade", l_termos="Termos de utilização",
+  l_excluir="Eliminar conta", l_criancas="Crianças e dados",
+  creditos="SameSTORY · Na Mesma Estória. Marca com pedido de registo no INPI do Brasil.",
   social="SameSTORY no",
 ),
 # ------------------------------------------------------------------- ENGLISH
@@ -811,7 +918,7 @@ def fileiras_de_estorias(cod, T, catalogo):
                 selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
             # A capa leva à estória no MESMO idioma da página (D-SITE-5):
             # /e/<id>/ em português, /e/<id>/en/ em inglês, e assim por diante.
-            destino = f'/e/{s["id"]}/' + ("" if cod == "pt" else f"{cod}/")
+            destino = f'/e/{s["id"]}/' + (f"{PASTA[cod]}/" if PASTA[cod] else "")
             cartoes.append(f'''        <a class="capa-card" href="{destino}">
           <span class="capa-img"><img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">{('<span class="selos">' + selos + '</span>') if selos else ''}</span>
           <strong>{e(titulo)}</strong>{('<small>' + parte + '</small>') if parte else ''}
@@ -831,11 +938,12 @@ def fileiras_de_estorias(cod, T, catalogo):
     return "\n".join(blocos)
 
 def faixa_idiomas(cod):
-    """A mesma faixa de troca de idioma das políticas, com as 7 páginas."""
+    """A mesma faixa de troca de idioma das políticas, com as 8 páginas.
+    O data-idioma é a marca que o script usa para LEMBRAR a escolha (D-SITE-9)."""
     links = []
     for c in ORDEM:
         atual = ' class="atual" aria-current="page"' if c == cod else ''
-        links.append(f'<a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}"{atual}>{NOME_IDIOMA[c]}</a>')
+        links.append(f'<a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}" data-idioma="{c}"{atual}>{NOME_IDIOMA[c]}</a>')
     return "\n  ".join(links)
 
 def json_ld(cod, T, V):
@@ -874,9 +982,9 @@ def json_ld(cod, T, V):
 # BOTÕES DAS LOJAS (D-SITE-8) — só aparecem com APP_PUBLICADO = True
 # =============================================================================
 def idioma_na_play(cod):
-    """O código de idioma que a Play entende no &hl= ("pt_BR", "en", "de"...).
+    """O código de idioma que a Play entende no &hl= ("pt_BR", "pt_PT", "en"...).
     Faz a página da loja abrir no mesmo idioma da página do site."""
-    return "pt_BR" if cod == "pt" else cod
+    return "pt_BR" if cod == "pt" else cod          # "pt_PT" já é o código da Play
 
 
 def link_play(cod):
@@ -930,6 +1038,66 @@ SCRIPT_LOJA = """
 </script>"""
 
 # =============================================================================
+# IDIOMA PELO NAVEGADOR (D-SITE-9)
+#
+# Em palavras simples: o site tem duas "portas de entrada", os endereços que
+# o app, o QR e os links compartilhados usam: samestoryapp.com/ e
+# samestoryapp.com/e/<id>/. Quem chega numa delas VINDO DE FORA do site é
+# levado para a versão no idioma do navegador. Se o navegador não estiver
+# em nenhum dos 8 idiomas, vai para o INGLÊS (o padrão).
+#   · Se a pessoa já escolheu um idioma na faixa (ou numa bandeira), essa
+#     escolha vence: fica guardada no navegador dela (só o código, ex. "fr").
+#   · Português: só "pt-PT" vai para Portugal; qualquer outro português
+#     fica no do Brasil (a mesma regra do app, IdiomasLeitura).
+#   · Robôs de busca e quem já está navegando no site não são desviados.
+#   · O endereço leva junto o que vem depois do "?" (ex.: a origem da
+#     visita da memória compartilhada, D-SITE-8) e do "#".
+# Este texto é usado também pelo gerar_paginas_estorias.py (ele importa).
+# =============================================================================
+CHAVE_IDIOMA = "ss_idioma"     # o nome da gaveta do navegador onde a escolha fica
+
+def script_porta_de_entrada(versoes, aqui):
+    """O script que vai no <head> das portas de entrada.
+    versoes: {código do idioma: endereço da versão}, com os 8 idiomas.
+    aqui:    o código do idioma desta página (ex.: "pt")."""
+    return """<script>
+// Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
+(function () {
+  var versoes = %s, aqui = "%s", padrao = "en";
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
+  if (robo || veioDoSite) return;
+  // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.
+  var escolha = null;
+  try { escolha = localStorage.getItem("%s"); } catch (erro) {}
+  // 2) Senão, o primeiro idioma do navegador que o site tem; senão, inglês.
+  if (!versoes[escolha]) {
+    escolha = padrao;
+    var lista = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < lista.length; i++) {
+      var partes = String(lista[i]).toLowerCase().replace("_", "-").split("-");   // "pt-PT" vira ["pt","pt"]
+      var cod = partes[0] === "pt" ? (partes[partes.length - 1] === "pt" && partes.length > 1 ? "pt_PT" : "pt") : partes[0];
+      if (versoes[cod]) { escolha = cod; break; }
+    }
+  }
+  if (escolha !== aqui) location.replace(versoes[escolha] + location.search + location.hash);
+})();
+</script>""" % (json.dumps(versoes), aqui, CHAVE_IDIOMA)
+
+# Em toda página com faixa de idiomas: quando a pessoa toca num idioma
+# (link com data-idioma), a escolha fica guardada para as próximas visitas.
+# Fica fora do MOLDE de propósito (as chaves { } do JavaScript).
+SCRIPT_LEMBRAR_IDIOMA = """
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('%s', link.getAttribute('data-idioma')); } catch (erro) {}
+});
+</script>""" % CHAVE_IDIOMA
+
+# =============================================================================
 # O MOLDE — o desenho da página. Lacunas no formato {nome} são preenchidas
 # pelo script. Chaves de CSS aparecem dobradas ({{ }}) porque o Python usa
 # a chave simples para as lacunas.
@@ -966,7 +1134,7 @@ MOLDE = """<!DOCTYPE html>
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
 {hreflang}
-<meta name="theme-color" content="#1A7A5E">
+{script_idioma}<meta name="theme-color" content="#1A7A5E">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -1447,7 +1615,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     player.focus();
   }});
 }})();
-</script>{script_loja}
+</script>{script_lembrar}{script_loja}
 </body>
 </html>
 """
@@ -1481,7 +1649,7 @@ def montar(cod, catalogo):
         <p>{e(a)}</p>
       </details>''' for i, (q, a) in enumerate(T["faq"]))
     mailto = "mailto:%s?subject=%s&body=%s" % (EMAIL, urllib.parse.quote(T["mail_assunto"]), urllib.parse.quote(T["mail_corpo"]))
-    rod_idiomas_lista = "\n".join(f'          <li><a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}">{NOME_IDIOMA[c]}</a></li>' for c in ORDEM)
+    rod_idiomas_lista = "\n".join(f'          <li><a href="{CAMINHO[c]}" hreflang="{TEXTOS[c]["html_lang"]}" lang="{TEXTOS[c]["html_lang"]}" data-idioma="{c}">{NOME_IDIOMA[c]}</a></li>' for c in ORDEM)
 
     campos = {k: v for k, v in T.items() if isinstance(v, str)}
     # textos que entram em atributos HTML precisam de escape
@@ -1507,6 +1675,10 @@ def montar(cod, catalogo):
         turma="\n".join(f'      <img src="/img/personagens/{pid}.webp" alt="" width="240" height="240" loading="lazy">' for pid in PERSONAGENS), rod_idiomas_lista=rod_idiomas_lista,
         a_priv=A["priv"], a_termos=A["termos"], a_excluir=A["excluir"],
         a_criancas=A["criancas"], a_sobre=A["sobre"],
+        # Idioma pelo navegador (D-SITE-9): só a página da raiz (a porta de
+        # entrada) leva a pessoa para o idioma dela; todas lembram a escolha.
+        script_idioma=(script_porta_de_entrada(CAMINHO, cod) + "\n") if CAMINHO[cod] == "/" else "",
+        script_lembrar=SCRIPT_LEMBRAR_IDIOMA,
     )
     # O topo e o fim da página dependem da chave APP_PUBLICADO (D-SITE-8).
     if APP_PUBLICADO:
@@ -1542,10 +1714,11 @@ def carimbar_paginas_fixas():
     nunca duplica nada. Rodou o gerar_sobre_nos.py? Rode este depois."""
     marca = re.compile(r"\n?<!-- seo:inicio.*?<!-- seo:fim -->\n?", re.S)
     trocadas = 0
+    # Só os 7 idiomas que têm página fixa própria (Portugal usa as do Brasil).
     for tipo in ARQ["pt"]:                      # priv, termos, excluir, criancas, sobre
-        irmas = "\n".join(f'<link rel="alternate" hreflang="{TEXTOS[c]["html_lang"]}" href="{DOMINIO}/{ARQ[c][tipo]}">' for c in ORDEM)
+        irmas = "\n".join(f'<link rel="alternate" hreflang="{TEXTOS[c]["html_lang"]}" href="{DOMINIO}/{ARQ[c][tipo]}">' for c in ORDEM_FIXAS)
         irmas += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}/{ARQ["en"][tipo]}">'
-        for c in ORDEM:
+        for c in ORDEM_FIXAS:
             arquivo = SITE / ARQ[c][tipo]
             antes = arquivo.read_text(encoding="utf-8")
             if antes.count("</head>") != 1:
@@ -1579,15 +1752,15 @@ def data_da_ultima_mudanca(arquivo):
 
 
 def gravar_sitemap(catalogo):
-    """Mapa do site para o Google (o robots.txt aponta para ele): as 7 páginas
-    principais, as 7 versões de cada estória (D-SITE-5) e as páginas fixas
+    """Mapa do site para o Google (o robots.txt aponta para ele): as 8 páginas
+    principais, as 8 versões de cada estória (D-SITE-5/9) e as páginas fixas
     dos 7 idiomas, cada uma com a data da última mudança de verdade."""
     paginas = [(DOMINIO + CAMINHO[c], SITE / CAMINHO[c].lstrip("/") / "index.html") for c in ORDEM]
     for s in catalogo:
         for c in ORDEM:
-            sub = "" if c == "pt" else f"{c}/"
+            sub = f"{PASTA[c]}/" if PASTA[c] else ""
             paginas.append((f"{DOMINIO}/e/{s['id']}/{sub}", SITE / "e" / s["id"] / sub / "index.html"))
-    for c in ORDEM:
+    for c in ORDEM_FIXAS:
         paginas += [(f"{DOMINIO}/{arq}", SITE / arq) for arq in ARQ[c].values()]
     faltam = [str(a.relative_to(SITE)) for _u, a in paginas if not a.exists()]
     if faltam:
@@ -1609,13 +1782,13 @@ def main():
     if faltando:
         print("⚠️  Falta a miniatura da capa (img/capas/) de:", ", ".join(faltando))
     for cod in ORDEM:
-        destino = SITE / "index.html" if cod == "pt" else SITE / cod / "index.html"
+        destino = SITE / PASTA[cod] / "index.html" if PASTA[cod] else SITE / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(montar(cod, catalogo), encoding="utf-8")
         print(f"  ✅ {CAMINHO[cod]:5} → {destino.relative_to(SITE)}")
     carimbar_paginas_fixas()      # antes do sitemap: o sitemap olha se o arquivo mudou
     gravar_sitemap(catalogo)
-    print(f"\nPronto: 7 páginas, {len(catalogo)} estórias em cada.")
+    print(f"\nPronto: {len(ORDEM)} páginas, {len(catalogo)} estórias em cada.")
 
 
 if __name__ == "__main__":
