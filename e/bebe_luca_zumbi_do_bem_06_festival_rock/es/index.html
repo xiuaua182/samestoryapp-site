@@ -138,8 +138,9 @@ footer a{color:var(--azul-noite)}
 <main class="cartao">
   <img class="capa" src="/e/bebe_luca_zumbi_do_bem_06_festival_rock/cover.webp" alt="Bebé Luca en el festival de rock" width="1024" height="1024">
   <div class="conteudo">
-
+    <div class="selos"><span class="selo" style="background:#0D1B2A" data-ate="2027-02-01T10:00:00Z">Muy pronto</span></div>
     <h1>Bebé Luca en el festival de rock</h1>
+    <p style="margin-top:8px;font-weight:800;font-size:.95rem;color:#1A7A5E" data-ate="2027-02-01T10:00:00Z">Llega a la app el 1 de febrero de 2027.</p>
     <p class="descricao">El padre no entiende nada de heavy metal y llegó con la ropa de la barbacoa del domingo.
 Bebé Luca vino vestido para la ocasión y con la ruta del día entera memorizada.
 Noria, montaña rusa y una tirolina que decide romperse justo en el peor momento.</p>
@@ -156,6 +157,17 @@ document.addEventListener('click', function (ev) {
   if (!link) return;
   try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
 });
+</script>
+<script>
+// Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.
+(function () {
+  var agora = Date.now();
+  var itens = document.querySelectorAll('[data-ate]');
+  for (var i = 0; i < itens.length; i++) {
+    var ate = Date.parse(itens[i].getAttribute('data-ate'));
+    if (!isNaN(ate) && agora >= ate) itens[i].parentNode.removeChild(itens[i]);
+  }
+})();
 </script>
 </body>
 </html>

@@ -138,8 +138,9 @@ footer a{color:var(--azul-noite)}
 <main class="cartao">
   <img class="capa" src="/e/fernando_o_lobisomem_vegano_05_e_o_resgate/cover.webp" alt="Fernando et le sauvetage" width="1024" height="1024">
   <div class="conteudo">
-
+    <div class="selos"><span class="selo" style="background:#0D1B2A" data-ate="2027-01-01T10:00:00Z">Bientôt</span></div>
     <h1>Fernando et le sauvetage</h1>
+    <p style="margin-top:8px;font-weight:800;font-size:.95rem;color:#1A7A5E" data-ate="2027-01-01T10:00:00Z">Disponible dans l&#x27;app le 1er janvier 2027.</p>
     <p class="descricao">Fernando emmène sa bande à un coin de rue bizarre, avec un carton plein de pancartes.
 Le plan semble fou, jusqu&#x27;à ce qu&#x27;une voiture ralentisse…
 Une histoire d&#x27;abandon, de courage et d&#x27;espoir.</p>
@@ -156,6 +157,17 @@ document.addEventListener('click', function (ev) {
   if (!link) return;
   try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
 });
+</script>
+<script>
+// Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.
+(function () {
+  var agora = Date.now();
+  var itens = document.querySelectorAll('[data-ate]');
+  for (var i = 0; i < itens.length; i++) {
+    var ate = Date.parse(itens[i].getAttribute('data-ate'));
+    if (!isNaN(ate) && agora >= ate) itens[i].parentNode.removeChild(itens[i]);
+  }
+})();
 </script>
 </body>
 </html>

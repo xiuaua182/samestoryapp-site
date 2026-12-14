@@ -352,6 +352,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 .selo { font-size:11px; font-weight:800; letter-spacing:.02em; color:#fff; padding:3px 8px; border-radius:999px; white-space:nowrap; }
 .selo-gratis { background:var(--verde-pai); }
 .selo-mov { background:var(--azul-filho); }
+.selo-embreve { background:var(--azul-noite); }   /* D-SITE-10: "Em breve · 1 jan." */
 
 /* ---------- Estórias: uma fileira por personagem ---------- */
 .serie { margin-top:38px; }
@@ -620,7 +621,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <strong>Bébé Luca à la maison de campagne</strong>
         </a>
         <a class="capa-card" href="/e/bebe_luca_zumbi_do_bem_06_festival_rock/fr/">
-          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_06_festival_rock.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="capa-img"><img src="/img/capas/bebe_luca_zumbi_do_bem_06_festival_rock.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-embreve" data-ate="2027-02-01T10:00:00Z">Bientôt · 1er févr.</span></span></span>
           <strong>Bébé Luca au festival de rock</strong>
         </a>
       </div>
@@ -682,7 +683,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <strong>Fernando et le défi</strong>
         </a>
         <a class="capa-card" href="/e/fernando_o_lobisomem_vegano_05_e_o_resgate/fr/">
-          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_05_e_o_resgate.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="capa-img"><img src="/img/capas/fernando_o_lobisomem_vegano_05_e_o_resgate.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-embreve" data-ate="2027-01-01T10:00:00Z">Bientôt · 1er janv.</span></span></span>
           <strong>Fernando et le sauvetage</strong>
         </a>
       </div>
@@ -717,7 +718,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <strong>Dudu et la journée de pluie</strong>
         </a>
         <a class="capa-card" href="/e/dudu_06_vai_ao_medico/fr/">
-          <span class="capa-img"><img src="/img/capas/dudu_06_vai_ao_medico.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>
+          <span class="capa-img"><img src="/img/capas/dudu_06_vai_ao_medico.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="selos"><span class="selo selo-embreve" data-ate="2027-03-01T10:00:00Z">Bientôt · 1er mars</span></span></span>
           <strong>Dudu va chez le médecin</strong>
         </a>
       </div>
@@ -928,6 +929,17 @@ document.addEventListener('click', function (ev) {
   if (!link) return;
   try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
 });
+</script>
+<script>
+// Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.
+(function () {
+  var agora = Date.now();
+  var itens = document.querySelectorAll('[data-ate]');
+  for (var i = 0; i < itens.length; i++) {
+    var ate = Date.parse(itens[i].getAttribute('data-ate'));
+    if (!isNaN(ate) && agora >= ate) itens[i].parentNode.removeChild(itens[i]);
+  }
+})();
 </script>
 </body>
 </html>

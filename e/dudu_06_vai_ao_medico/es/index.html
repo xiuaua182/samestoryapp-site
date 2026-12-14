@@ -138,8 +138,9 @@ footer a{color:var(--azul-noite)}
 <main class="cartao">
   <img class="capa" src="/e/dudu_06_vai_ao_medico/cover.webp" alt="Dudú va al médico" width="1024" height="1024">
   <div class="conteudo">
-
+    <div class="selos"><span class="selo" style="background:#0D1B2A" data-ate="2027-03-01T10:00:00Z">Muy pronto</span></div>
     <h1>Dudú va al médico</h1>
+    <p style="margin-top:8px;font-weight:800;font-size:.95rem;color:#1A7A5E" data-ate="2027-03-01T10:00:00Z">Llega a la app el 1 de marzo de 2027.</p>
     <p class="descricao">Hoy toca consulta, y Dudú ya se imagina agujas enormes.
 En el autobús, trama planes de fuga: de limpiabotas a influencer.
 ¿De verdad el doctor Rogelio da tanto miedo?</p>
@@ -156,6 +157,17 @@ document.addEventListener('click', function (ev) {
   if (!link) return;
   try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
 });
+</script>
+<script>
+// Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.
+(function () {
+  var agora = Date.now();
+  var itens = document.querySelectorAll('[data-ate]');
+  for (var i = 0; i < itens.length; i++) {
+    var ate = Date.parse(itens[i].getAttribute('data-ate'));
+    if (!isNaN(ate) && agora >= ate) itens[i].parentNode.removeChild(itens[i]);
+  }
+})();
 </script>
 </body>
 </html>

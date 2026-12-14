@@ -78,6 +78,125 @@ LINK_PLAY = "https://play.google.com/store/apps/details?id=com.samestoryapp.app"
 LINK_APP_STORE = ""
 APP_PUBLICADO = False
 
+# =============================================================================
+# EM BREVE — as estórias agendadas (D-SITE-10)
+#
+# Uma linha por estória que está "em breve" no app: o id e a data e hora
+# de BRASÍLIA, EXATAMENTE as mesmas do comando
+#   python3 scripts/publicar_estoria.py <id> --agendar "AAAA-MM-DD HH:MM"
+# (confira com o situacao_estorias.py, no projeto do app).
+#
+# O que acontece no site: a capa ganha o selo "Em breve · 1 jan." e a página
+# da estória ganha a frase "Chega ao app em 1 de janeiro de 2027". No dia e
+# hora marcados, um script da página apaga os dois sozinho.
+#
+# DEPOIS DE CADA LIBERAÇÃO: apague a linha da estória daqui, rode o
+# gerar_paginas_estorias.py e o gerar_home.py e publique (assim o HTML
+# fica certo também para quem abre a página sem JavaScript).
+# =============================================================================
+EM_BREVE = {
+    "fernando_o_lobisomem_vegano_05_e_o_resgate": "2027-01-01 07:00",
+    "bebe_luca_zumbi_do_bem_06_festival_rock":    "2027-02-01 07:00",
+    "dudu_06_vai_ao_medico":                      "2027-03-01 07:00",
+}
+
+# Os textos do "em breve" em cada idioma. {data} é preenchido pela função
+# data_no_idioma(), mais abaixo, no formato de cada língua.
+TEXTOS_EM_BREVE = {
+    "pt":    dict(selo="Em breve",      linha="Chega ao app em {data}."),
+    "pt_PT": dict(selo="Em breve",      linha="Chega à app a {data}."),
+    "en":    dict(selo="Coming soon",   linha="Arrives in the app on {data}."),
+    "es":    dict(selo="Muy pronto",    linha="Llega a la app el {data}."),
+    "it":    dict(selo="In arrivo",     linha="Arriva nell'app il {data}."),
+    "de":    dict(selo="Demnächst",     linha="Ab {data} in der App."),
+    "fr":    dict(selo="Bientôt",       linha="Disponible dans l'app le {data}."),
+    "nl":    dict(selo="Binnenkort",    linha="Vanaf {data} in de app."),
+}
+
+# Nomes dos meses: (curto, longo), de janeiro a dezembro, em cada idioma.
+MESES = {
+    "pt": [("jan.", "janeiro"), ("fev.", "fevereiro"), ("mar.", "março"), ("abr.", "abril"),
+           ("mai.", "maio"), ("jun.", "junho"), ("jul.", "julho"), ("ago.", "agosto"),
+           ("set.", "setembro"), ("out.", "outubro"), ("nov.", "novembro"), ("dez.", "dezembro")],
+    "en": [("Jan", "January"), ("Feb", "February"), ("Mar", "March"), ("Apr", "April"),
+           ("May", "May"), ("Jun", "June"), ("Jul", "July"), ("Aug", "August"),
+           ("Sep", "September"), ("Oct", "October"), ("Nov", "November"), ("Dec", "December")],
+    "es": [("ene.", "enero"), ("feb.", "febrero"), ("mar.", "marzo"), ("abr.", "abril"),
+           ("may.", "mayo"), ("jun.", "junio"), ("jul.", "julio"), ("ago.", "agosto"),
+           ("sept.", "septiembre"), ("oct.", "octubre"), ("nov.", "noviembre"), ("dic.", "diciembre")],
+    "it": [("gen.", "gennaio"), ("feb.", "febbraio"), ("mar.", "marzo"), ("apr.", "aprile"),
+           ("mag.", "maggio"), ("giu.", "giugno"), ("lug.", "luglio"), ("ago.", "agosto"),
+           ("set.", "settembre"), ("ott.", "ottobre"), ("nov.", "novembre"), ("dic.", "dicembre")],
+    "de": [("Jan.", "Januar"), ("Feb.", "Februar"), ("März", "März"), ("Apr.", "April"),
+           ("Mai", "Mai"), ("Juni", "Juni"), ("Juli", "Juli"), ("Aug.", "August"),
+           ("Sept.", "September"), ("Okt.", "Oktober"), ("Nov.", "November"), ("Dez.", "Dezember")],
+    "fr": [("janv.", "janvier"), ("févr.", "février"), ("mars", "mars"), ("avr.", "avril"),
+           ("mai", "mai"), ("juin", "juin"), ("juil.", "juillet"), ("août", "août"),
+           ("sept.", "septembre"), ("oct.", "octobre"), ("nov.", "novembre"), ("déc.", "décembre")],
+    "nl": [("jan.", "januari"), ("feb.", "februari"), ("mrt.", "maart"), ("apr.", "april"),
+           ("mei", "mei"), ("jun.", "juni"), ("jul.", "juli"), ("aug.", "augustus"),
+           ("sep.", "september"), ("okt.", "oktober"), ("nov.", "november"), ("dec.", "december")],
+}
+MESES["pt_PT"] = MESES["pt"]
+
+
+def _data_de_brasilia(texto):
+    """Transforma "2027-01-01 07:00" (hora de Brasília) numa data de verdade."""
+    import datetime
+    brasilia = datetime.timezone(datetime.timedelta(hours=-3))   # Brasília não tem horário de verão
+    return datetime.datetime.strptime(texto, "%Y-%m-%d %H:%M").replace(tzinfo=brasilia)
+
+
+def data_no_idioma(id_estoria, cod, longa=False):
+    """A data de liberação escrita no jeito de cada idioma.
+    Curta (selo da capa): "1 jan." · "Jan 1" · "1. Jan." · "1er janv."
+    Longa (página da estória): "1 de janeiro de 2027" · "January 1, 2027"..."""
+    d = _data_de_brasilia(EM_BREVE[id_estoria])
+    curto, longo = MESES[cod][d.month - 1]
+    dia = str(d.day)
+    if cod == "fr" and d.day == 1:
+        dia = "1er"          # em francês, o dia 1 é "1er"
+    if cod == "it" and d.day == 1 and longa:
+        dia = "1°"           # em italiano, por extenso, "1° gennaio"
+    if not longa:
+        if cod == "en":
+            return f"{curto} {dia}"
+        if cod == "de":
+            return f"{dia}. {curto}"
+        return f"{dia} {curto}"
+    if cod in ("pt", "pt_PT", "es"):
+        return f"{dia} de {longo} de {d.year}"
+    if cod == "en":
+        return f"{longo} {dia}, {d.year}"
+    if cod == "de":
+        return f"{dia}. {longo} {d.year}"
+    return f"{dia} {longo} {d.year}"          # it, fr, nl
+
+
+def hora_da_liberacao_utc(id_estoria):
+    """A hora da liberação em UTC ("2027-01-01T10:00:00Z"), para o script da
+    página saber quando apagar o selo, em qualquer fuso do mundo."""
+    import datetime
+    d = _data_de_brasilia(EM_BREVE[id_estoria]).astimezone(datetime.timezone.utc)
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# O script que apaga o "em breve" quando a hora de liberar já passou
+# (D-SITE-10). Tudo que tem data-ate="<hora UTC>" some depois dessa hora.
+# Sem cookie e sem guardar nada: só compara com o relógio do navegador.
+SCRIPT_EM_BREVE = """
+<script>
+// Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.
+(function () {
+  var agora = Date.now();
+  var itens = document.querySelectorAll('[data-ate]');
+  for (var i = 0; i < itens.length; i++) {
+    var ate = Date.parse(itens[i].getAttribute('data-ate'));
+    if (!isNaN(ate) && agora >= ate) itens[i].parentNode.removeChild(itens[i]);
+  }
+})();
+</script>"""
+
 # Ordem dos idiomas na faixa de troca. O português de Portugal (pt_PT) vem
 # logo depois do do Brasil (D-SITE-9).
 ORDEM = ["pt", "pt_PT", "en", "es", "it", "de", "fr", "nl"]
@@ -916,6 +1035,11 @@ def fileiras_de_estorias(cod, T, catalogo):
             selos = ""
             if s.get("tier") == "free":
                 selos += f'<span class="selo selo-gratis">{T["selo_gratis"]}</span>'
+            # D-SITE-10: estória agendada ganha "Em breve · 1 jan.", que
+            # some sozinho na hora da liberação (data-ate, em UTC).
+            if s["id"] in EM_BREVE:
+                selos += (f'<span class="selo selo-embreve" data-ate="{hora_da_liberacao_utc(s["id"])}">'
+                          f'{e(TEXTOS_EM_BREVE[cod]["selo"])} · {e(data_no_idioma(s["id"], cod))}</span>')
             # A capa leva à estória no MESMO idioma da página (D-SITE-5):
             # /e/<id>/ em português, /e/<id>/en/ em inglês, e assim por diante.
             destino = f'/e/{s["id"]}/' + (f"{PASTA[cod]}/" if PASTA[cod] else "")
@@ -1282,6 +1406,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
 .selo {{ font-size:11px; font-weight:800; letter-spacing:.02em; color:#fff; padding:3px 8px; border-radius:999px; white-space:nowrap; }}
 .selo-gratis {{ background:var(--verde-pai); }}
 .selo-mov {{ background:var(--azul-filho); }}
+.selo-embreve {{ background:var(--azul-noite); }}   /* D-SITE-10: "Em breve · 1 jan." */
 
 /* ---------- Estórias: uma fileira por personagem ---------- */
 .serie {{ margin-top:38px; }}
@@ -1615,7 +1740,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     player.focus();
   }});
 }})();
-</script>{script_lembrar}{script_loja}
+</script>{script_lembrar}{script_loja}{script_em_breve}
 </body>
 </html>
 """
@@ -1679,6 +1804,8 @@ def montar(cod, catalogo):
         # entrada) leva a pessoa para o idioma dela; todas lembram a escolha.
         script_idioma=(script_porta_de_entrada(CAMINHO, cod) + "\n") if CAMINHO[cod] == "/" else "",
         script_lembrar=SCRIPT_LEMBRAR_IDIOMA,
+        # D-SITE-10: só entra se houver estória agendada na tabela EM_BREVE.
+        script_em_breve=SCRIPT_EM_BREVE if EM_BREVE else "",
     )
     # O topo e o fim da página dependem da chave APP_PUBLICADO (D-SITE-8).
     if APP_PUBLICADO:

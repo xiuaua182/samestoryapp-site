@@ -71,6 +71,10 @@ from gerar_home import (LINK_PLAY as LINK_PLAY_BASE, LINK_APP_STORE, APP_PUBLICA
 # dois scripts do idioma pelo navegador também vêm de lá (D-SITE-9), para
 # as páginas de estória e a principal seguirem exatamente a mesma regra.
 from gerar_home import PASTA, script_porta_de_entrada, SCRIPT_LEMBRAR_IDIOMA
+# As estórias agendadas, os textos do "em breve" e o script que apaga o
+# selo no dia (D-SITE-10) também moram lá: uma tabela só para o site todo.
+from gerar_home import (EM_BREVE, TEXTOS_EM_BREVE, SCRIPT_EM_BREVE,
+                        data_no_idioma, hora_da_liberacao_utc)
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -351,7 +355,7 @@ __BANDEIRAS__
   <img class="capa" src="/e/__ID__/cover.webp" alt="__TITULO__" width="1024" height="1024">
   <div class="conteudo">
 __SELOS__
-    <h1>__TITULO__</h1>
+    <h1>__TITULO__</h1>__CHEGA_EM__
     <p class="descricao">__DESCRICAO__</p>
     <p class="como">__COMO__</p>
     <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
@@ -434,6 +438,21 @@ def montar_versao(estoria, idioma):
     parte = texto_da_parte(estoria, ui["parte_de"])
     if parte:
         selos += f'<span class="selo selo-parte">{e(parte)}</span>'
+
+    # D-SITE-10: estória agendada ganha o selo "Em breve" e a frase com a
+    # data por extenso. Os dois levam a hora da liberação (data-ate, UTC):
+    # o script da página os apaga sozinho quando essa hora passa.
+    # O estilo vai DENTRO dos dois (style="..."), e não no molde: assim as
+    # páginas das outras estórias não mudam nada (nem a data no sitemap).
+    chega_em = ""
+    if id_estoria in EM_BREVE:
+        ate = hora_da_liberacao_utc(id_estoria)
+        tx = TEXTOS_EM_BREVE[cod]
+        selos += (f'<span class="selo" style="background:#0D1B2A" data-ate="{ate}">'
+                  f'{e(tx["selo"])}</span>')
+        data_longa = data_no_idioma(id_estoria, cod, longa=True)
+        chega_em = (f'\n    <p style="margin-top:8px;font-weight:800;font-size:.95rem;color:#1A7A5E" '
+                    f'data-ate="{ate}">{e(tx["linha"].format(data=data_longa))}</p>')
     selos = f'    <div class="selos">{selos}</div>' if selos else ""
 
     # O script de "ir para o idioma" só existe na porta de entrada: a versão
@@ -459,7 +478,10 @@ def montar_versao(estoria, idioma):
         "__URL__": DOMINIO + caminho(id_estoria, cod),
         "__HREFLANG__": hreflang,
         "__IR_PARA_O_IDIOMA__": ir,
-        "__LEMBRAR_IDIOMA__": SCRIPT_LEMBRAR_IDIOMA.strip(),
+        # O script do "em breve" só entra na página da estória agendada.
+        "__LEMBRAR_IDIOMA__": SCRIPT_LEMBRAR_IDIOMA.strip()
+                              + (("\n" + SCRIPT_EM_BREVE.strip()) if chega_em else ""),
+        "__CHEGA_EM__": chega_em,
         "__URL_CAPA__": f"{DOMINIO}/e/{id_estoria}/cover.webp",
         "__APP__": e(ui["app"]),
         "__TAGLINE__": e(ui["tagline"]),

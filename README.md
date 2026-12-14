@@ -19,6 +19,20 @@ navegador; fora dos 8, para o inglês. A escolha feita na faixa de idiomas
 fica lembrada no navegador (D-SITE-9). As políticas, termos e "Sobre nós"
 continuam em 7 idiomas (Portugal usa as do Brasil).
 
+## Estórias "em breve" (D-SITE-10)
+
+A tabela `EM_BREVE`, no topo do `gerar_home.py`, lista as estórias agendadas
+no app, com a **mesma data e hora de Brasília do `--agendar`**. Elas ganham o
+selo "Em breve · 1 jan." na capa e a frase "Chega ao app em …" na página
+delas. No dia e hora marcados, o selo e a frase somem sozinhos.
+
+- **Agendou uma estória no app?** Acrescente a linha na tabela, rode os dois
+  scripts e publique.
+- **Uma estória foi liberada?** Apague a linha dela, rode os dois scripts e
+  publique (para o HTML ficar certo também sem JavaScript).
+- Hoje: Fernando 05 (01/01/2027), Bebê Luca 06 (01/02/2027) e Dudu 06
+  (01/03/2027), sempre às 07:00 de Brasília.
+
 ## No dia do lançamento (D-SITE-8)
 
 Hoje a página principal mostra "Avise-me quando lançar". No dia em que o app
