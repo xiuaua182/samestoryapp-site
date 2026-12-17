@@ -458,7 +458,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div class="acoes">
         <!-- Antes do lançamento: "Avise-me". Depois: os botões das lojas.
              Quem escolhe é a chave APP_PUBLICADO do gerar_home.py (D-SITE-8). -->
-        <a class="botao" href="#avisar">Zum Start benachrichtigen</a>
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&amp;hl=de" data-loja="play">Jetzt bei Google Play</a>
         <a class="botao botao-secundario" href="#como-funciona">So funktioniert's</a>
       </div>
       <p class="nota-loja">Android · 3 kostenlose Geschichten · kurze Geschichten · Sprache und Video kostenlos und unbegrenzt · das Kind braucht kein Konto</p>
@@ -805,7 +805,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
      Antes do lançamento: um link "mailto" abre o e-mail do visitante já
      preenchido. Depois do lançamento: os botões das lojas. Nos dois casos,
      o endereço fica escrito embaixo para quem não tem programa de e-mail. -->
-<section class="faixa avisar" id="avisar">
+<section class="faixa avisar" id="baixar">
   <div class="interno" style="max-width:640px">
     <div class="turma" aria-hidden="true">
       <img src="/img/personagens/bebe_luca.webp" alt="" width="240" height="240" loading="lazy">
@@ -814,11 +814,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <img src="/img/personagens/dudu.webp" alt="" width="240" height="240" loading="lazy">
       <img src="/img/personagens/homem_catenga.webp" alt="" width="240" height="240" loading="lazy">
     </div>
-    <h2>Die App kommt bald.</h2>
-    <p style="color:var(--texto-suave); margin:14px 0 26px">Hinterlassen Sie Ihre E-Mail-Adresse, und wir melden uns, sobald sie verfügbar ist. Kein Spam, keine Werbung.</p>
-    <a class="botao" href="mailto:contact@samestoryapp.com?subject=Benachrichtigung%20zum%20Start&amp;body=Hallo%21%20Bitte%20sagt%20mir%20Bescheid%2C%20wenn%20SameSTORY%20verf%C3%BCgbar%20ist.">Benachrichtigt mich</a>
+    <h2>Heute Abend gemeinsam lesen.</h2>
+    <p style="color:var(--texto-suave); margin:14px 0 26px">SameSTORY ist kostenlos herunterzuladen. Drei Geschichten sowie Sprach- und Videoanrufe kosten nichts.</p>
+    <div class="acoes" style="justify-content:center">
+      <a class="botao" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&amp;hl=de" data-loja="play">Jetzt bei Google Play</a>
+    </div>
     <p style="color:var(--texto-suave); font-size:14px; margin-top:16px">
-      Oder schreiben Sie direkt an <a href="mailto:contact@samestoryapp.com" style="color:var(--verde-pai); font-weight:800">contact@samestoryapp.com</a>
+      Fragen? Schreiben Sie an <a href="mailto:contact@samestoryapp.com" style="color:var(--verde-pai); font-weight:800">contact@samestoryapp.com</a>
     </p>
   </div>
 </section>
@@ -929,6 +931,21 @@ document.addEventListener('click', function (ev) {
   if (!link) return;
   try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
 });
+</script>
+<script>
+// 4) Botão da Play (D-SITE-8): repassa a origem da visita, se for nossa.
+(function () {
+  if (!window.URLSearchParams) return;
+  var q = new URLSearchParams(location.search);
+  var origem = q.get('utm_source'), meio = q.get('utm_medium'), campanha = q.get('utm_campaign');
+  var valido = /^[A-Za-z0-9_-]{1,50}$/;
+  if (origem !== 'samestoryapp' || !valido.test(meio || '') || !valido.test(campanha || '')) return;
+  var bilhete = 'utm_source=samestoryapp&utm_medium=' + meio + '&utm_campaign=' + campanha;
+  var botoes = document.querySelectorAll('a[data-loja="play"]');
+  for (var i = 0; i < botoes.length; i++) {
+    botoes[i].href = botoes[i].getAttribute('href') + '&referrer=' + encodeURIComponent(bilhete);
+  }
+})();
 </script>
 <script>
 // Em breve (D-SITE-10): apaga o selo e o aviso depois da hora de liberar.

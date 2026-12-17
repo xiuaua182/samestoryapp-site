@@ -76,7 +76,7 @@ EMAIL = "contact@samestoryapp.com"
 # =============================================================================
 LINK_PLAY = "https://play.google.com/store/apps/details?id=com.samestoryapp.app"
 LINK_APP_STORE = ""
-APP_PUBLICADO = False
+APP_PUBLICADO = True
 
 # =============================================================================
 # EM BREVE — as estórias agendadas (D-SITE-10)

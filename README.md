@@ -35,8 +35,8 @@ delas. No dia e hora marcados, o selo e a frase somem sozinhos.
 
 ## No dia do lançamento (D-SITE-8)
 
-Hoje a página principal mostra "Avise-me quando lançar". No dia em que o app
-ficar público na Google Play:
+✅ **Feito em 17/12/2026:** o app está público na Google Play e a chave
+`APP_PUBLICADO` está em `True`. Os passos abaixo ficam como registro:
 
 1. No topo do `gerar_home.py`, mude `APP_PUBLICADO = False` para `APP_PUBLICADO = True`.
 2. Rode `python3 gerar_paginas_estorias.py` e depois `python3 gerar_home.py`.
