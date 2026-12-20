@@ -3,7 +3,8 @@
 # gerar_paginas_estorias.py — Na Mesma Estória (SameSTORY)
 #
 # O QUE ESTE SCRIPT FAZ (em palavras simples):
-#   Ele lê o catalog.json (a lista de estórias do app) e, para cada estória,
+#   Ele lê a lista de estórias do app (o catalog.json e as novas, que chegam
+#   pela nuvem: agendadas ou já no ar — D-UNI-13) e, para cada estória,
 #   fabrica 8 pequenas páginas de internet — uma por idioma — com a capa,
 #   o título e a descrição já escritos. Também copia a imagem da capa.
 #
@@ -36,7 +37,6 @@
 # a partir do catálogo atual. Estória nova no catálogo = rodar de novo.
 # =============================================================================
 
-import json          # para ler o catalog.json
 import shutil        # para copiar as imagens de capa
 import html          # para "escapar" textos (evita que aspas quebrem o HTML)
 from pathlib import Path  # jeito moderno de lidar com caminhos de pasta
@@ -75,6 +75,9 @@ from gerar_home import PASTA, script_porta_de_entrada, SCRIPT_LEMBRAR_IDIOMA
 # selo no dia (D-SITE-10) também moram lá: uma tabela só para o site todo.
 from gerar_home import (EM_BREVE, TEXTOS_EM_BREVE, SCRIPT_EM_BREVE,
                         data_no_idioma, hora_da_liberacao_utc)
+# Quais estórias têm página: as do catalog.json e as novas, que só existem
+# na nuvem, desde que agendadas ou no ar (D-UNI-13).
+from gerar_home import carregar_estorias
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -544,10 +547,10 @@ def main():
         print("   Ajuste a variável PROJETO no topo do script.")
         return
 
-    catalogo = json.loads(CAMINHO_CATALOG.read_text(encoding="utf-8"))
+    estorias = carregar_estorias()
 
     geradas, puladas = 0, 0
-    for estoria in catalogo["stories"]:
+    for estoria in estorias:
         # Pula estórias de teste (qualquer id com "dummy" no nome):
         if "dummy" in estoria["id"]:
             print(f"  ⏭️  pulada (teste): {estoria['id']}")
@@ -558,7 +561,7 @@ def main():
 
     # Avisa de pasta em e/ que não é de nenhuma estória do catálogo
     # (ex.: id antigo). O script não apaga nada sozinho: você decide.
-    ids = {s["id"] for s in catalogo["stories"]}
+    ids = {s["id"] for s in estorias}
     sobras = [p.name for p in PASTA_SAIDA.iterdir() if p.is_dir() and p.name not in ids]
     if sobras:
         print("\n⚠️  Pastas em e/ fora do catálogo:", ", ".join(sorted(sobras)))

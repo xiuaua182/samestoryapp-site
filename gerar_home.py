@@ -52,6 +52,7 @@ SITE = Path(__file__).parent
 APP = Path.home() / "projetos" / "Same-STORY"            # projeto do app no Mac
 CATALOGO = APP / "assets" / "data" / "catalog.json"
 PASTA_ESTORIAS = APP / "assets" / "stories"
+PASTA_UNIVERSOS = APP / "universos"                      # personagens novos (D-UNI)
 DOMINIO = "https://samestoryapp.com"
 EMAIL = "contact@samestoryapp.com"
 
@@ -85,6 +86,10 @@ APP_PUBLICADO = True
 # de BRASÍLIA, EXATAMENTE as mesmas do comando
 #   python3 scripts/publicar_estoria.py <id> --agendar "AAAA-MM-DD HH:MM"
 # (confira com o situacao_estorias.py, no projeto do app).
+#
+# ESTÓRIA NOVA (que não está no catalog.json) NÃO precisa de linha aqui: o
+# publicar_estoria.py anota a data ao lado da estória e o site a lê sozinho
+# (D-UNI-13, ver carregar_estorias). Esta tabela é das estórias do lançamento.
 #
 # O que acontece no site: a capa ganha o selo "Em breve · 1 jan." e a página
 # da estória ganha a frase "Chega ao app em 1 de janeiro de 2027". No dia e
@@ -232,7 +237,8 @@ ARQ = {
 ARQ["pt_PT"] = ARQ["pt"]
 
 # Ordem dos personagens na página: primeiro os que têm estória grátis
-# (Bebê Luca, Veloz e Fernando — D-TIER-30).
+# (Bebê Luca, Veloz e Fernando — D-TIER-30). Os personagens NOVOS não entram
+# aqui: vêm sozinhos da pasta universos/ do app, na frente destes (D-UNI-13).
 PERSONAGENS = ["bebe_luca", "veloz", "fernando_o_lobisomem_vegano", "dudu", "homem_catenga"]
 
 # =============================================================================
@@ -1032,6 +1038,98 @@ def texto_da_parte(s, modelo):
     if isinstance(p, int) and isinstance(t, int) and t >= 2 and 1 <= p <= t:
         return modelo.format(p=p, t=t)
     return ""
+
+def carregar_estorias():
+    """Todas as estórias que podem ter página no site (D-UNI-13):
+      · as do catalog.json (as do lançamento), como sempre;
+      · as novas, que só existem na nuvem. A ficha delas fica na pasta da
+        estória (catalog_entry.json), e o publicar_estoria.py deixa ao lado
+        um publicacao.json com o estado. Só entra quem está agendada
+        ("em_breve") ou no ar ("publicada"): rascunho e teste ficam fora.
+    Se a nova tem data marcada no futuro, ela entra sozinha na EM_BREVE."""
+    import datetime
+    estorias = json.loads(CATALOGO.read_text(encoding="utf-8"))["stories"]
+    ids = {s["id"] for s in estorias}
+    agora = datetime.datetime.now(datetime.timezone.utc)
+    for arquivo in sorted(PASTA_ESTORIAS.glob("*/catalog_entry.json")):
+        recado = arquivo.with_name("publicacao.json")
+        if arquivo.parent.name in ids or not recado.exists():
+            continue
+        situacao = json.loads(recado.read_text(encoding="utf-8"))
+        if situacao.get("status") not in ("em_breve", "publicada"):
+            continue
+        s = json.loads(arquivo.read_text(encoding="utf-8"))
+        estorias.append(s)
+        data = situacao.get("publicarEm")
+        if data and _data_de_brasilia(data) > agora:
+            EM_BREVE.setdefault(s["id"], data)
+    return estorias
+
+
+def incluir_universos_novos(estorias):
+    """Põe na página os personagens que chegaram pela nuvem (D-UNI-13), na
+    frente dos 5 do lançamento. Só entra quem já tem estória no site. O nome
+    e a descrição, nos 8 idiomas, vêm da ficha universos/<id>/universo.json."""
+    com_estoria = {s["characterId"] for s in estorias}
+    novos = []
+    for arquivo in PASTA_UNIVERSOS.glob("*/universo.json"):
+        u = json.loads(arquivo.read_text(encoding="utf-8"))
+        if u["id"] in com_estoria and u["id"] not in PERSONAGENS:
+            novos.append(u)
+    novos.sort(key=lambda u: (u["ordem"], u["id"]))
+    for u in novos:
+        for cod in ORDEM:
+            sufixo = "" if cod == "pt" else "_" + cod
+            desc = u["description" + sufixo].strip()
+            if desc[-1] not in ".!?…":
+                desc += "."                  # no site, a descrição é uma frase
+            TEXTOS[cod]["personagens"][u["id"]] = (u["fullName" + sufixo], desc)
+    PERSONAGENS[:0] = [u["id"] for u in novos]
+    for pid in sorted(com_estoria - set(PERSONAGENS)):
+        print(f"  ⚠️  há estória do personagem \"{pid}\", mas não achei a ficha dele: fica sem fileira")
+
+
+# Roda no Python da "caixinha" do app, que tem a biblioteca de imagem.
+#   capa ...... a capa inteira, reduzida;
+#   retrato ... o quadrado de cima, na largura do personagem (cabeça e
+#               tronco), sobre fundo branco — como os 5 do lançamento.
+_FAZER_IMAGEM = """
+import sys
+from PIL import Image
+modo, origem, destino, lado = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+img = Image.open(origem)
+if modo == 'retrato':
+    img = img.convert('RGBA')
+    esq, topo, dir_, base = img.getchannel('A').getbbox()
+    tam = min(dir_ - esq, base - topo)
+    meio = (esq + dir_) // 2
+    img = img.crop((meio - tam // 2, topo, meio - tam // 2 + tam, topo + tam))
+    fundo = Image.new('RGBA', img.size, (255, 255, 255, 255))
+    fundo.alpha_composite(img)
+    img = fundo
+img.convert('RGB').resize((lado, lado), Image.LANCZOS).save(destino, 'WEBP', quality=82, method=6)
+"""
+
+
+def garantir_imagens(estorias):
+    """Faz as imagens que FALTAM: a miniatura da capa de cada estória e o
+    retrato de cada personagem. O que já existe nunca é tocado (para refazer
+    uma, apague o arquivo dela e rode de novo)."""
+    import subprocess
+    pedidos = [("capa", PASTA_ESTORIAS / s["folder"] / "cover.webp",
+                SITE / "img" / "capas" / f"{s['id']}.webp", 360) for s in estorias]
+    pedidos += [("retrato", PASTA_UNIVERSOS / pid / "avatar.webp",
+                 SITE / "img" / "personagens" / f"{pid}.webp", 240) for pid in PERSONAGENS]
+    python = APP / "scripts" / ".venv" / "bin" / "python"
+    for modo, origem, destino, lado in pedidos:
+        if destino.exists():
+            continue
+        feito = origem.exists() and python.exists() and subprocess.run(
+            [str(python), "-c", _FAZER_IMAGEM, modo, str(origem), str(destino), str(lado)]
+        ).returncode == 0
+        print(f"  🖼️  {destino.relative_to(SITE)} criada" if feito else
+              f"  ⚠️  falta {destino.relative_to(SITE)} e não consegui criar (origem: {origem})")
+
 
 def fileiras_de_estorias(cod, T, catalogo):
     """Uma fileira por personagem: retrato + nome + capas que rolam para o lado,
@@ -1920,11 +2018,9 @@ def gravar_sitemap(catalogo):
 
 
 def main():
-    catalogo = json.loads(CATALOGO.read_text(encoding="utf-8"))["stories"]
-    catalogo = [s for s in catalogo if "dummy" not in s["id"]]
-    faltando = [s["id"] for s in catalogo if not (SITE / "img" / "capas" / (s["id"] + ".webp")).exists()]
-    if faltando:
-        print("⚠️  Falta a miniatura da capa (img/capas/) de:", ", ".join(faltando))
+    catalogo = [s for s in carregar_estorias() if "dummy" not in s["id"]]
+    incluir_universos_novos(catalogo)
+    garantir_imagens(catalogo)
     for cod in ORDEM:
         destino = SITE / PASTA[cod] / "index.html" if PASTA[cod] else SITE / "index.html"
         destino.parent.mkdir(exist_ok=True)
