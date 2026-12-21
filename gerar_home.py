@@ -1753,6 +1753,9 @@ MOLDE = """<!DOCTYPE html>
      mostra a versão certa para quem busca em cada idioma. -->
 {hreflang}
 {script_idioma}<meta name="theme-color" content="#1A7A5E">
+<!-- Prova para o Pinterest de que o site é nosso (claim do site, 21/12/2026).
+     Não apague: sem ela, o Pinterest desfaz a verificação. -->
+<meta name="p:domain_verify" content="58771ac7e48f7b23be3918fbd7b391ed"/>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
