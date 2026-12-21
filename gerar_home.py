@@ -299,6 +299,8 @@ def video_de(cod):
 # =============================================================================
 CANAL_YOUTUBE_PT = "https://www.youtube.com/@samestoryappbr"
 CANAL_YOUTUBE_PADRAO = "https://www.youtube.com/@samestoryapp"
+# Pinterest (21/12/2026): um perfil só, em inglês por enquanto, para todos os idiomas.
+PERFIL_PINTEREST = "https://www.pinterest.com/samestoryapp"
 
 def canal_youtube(cod):
     """O canal do YouTube que combina com o idioma da página."""
@@ -1576,7 +1578,7 @@ def json_ld(cod, T, V):
          "sameAs": ["https://www.instagram.com/SameSTORYapp", "https://x.com/SameSTORYapp",
                     "https://www.tiktok.com/@samestoryapp_",
                     # Os dois canais do YouTube (D-SITE-12):
-                    CANAL_YOUTUBE_PADRAO, CANAL_YOUTUBE_PT]},
+                    CANAL_YOUTUBE_PADRAO, CANAL_YOUTUBE_PT, PERFIL_PINTEREST]},
         {"@type": "WebSite", "@id": url + "#site", "url": url, "name": "SameSTORY",
          "inLanguage": T["html_lang"], "publisher": {"@id": DOMINIO + "/#organizacao"}},
         {"@type": "MobileApplication", "name": "SameSTORY — Na Mesma Estória", "operatingSystem": "Android",
@@ -1972,7 +1974,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
 .rodape li {{ margin-bottom:8px; font-size:14.5px; }}
 .rodape .marca {{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }}
 .rodape .marca img {{ width:40px; height:40px; border-radius:11px; }}
-.sociais {{ display:flex; gap:10px; margin-top:16px; }}
+.sociais {{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }}   /* 6 ícones: em tela estreita, quebram de linha */
 .sociais a {{ width:48px; height:48px; border-radius:12px; background:rgba(255,255,255,.08);
   display:flex; align-items:center; justify-content:center; }}
 .sociais a:hover {{ background:var(--verde-pai); }}
@@ -2212,6 +2214,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
           <a href="{yt_canal_link}" rel="me noopener" target="_blank" aria-label="{social} YouTube">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
           </a>
+          <!-- Pinterest (D-SITE-12, 21/12/2026): um perfil só, em inglês, para todos os idiomas -->
+          <a href="{pinterest}" rel="me noopener" target="_blank" aria-label="{social} Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.43 7.63 11.17-.1-.95-.2-2.4.04-3.44.22-.94 1.41-5.97 1.41-5.97s-.36-.72-.36-1.78c0-1.67.97-2.91 2.17-2.91 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-.99 4-.29 1.19.6 2.17 1.77 2.17 2.13 0 3.77-2.25 3.77-5.5 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.21 0 1.03.4 2.14.89 2.74.1.12.11.22.08.35l-.33 1.36c-.05.22-.17.27-.4.16-1.5-.7-2.44-2.89-2.44-4.65 0-3.79 2.75-7.26 7.93-7.26 4.16 0 7.4 2.97 7.4 6.93 0 4.14-2.61 7.46-6.23 7.46-1.22 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15 1.12.35 2.31.53 3.55.53 6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg>
+          </a>
         </div>
       </div>
       <div>
@@ -2367,6 +2373,7 @@ def montar(cod, catalogo):
         imp_selo_topo=e(TI["selo_topo"]), imp_todas=imp_todas,
         imp_desenhos=cartoes_de_desenho(cod, desenhos_da_vitrine(catalogo)),
         yt_canal=e(TI["yt_canal"]), yt_canal_link=canal_youtube(cod),
+        pinterest=PERFIL_PINTEREST,
     )
     # O topo e o fim da página dependem da chave APP_PUBLICADO (D-SITE-8).
     if APP_PUBLICADO:
