@@ -12,6 +12,7 @@
     2b Vídeo ............... o vídeo da Play; o YouTube só carrega no toque
     3  Como funciona ....... as duas formas: lado a lado ou à distância
     3b Voz e vídeo ......... a chamada grátis e ilimitada (D-SITE-7)
+    3c Para imprimir ....... páginas de colorir grátis (D-SITE-11)
     4  Em movimento ........ a mesma capa, parada e em vídeo
     5  Para quem é ......... 4 situações
     6  Estórias ............ uma fileira por personagem, com as capas reais
@@ -115,7 +116,9 @@
       "sameAs": [
         "https://www.instagram.com/SameSTORYapp",
         "https://x.com/SameSTORYapp",
-        "https://www.tiktok.com/@samestoryapp_"
+        "https://www.tiktok.com/@samestoryapp_",
+        "https://www.youtube.com/@samestoryapp",
+        "https://www.youtube.com/@samestoryappbr"
       ]
     },
     {
@@ -247,6 +250,14 @@
         },
         {
           "@type": "Question",
+          "name": "Tenho iPhone. Posso usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hoje o app é só para Android. Mas qualquer aparelho, inclusive o iPhone, abre aqui no site as páginas de colorir de todas as histórias, e também o caderno de atividades e o texto completo das 3 histórias grátis, para imprimir ou ler em voz alta."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Serve para avós, pais separados ou quem viaja a trabalho?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -312,6 +323,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 .acoes { display:flex; flex-wrap:wrap; gap:12px; }
 .nota-loja { font-size:13.5px; color:var(--texto-suave); margin-top:14px; }
 .heroi-arte img { width:100%; filter:drop-shadow(0 18px 30px rgba(13,27,42,.14)); }
+/* Selo verde do topo que leva às páginas de colorir (D-SITE-11) */
+.selo-topo { display:inline-flex; align-items:center; min-height:44px; margin-top:12px; padding:8px 16px;
+  border-radius:999px; background:rgba(26,122,94,.10); color:var(--verde-pai); font-weight:800;
+  font-size:15px; text-decoration:none; }
+.selo-topo:hover { background:rgba(26,122,94,.18); }
+
+/* ---------- Para imprimir (D-SITE-11) ---------- */
+/* Fundo de "papel quadriculado", para ficar claro que é coisa de imprimir. */
+.faixa-papel { background-color:#fff; border-top:1px solid var(--borda); border-bottom:1px solid var(--borda);
+  background-image:linear-gradient(rgba(42,109,181,.06) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(42,109,181,.06) 1px, transparent 1px);
+  background-size:26px 26px; }
+/* Cada desenho é uma folha branca em pé (3:4), como na galeria do app. */
+.desenho-card { flex:0 0 clamp(128px,34vw,156px); scroll-snap-align:start; text-decoration:none; color:var(--texto); }
+.desenho-img { display:block; aspect-ratio:3/4; background:#fff; border:1px solid var(--borda); border-radius:12px;
+  overflow:hidden; box-shadow:0 6px 16px rgba(13,27,42,.10); transition:transform .15s ease; }
+.desenho-img img { width:100%; height:100%; object-fit:contain; }
+.desenho-card:hover .desenho-img { transform:translateY(-3px) rotate(-1deg); }
+.desenho-card strong { display:block; font-size:14px; font-weight:800; line-height:1.25; margin-top:8px; }
+.todas-info { font-size:13.5px; color:var(--texto-suave); align-self:center; }
 
 /* ---------- Vídeo (D-SITE-6) ---------- */
 /* Primeiro aparece só a miniatura com o botão ▶ (leve e sem YouTube);
@@ -446,6 +477,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 @media (hover:none) {
   .botao:hover { transform:none; box-shadow:0 4px 16px rgba(26,122,94,.28); }
   .capa-card:hover .capa-img { transform:none; }
+  .desenho-card:hover .desenho-img { transform:none; }
   .sociais a:hover { background:rgba(255,255,255,.08); }
 }
 /* Quem pediu "reduzir movimento" no aparelho não vê animação nem vídeo rodando. */
@@ -485,6 +517,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <a class="botao botao-secundario" href="#como-funciona">Ver como funciona</a>
       </div>
       <p class="nota-loja">Android · 3 histórias grátis · histórias curtas · voz e vídeo grátis e ilimitados · a criança não cria conta</p>
+      <!-- D-SITE-11: o destaque das páginas de colorir, já no topo -->
+      <a class="selo-topo" href="#imprimir">🖍️ Páginas de colorir grátis</a>
     </div>
     <div class="heroi-arte">
       <img src="/img/heroi.webp" alt="Um pai lê uma história no celular e o filho acompanha as ilustrações no celular dele" width="1000" height="659" fetchpriority="high">
@@ -508,6 +542,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17L20 12z"/></svg></span>
     </a>
     <p class="video-nota">Ao tocar, o vídeo abre pelo YouTube.</p>
+    <!-- O canal do YouTube do idioma da página (D-SITE-12): um link comum. -->
+    <p class="video-nota"><a href="https://www.youtube.com/@samestoryappbr" target="_blank" rel="noopener" style="color:var(--verde-pai); font-weight:800">Mais vídeos no nosso canal do YouTube →</a></p>
   </div>
 </section>
 
@@ -551,6 +587,49 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
       <div class="cartao"><h3>Grátis e ilimitada</h3><p>Voz e vídeo sem limite de minutos, em qualquer plano, inclusive no gratuito. Ligue sempre que quiser, enquanto vocês usam o app.</p></div>
       <div class="cartao"><h3>Só você liga e desliga</h3><p>A criança não tem botão de câmera e sempre se vê num cantinho da tela quando a câmera está ligada.</p></div>
       <div class="cartao"><h3>Ninguém grava, nem nós</h3><p>A voz e a imagem vão direto de um aparelho ao outro, criptografadas. Nada fica guardado depois.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARA IMPRIMIR (D-SITE-11) =====================
+     O destaque das páginas de colorir: grátis, de todas as histórias
+     publicadas, sem cadastro e sem o app (serve também a quem tem iPhone).
+     Cada desenho abre o PDF da folha; o botão leva à galeria completa. -->
+<section class="faixa faixa-papel" id="imprimir">
+  <div class="interno">
+    <p class="sobrancelha">🖍️ Para imprimir</p>
+    <h2>Páginas de colorir grátis, de todas as histórias.</h2>
+    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Imprima em casa, sem cadastro e sem precisar do app: o desenho de cada história, para a criança colorir. As 3 histórias grátis também têm caderno de atividades e o texto completo para ler no papel.</p>
+    <div class="fileira" style="margin-top:24px" role="list" aria-label="Para imprimir">
+        <a class="desenho-card" href="/imprimir/bebe_luca_zumbi_do_bem_01/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: Bebê Luca, o Zumbi do Bem (PDF)">
+          <span class="desenho-img"><img src="/imprimir/bebe_luca_zumbi_do_bem_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>Bebê Luca, o Zumbi do Bem</strong>
+        </a>
+        <a class="desenho-card" href="/imprimir/veloz_a_tartaruga_ligeira_01/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: Veloz, a tartaruga ligeira (PDF)">
+          <span class="desenho-img"><img src="/imprimir/veloz_a_tartaruga_ligeira_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>Veloz, a tartaruga ligeira</strong>
+        </a>
+        <a class="desenho-card" href="/imprimir/fernando_o_lobisomem_vegano_01/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: Fernando, o Lobisomem Vegano (PDF)">
+          <span class="desenho-img"><img src="/imprimir/fernando_o_lobisomem_vegano_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>Fernando, o Lobisomem Vegano</strong>
+        </a>
+        <a class="desenho-card" href="/imprimir/dudu_o_menino_do_contra_01/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: Dudu, o menino do contra (PDF)">
+          <span class="desenho-img"><img src="/imprimir/dudu_o_menino_do_contra_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>Dudu, o menino do contra</strong>
+        </a>
+        <a class="desenho-card" href="/imprimir/homem_catenga_01/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: A origem do Homem Catenga (PDF)">
+          <span class="desenho-img"><img src="/imprimir/homem_catenga_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>A origem do Homem Catenga</strong>
+        </a>
+        <a class="desenho-card" href="/imprimir/bebe_luca_zumbi_do_bem_02_no_parquinho/colorir.pdf" target="_blank" rel="noopener" aria-label="Página de colorir: Bebê Luca no parquinho (PDF)">
+          <span class="desenho-img"><img src="/imprimir/bebe_luca_zumbi_do_bem_02_no_parquinho/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span>
+          <strong>Bebê Luca no parquinho</strong>
+        </a>
+    </div>
+    <div class="acoes" style="margin-top:20px">
+      <a class="botao" href="/colorir/">Ver tudo para imprimir</a>
+      <a class="botao botao-secundario" href="/imprimir/samestoryapp-colorir.pdf" target="_blank" rel="noopener">Imprimir todas as páginas de colorir</a>
+      <span class="todas-info">22 páginas · 1,6 MB</span>
     </div>
   </div>
 </section>
@@ -817,6 +896,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
         <p>As histórias podem ser lidas em 8 idiomas: português do Brasil, português de Portugal, inglês, espanhol, italiano, alemão, francês e holandês. Os menus do app também estão nesses 8 idiomas.</p>
       </details>
       <details>
+        <summary>Tenho iPhone. Posso usar?</summary>
+        <p>Hoje o app é só para Android. Mas qualquer aparelho, inclusive o iPhone, abre aqui no site as páginas de colorir de todas as histórias, e também o caderno de atividades e o texto completo das 3 histórias grátis, para imprimir ou ler em voz alta.</p>
+      </details>
+      <details>
         <summary>Serve para avós, pais separados ou quem viaja a trabalho?</summary>
         <p>Sim. O SameSTORY foi feito exatamente para essas situações: qualquer adulto que ame uma criança e esteja longe dela na hora de dormir.</p>
       </details>
@@ -866,6 +949,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <a href="https://www.tiktok.com/@samestoryapp_" rel="me noopener" target="_blank" aria-label="SameSTORY no TikTok">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.2v12.9a2.6 2.6 0 11-1.87-2.5V10.1a5.77 5.77 0 105.07 5.73V9.4a7.42 7.42 0 004.33 1.39V7.6a4.3 4.3 0 01-3.27-1.78z"/></svg>
           </a>
+          <!-- YouTube (D-SITE-12): @samestoryappbr no português, @samestoryapp nos outros -->
+          <a href="https://www.youtube.com/@samestoryappbr" rel="me noopener" target="_blank" aria-label="SameSTORY no YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
         </div>
       </div>
       <div>
@@ -875,6 +962,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
           <li><a href="#voz-video">Voz e vídeo grátis</a></li>
           <li><a href="#movimento">Histórias em movimento</a></li>
           <li><a href="#estorias">Histórias</a></li>
+          <li><a href="/colorir/">Para imprimir</a></li>
           <li><a href="#perguntas">Perguntas frequentes</a></li>
           <li><a href="/sobre.html">Sobre nós</a></li>
           <li><a href="mailto:contact@samestoryapp.com">Contato</a></li>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Gerado pelo gerar_paginas_estorias.py (D-SITE-11). Não edite à mão. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas de colorir grátis para imprimir · SameSTORY</title>
+<meta name="description" content="Páginas de colorir grátis de todas as histórias do SameSTORY, para imprimir em casa. As 3 histórias grátis também têm caderno de atividades e o texto completo.">
+<link rel="canonical" href="https://samestoryapp.com/colorir/">
+<link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/colorir/">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/pt-pt/colorir/">
+<link rel="alternate" hreflang="en" href="https://samestoryapp.com/en/coloring-pages/">
+<link rel="alternate" hreflang="es" href="https://samestoryapp.com/es/dibujos-para-colorear/">
+<link rel="alternate" hreflang="it" href="https://samestoryapp.com/it/disegni-da-colorare/">
+<link rel="alternate" hreflang="de" href="https://samestoryapp.com/de/malvorlagen/">
+<link rel="alternate" hreflang="fr" href="https://samestoryapp.com/fr/coloriages/">
+<link rel="alternate" hreflang="nl" href="https://samestoryapp.com/nl/kleurplaten/">
+<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/en/coloring-pages/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://samestoryapp.com/colorir/">
+<meta property="og:title" content="Páginas de colorir grátis para imprimir · SameSTORY">
+<meta property="og:description" content="Páginas de colorir grátis de todas as histórias do SameSTORY, para imprimir em casa. As 3 histórias grátis também têm caderno de atividades e o texto completo.">
+<meta property="og:image" content="https://samestoryapp.com/og-capa.jpg">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Aparência da página (cores da marca) ===== */
+:root{
+  --bege:#FAF4EE;        /* fundo claro do app */
+  --azul-noite:#1B2D4F;  /* azul das telas do filho */
+  --verde-pai:#1A7A5E;   /* verde dos botões do Reader */
+  --dourado:#D4A340;     /* dourado: só para venda (CLAUDE.md §5) */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bege);
+  color:var(--azul-noite);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+/* Faixa azul-noite no topo, com estrelinhas — eco da Tela de Boa Noite */
+.ceu{
+  width:100%;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 65% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 60%, #ffffffAA 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 70%, #ffffffAA 50%, transparent 51%),
+    linear-gradient(180deg, #12203C 0%, var(--azul-noite) 100%);
+  color:#fff;
+  text-align:center;
+  padding:26px 16px 60px;
+}
+.ceu .app{font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+.ceu .tagline{opacity:.85;font-size:.9rem;margin-top:4px}
+
+/* Bandeiras para trocar de idioma: cada uma é um link para a outra versão */
+.bandeiras{margin-top:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+.bandeiras a{
+  font-size:1.35rem;text-decoration:none;line-height:1;
+  min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:8px;
+  filter:grayscale(.55) opacity(.7);          /* apagadinha quando não é a atual */
+  transition:filter .15s, transform .15s;
+}
+.bandeiras a.ativa{filter:none;transform:scale(1.18)}  /* acesa na versão atual */
+
+/* Cartão principal, "flutuando" sobre a faixa azul */
+.cartao{
+  width:min(92%,430px);
+  background:#fff;
+  border-radius:22px;
+  box-shadow:0 8px 30px rgba(27,45,79,.14);
+  margin:-40px auto 32px;   /* margem negativa = sobe e invade a faixa azul */
+  overflow:hidden;
+}
+.cartao img.capa{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
+.conteudo{padding:22px 24px 26px}
+h1{font-size:1.45rem;font-weight:800;line-height:1.25}
+/* Selo verde "Grátis", só nas estórias gratuitas (D-SITE-4);
+   "Parte 1 de 3", só em estória dividida de verdade (D-CONT-3). */
+.selos{margin-bottom:8px}
+.selo{display:inline-block;color:#fff;font-size:.72rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-right:4px}
+.selo-gratis{background:var(--verde-pai)}
+.selo-parte{background:var(--azul-noite)}
+
+.descricao{margin-top:12px;font-size:.98rem;line-height:1.55;white-space:pre-line}
+.como{margin-top:16px;font-size:.86rem;line-height:1.5;opacity:.75}
+
+/* Botão verde da Play Store */
+.botao-play{
+  display:block;text-align:center;text-decoration:none;
+  background:var(--verde-pai);color:#fff;font-weight:800;font-size:1.02rem;
+  padding:15px 18px;border-radius:999px;margin-top:20px;
+  box-shadow:0 4px 14px rgba(26,122,94,.35);
+}
+.botao-play:active{transform:scale(.98)}
+
+footer{padding:0 16px 28px;font-size:.8rem;opacity:.65}
+footer a{color:var(--azul-noite)}
+
+/* Faixa "Para imprimir" (D-SITE-11): botões compactos lado a lado, como na
+   capa do app (D-IMP-12): ícone em cima, nome curto embaixo. Verde = grátis. */
+.imprimir{margin-top:22px;padding-top:18px;border-top:1px solid #EFE6DC}
+.imprimir-titulo{font-weight:800;font-size:.95rem}
+.imprimir-botoes{display:flex;gap:10px;margin-top:10px}
+.imprimir-botoes a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;text-decoration:none;color:var(--verde-pai);font-weight:800;
+  font-size:.85rem;border:2px solid var(--verde-pai);border-radius:14px;padding:8px 6px;text-align:center}
+.imprimir-botoes .ico{font-size:1.35rem;line-height:1}
+.imprimir-mais{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:800;color:var(--verde-pai)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+.ceu a.app{color:#fff;text-decoration:none}
+.ceu h1{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;line-height:1.2;margin-top:12px}
+.ceu .intro{max-width:56ch;margin:10px auto 0;opacity:.9;font-size:.98rem;line-height:1.55}
+.largo{width:min(94%,980px);margin:-40px auto 32px}
+.bloco{background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(27,45,79,.10);padding:24px 22px 26px;margin-bottom:22px}
+.bloco h2{font-size:clamp(1.15rem,3vw,1.35rem);font-weight:800;line-height:1.25}
+.bloco .sub{margin-top:6px;font-size:.95rem;line-height:1.5;opacity:.8}
+/* As 3 grátis: uma coluna no celular, três a partir de 600 px. */
+.gratis-grade{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media (min-width:600px){.gratis-grade{grid-template-columns:repeat(3,1fr)}}
+/* No celular, cada grátis é uma linha: capa pequena à esquerda, título e
+   botões à direita (senão as 3 capas enchem a tela e escondem os desenhos).
+   A partir de 600 px, viram três cartões lado a lado, com a capa em cima. */
+.gratis-card{border:1px solid #EFE6DC;border-radius:18px;overflow:hidden;display:grid;
+  grid-template-columns:clamp(72px,22vw,96px) 1fr;gap:12px;align-items:center;padding:12px}
+.gratis-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px}
+.gratis-card .corpo{min-width:0}
+.gratis-card .imprimir-botoes{gap:6px}
+.gratis-card .imprimir-botoes a{font-size:.78rem;min-height:56px;padding:6px 4px}
+@media (min-width:600px){
+  .gratis-card{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0}
+  .gratis-card img{border-radius:0}
+  .gratis-card .corpo{padding:12px 14px 16px}
+}
+.gratis-card h3{font-size:1rem;font-weight:800;line-height:1.3}
+/* Os desenhos: 2 / 3 / 4 colunas (<600 / <800 / ≥800 px), folha branca 3:4. */
+.desenhos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+@media (min-width:600px){.desenhos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:800px){.desenhos{grid-template-columns:repeat(4,1fr)}}
+.desenho{text-decoration:none;color:var(--azul-noite)}
+.desenho .folha{display:block;aspect-ratio:3/4;background:#fff;border:1px solid #E8DDD2;border-radius:12px;
+  overflow:hidden;box-shadow:0 4px 12px rgba(13,27,42,.08)}
+.desenho img{width:100%;height:100%;object-fit:contain;display:block}
+.desenho strong{display:block;font-size:.88rem;font-weight:800;line-height:1.25;margin-top:6px}
+.todas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.botao-contorno{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;
+  border:2px solid var(--verde-pai);border-radius:999px;color:var(--verde-pai);font-weight:800;
+  text-decoration:none;font-size:.98rem;background:#fff;font-family:inherit;cursor:pointer}
+.todas small{font-size:.85rem;opacity:.7}
+/* A história na íntegra */
+.leitura{width:min(92%,680px);background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(27,45,79,.14);
+  margin:-40px auto 32px;padding:24px 24px 30px}
+.leitura .topo{display:flex;gap:16px;align-items:center}
+.leitura .topo img{width:clamp(76px,22vw,110px);height:auto;aspect-ratio:1/1;border-radius:16px;object-fit:cover;flex-shrink:0}
+.leitura .nota{font-size:.88rem;line-height:1.45;opacity:.75;margin-top:6px}
+.acoes-ler{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.botao-cheio{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;
+  border:0;border-radius:999px;background:var(--verde-pai);color:#fff;font-weight:800;font-size:.98rem;
+  font-family:inherit;cursor:pointer;text-decoration:none}
+.pagina{margin-top:22px;padding-top:16px;border-top:1px dashed #E8DDD2}
+.pagina .num{font-size:.75rem;font-weight:800;opacity:.45;letter-spacing:.08em}
+.pagina p{font-size:1.08rem;line-height:1.7;margin-top:6px}
+.pagina p.fala{color:var(--verde-pai)}   /* falas em Verde Pai, como no papel do app (D-IMP-7) */
+.fim-app{margin-top:28px;padding-top:20px;border-top:1px solid #EFE6DC}
+/* Na impressão: só a capa, o título e o texto. Somem o topo azul, os
+   botões e o convite do app; o fundo fica branco para gastar pouca tinta. */
+@media print{
+  .ceu,.acoes-ler,.nao-imprimir,footer{display:none!important}
+  body{background:#fff}
+  .leitura{box-shadow:none;margin:0;width:100%;padding:0}
+  .pagina p{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo azul: o app, o título da galeria, a explicação e as bandeiras -->
+<header class="ceu">
+  <a class="app" href="/">SameSTORY</a>
+  <h1>🖍️ Para imprimir</h1>
+  <p class="intro">Os desenhos de todas as histórias do SameSTORY, de graça, para imprimir em casa. É só tocar no desenho, imprimir e separar os lápis de cor. Sem cadastro e sem precisar do app.</p>
+  <nav class="bandeiras" aria-label="Idioma">
+    <a href="/colorir/" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="Português (Brasil)" class="ativa" aria-current="page">🇧🇷</a>
+    <a href="/pt-pt/colorir/" hreflang="pt-PT" lang="pt-PT" data-idioma="pt_PT" aria-label="Português (Portugal)">🇵🇹</a>
+    <a href="/en/coloring-pages/" hreflang="en" lang="en" data-idioma="en" aria-label="English">🇺🇸</a>
+    <a href="/es/dibujos-para-colorear/" hreflang="es" lang="es" data-idioma="es" aria-label="Español">🇪🇸</a>
+    <a href="/it/disegni-da-colorare/" hreflang="it" lang="it" data-idioma="it" aria-label="Italiano">🇮🇹</a>
+    <a href="/de/malvorlagen/" hreflang="de" lang="de" data-idioma="de" aria-label="Deutsch">🇩🇪</a>
+    <a href="/fr/coloriages/" hreflang="fr" lang="fr" data-idioma="fr" aria-label="Français">🇫🇷</a>
+    <a href="/nl/kleurplaten/" hreflang="nl" lang="nl" data-idioma="nl" aria-label="Nederlands">🇳🇱</a>
+  </nav>
+</header>
+
+<main class="largo">
+  <!-- 1) As 3 grátis, completas: colorir, atividades e a história -->
+  <section class="bloco">
+    <h2>3 histórias grátis, completas</h2>
+    <p class="sub">Além do desenho para colorir, estas têm um caderno de atividades e o texto inteiro, para ler em voz alta ou imprimir.</p>
+    <div class="gratis-grade">
+      <div class="gratis-card">
+        <img src="/img/capas/bebe_luca_zumbi_do_bem_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <div class="corpo">
+          <h3>Bebê Luca, o Zumbi do Bem</h3>
+          <div class="imprimir-botoes">
+            <a href="/imprimir/bebe_luca_zumbi_do_bem_01/colorir.pdf" target="_blank" rel="noopener" title="Página de colorir"><span class="ico" aria-hidden="true">🖍️</span>Colorir</a>
+            <a href="/imprimir/bebe_luca_zumbi_do_bem_01/atividades.pdf" target="_blank" rel="noopener" title="Caderno de atividades"><span class="ico" aria-hidden="true">✏️</span>Atividades</a>
+            <a href="/ler/bebe_luca_zumbi_do_bem_01/" title="A história para ler no papel"><span class="ico" aria-hidden="true">📖</span>História</a>
+          </div>
+        </div>
+      </div>
+      <div class="gratis-card">
+        <img src="/img/capas/veloz_a_tartaruga_ligeira_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <div class="corpo">
+          <h3>Veloz, a tartaruga ligeira</h3>
+          <div class="imprimir-botoes">
+            <a href="/imprimir/veloz_a_tartaruga_ligeira_01/colorir.pdf" target="_blank" rel="noopener" title="Página de colorir"><span class="ico" aria-hidden="true">🖍️</span>Colorir</a>
+            <a href="/imprimir/veloz_a_tartaruga_ligeira_01/atividades.pdf" target="_blank" rel="noopener" title="Caderno de atividades"><span class="ico" aria-hidden="true">✏️</span>Atividades</a>
+            <a href="/ler/veloz_a_tartaruga_ligeira_01/" title="A história para ler no papel"><span class="ico" aria-hidden="true">📖</span>História</a>
+          </div>
+        </div>
+      </div>
+      <div class="gratis-card">
+        <img src="/img/capas/fernando_o_lobisomem_vegano_01.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+        <div class="corpo">
+          <h3>Fernando, o Lobisomem Vegano</h3>
+          <div class="imprimir-botoes">
+            <a href="/imprimir/fernando_o_lobisomem_vegano_01/colorir.pdf" target="_blank" rel="noopener" title="Página de colorir"><span class="ico" aria-hidden="true">🖍️</span>Colorir</a>
+            <a href="/imprimir/fernando_o_lobisomem_vegano_01/atividades.pdf" target="_blank" rel="noopener" title="Caderno de atividades"><span class="ico" aria-hidden="true">✏️</span>Atividades</a>
+            <a href="/ler/fernando_o_lobisomem_vegano_01/" title="A história para ler no papel"><span class="ico" aria-hidden="true">📖</span>História</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) O desenho de colorir de todas as publicadas; o toque abre o PDF -->
+  <section class="bloco">
+    <h2>Páginas de colorir de todas as histórias</h2>
+    <p class="sub">Toque no desenho para abrir o PDF (folha A4).</p>
+    <div class="todas"><a class="botao-contorno" href="/imprimir/samestoryapp-colorir.pdf" target="_blank" rel="noopener">🖨️ Imprimir todas as páginas de colorir</a><small>22 páginas · 1,6 MB</small></div>
+    <div class="desenhos">
+      <a class="desenho" href="/imprimir/bebe_luca_zumbi_do_bem_01/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/bebe_luca_zumbi_do_bem_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Bebê Luca, o Zumbi do Bem</strong></a>
+      <a class="desenho" href="/imprimir/bebe_luca_zumbi_do_bem_02_no_parquinho/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/bebe_luca_zumbi_do_bem_02_no_parquinho/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Bebê Luca no parquinho</strong></a>
+      <a class="desenho" href="/imprimir/bebe_luca_zumbi_do_bem_03_e_o_gigante_arruaceiro/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/bebe_luca_zumbi_do_bem_03_e_o_gigante_arruaceiro/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Bebê Luca e o gigante arruaceiro</strong></a>
+      <a class="desenho" href="/imprimir/bebe_luca_zumbi_do_bem_04_vai_acampar/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/bebe_luca_zumbi_do_bem_04_vai_acampar/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Bebê Luca vai acampar</strong></a>
+      <a class="desenho" href="/imprimir/bebe_luca_zumbi_do_bem_05_chale_campo/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/bebe_luca_zumbi_do_bem_05_chale_campo/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Bebê Luca na casa de campo</strong></a>
+      <a class="desenho" href="/imprimir/veloz_a_tartaruga_ligeira_01/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/veloz_a_tartaruga_ligeira_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Veloz, a tartaruga ligeira</strong></a>
+      <a class="desenho" href="/imprimir/veloz_a_tartaruga_ligeira_02_e_a_raposa/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/veloz_a_tartaruga_ligeira_02_e_a_raposa/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Veloz e a raposa</strong></a>
+      <a class="desenho" href="/imprimir/veloz_a_tartaruga_ligeira_03_e_o_bolo_furtado/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/veloz_a_tartaruga_ligeira_03_e_o_bolo_furtado/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Veloz e o bolo furtado</strong></a>
+      <a class="desenho" href="/imprimir/veloz_a_tartaruga_ligeira_04_e_o_salvamento/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/veloz_a_tartaruga_ligeira_04_e_o_salvamento/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Veloz e o salvamento</strong></a>
+      <a class="desenho" href="/imprimir/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/veloz_a_tartaruga_ligeira_05_e_a_caixa_magica/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Veloz e a caixa mágica</strong></a>
+      <a class="desenho" href="/imprimir/fernando_o_lobisomem_vegano_01/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/fernando_o_lobisomem_vegano_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Fernando, o Lobisomem Vegano</strong></a>
+      <a class="desenho" href="/imprimir/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Fernando e o plano do bem</strong></a>
+      <a class="desenho" href="/imprimir/fernando_o_lobisomem_vegano_03_e_o_fast_food/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/fernando_o_lobisomem_vegano_03_e_o_fast_food/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Fernando e o fast food</strong></a>
+      <a class="desenho" href="/imprimir/fernando_o_lobisomem_vegano_04_e_o_desafio/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/fernando_o_lobisomem_vegano_04_e_o_desafio/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Fernando e o desafio</strong></a>
+      <a class="desenho" href="/imprimir/dudu_o_menino_do_contra_01/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/dudu_o_menino_do_contra_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Dudu, o menino do contra</strong></a>
+      <a class="desenho" href="/imprimir/dudu_02_nao_gosta_escovar_os_dentes/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/dudu_02_nao_gosta_escovar_os_dentes/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Dudu não quer escovar os dentes</strong></a>
+      <a class="desenho" href="/imprimir/dudu_03_vai_ao_supermercado/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/dudu_03_vai_ao_supermercado/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Dudu no mercado</strong></a>
+      <a class="desenho" href="/imprimir/dudu_04_e_as_ferramentas/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/dudu_04_e_as_ferramentas/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Dudu e as ferramentas</strong></a>
+      <a class="desenho" href="/imprimir/dudu_05_e_o_dia_chuvoso/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/dudu_05_e_o_dia_chuvoso/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Dudu e o dia chuvoso</strong></a>
+      <a class="desenho" href="/imprimir/homem_catenga_01/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/homem_catenga_01/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>A origem do Homem Catenga</strong></a>
+      <a class="desenho" href="/imprimir/homem_catenga_02_vespatron/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/homem_catenga_02_vespatron/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Homem Catenga e o VespaTRON</strong></a>
+      <a class="desenho" href="/imprimir/homem_catenga_03_escorpeao/colorir.pdf" target="_blank" rel="noopener"><span class="folha"><img src="/imprimir/homem_catenga_03_escorpeao/colorir.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span><strong>Homem Catenga e o EscorPEÃO</strong></a>
+    </div>
+  </section>
+
+  <!-- 3) O convite para o app -->
+  <section class="bloco">
+    <h2>Depois de colorir, leiam juntos.</h2>
+    <p class="sub">No app SameSTORY, você lê em voz alta e a criança acompanha as ilustrações: lado a lado, no mesmo aparelho, ou cada um no seu, de qualquer distância.</p>
+    <a class="botao-play" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&amp;hl=pt_BR">Baixar no Google Play</a>
+  </section>
+</main>
+
+<footer><a href="/">Conheça o SameSTORY</a> · <a href="https://www.youtube.com/@samestoryappbr" rel="noopener" target="_blank">YouTube</a> · <a href="/privacidade.html">Política de privacidade</a></footer>
+<script>
+// Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
+document.addEventListener('click', function (ev) {
+  var link = ev.target.closest ? ev.target.closest('a[data-idioma]') : null;
+  if (!link) return;
+  try { localStorage.setItem('ss_idioma', link.getAttribute('data-idioma')); } catch (erro) {}
+});
+</script>
+</body>
+</html>

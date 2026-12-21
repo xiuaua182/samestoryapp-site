@@ -24,6 +24,11 @@
 #   idioma no título e outro no texto, e as outras línguas nem existiam
 #   para ele.
 #
+#   PARA IMPRIMIR (D-SITE-11): ele também copia as folhas de colorir e o
+#   caderno de atividades para imprimir/<id>/, junta todas as folhas num PDF
+#   só, fabrica a galeria "Para imprimir" (8 idiomas) e a história inteira
+#   das grátis (/ler/<id>/). Ver o BLOCO 3b.
+#
 #   O botão "Baixar no Google Play" carrega um "bilhetinho" (o referrer)
 #   dizendo QUAL estória trouxe a pessoa. O formato dele nunca muda
 #   (D-LINK-5) e é o mesmo nas 8 versões.
@@ -78,6 +83,12 @@ from gerar_home import (EM_BREVE, TEXTOS_EM_BREVE, SCRIPT_EM_BREVE,
 # Quais estórias têm página: as do catalog.json e as novas, que só existem
 # na nuvem, desde que agendadas ou no ar (D-UNI-13).
 from gerar_home import carregar_estorias
+# "Para imprimir" (D-SITE-11) e YouTube (D-SITE-12): a regra de quem mostra
+# o quê, os textos nos 8 idiomas e os endereços moram no gerar_home.py.
+from gerar_home import (TEXTOS_IMPRIMIR, itens_para_imprimir, imagem_de_colorir, caminho_ler,
+                        ordem_na_vitrine, arquivo_do_app, CAMINHO_IMPRIMIR, canal_youtube,
+                        link_play as link_play_da_pagina, ARQUIVO_TODAS, ENDERECO_TODAS,
+                        resumo_todas, APP)
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -262,7 +273,43 @@ __IR_PARA_O_IDIOMA__
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ===== Aparência da página (cores da marca) ===== */
+__CSS__
+</style>
+</head>
+<body>
+
+<!-- Faixa azul do topo: nome do app + frase + bandeiras -->
+<header class="ceu">
+  <div class="app">__APP__</div>
+  <div class="tagline">__TAGLINE__</div>
+  <nav class="bandeiras" aria-label="__ROTULO_IDIOMAS__">
+__BANDEIRAS__
+  </nav>
+</header>
+
+<!-- Cartão com capa, título, descrição e botão -->
+<main class="cartao">
+  <img class="capa" src="/e/__ID__/cover.webp" alt="__TITULO__" width="1024" height="1024">
+  <div class="conteudo">
+__SELOS__
+    <h1>__TITULO__</h1>__CHEGA_EM__
+    <p class="descricao">__DESCRICAO__</p>
+    <p class="como">__COMO__</p>
+    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
+__IMPRIMIR__
+  </div>
+</main>
+
+<footer><a href="__HOME__">__INICIO__</a> · <a href="__YOUTUBE__" rel="noopener" target="_blank">YouTube</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
+__LEMBRAR_IDIOMA__
+</body>
+</html>
+"""
+
+# O estilo comum das páginas que este script fabrica: a da estória, a
+# galeria "Para imprimir" e a história na íntegra (D-SITE-11). Fica num
+# lugar só para as três terem a mesma cara.
+CSS_COMUM = """/* ===== Aparência da página (cores da marca) ===== */
 :root{
   --bege:#FAF4EE;        /* fundo claro do app */
   --azul-noite:#1B2D4F;  /* azul das telas do filho */
@@ -339,37 +386,18 @@ h1{font-size:1.45rem;font-weight:800;line-height:1.25}
 
 footer{padding:0 16px 28px;font-size:.8rem;opacity:.65}
 footer a{color:var(--azul-noite)}
-@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
-</style>
-</head>
-<body>
 
-<!-- Faixa azul do topo: nome do app + frase + bandeiras -->
-<header class="ceu">
-  <div class="app">__APP__</div>
-  <div class="tagline">__TAGLINE__</div>
-  <nav class="bandeiras" aria-label="__ROTULO_IDIOMAS__">
-__BANDEIRAS__
-  </nav>
-</header>
-
-<!-- Cartão com capa, título, descrição e botão -->
-<main class="cartao">
-  <img class="capa" src="/e/__ID__/cover.webp" alt="__TITULO__" width="1024" height="1024">
-  <div class="conteudo">
-__SELOS__
-    <h1>__TITULO__</h1>__CHEGA_EM__
-    <p class="descricao">__DESCRICAO__</p>
-    <p class="como">__COMO__</p>
-    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
-  </div>
-</main>
-
-<footer><a href="__HOME__">__INICIO__</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
-__LEMBRAR_IDIOMA__
-</body>
-</html>
-"""
+/* Faixa "Para imprimir" (D-SITE-11): botões compactos lado a lado, como na
+   capa do app (D-IMP-12): ícone em cima, nome curto embaixo. Verde = grátis. */
+.imprimir{margin-top:22px;padding-top:18px;border-top:1px solid #EFE6DC}
+.imprimir-titulo{font-weight:800;font-size:.95rem}
+.imprimir-botoes{display:flex;gap:10px;margin-top:10px}
+.imprimir-botoes a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;text-decoration:none;color:var(--verde-pai);font-weight:800;
+  font-size:.85rem;border:2px solid var(--verde-pai);border-radius:14px;padding:8px 6px;text-align:center}
+.imprimir-botoes .ico{font-size:1.35rem;line-height:1}
+.imprimir-mais{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:800;color:var(--verde-pai)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }"""
 
 # O script de "ir para o idioma" e o de "lembrar a escolha" moram no
 # gerar_home.py (D-SITE-9) e são importados lá em cima.
@@ -404,6 +432,40 @@ def texto_da_parte(estoria, modelo):
     if isinstance(p, int) and isinstance(t, int) and t >= 2 and 1 <= p <= t:
         return modelo.format(p=p, t=t)
     return ""
+
+
+def botoes_de_imprimir(id_estoria, cod, itens, recuo="    "):
+    """Os botões compactos do "Para imprimir" (D-SITE-11), só os que a
+    estória tem: Colorir · Atividades · História. Os PDFs abrem numa aba
+    nova; a história abre a página dela, no mesmo idioma. O nome completo
+    ("Caderno de atividades") aparece ao segurar o dedo ou o mouse."""
+    TI = TEXTOS_IMPRIMIR[cod]
+    opcoes = [
+        ("colorir", "🖍️", f"/imprimir/{id_estoria}/colorir.pdf", TI["c_colorir"], TI["colorir"], True),
+        ("atividades", "✏️", f"/imprimir/{id_estoria}/atividades.pdf", TI["c_atividades"], TI["atividades"], True),
+        ("historia", "📖", caminho_ler(id_estoria, cod), TI["c_historia"], TI["historia"], False),
+    ]
+    links = []
+    for chave, icone, endereco, curto, longo, aba_nova in opcoes:
+        if chave not in itens:
+            continue
+        alvo = ' target="_blank" rel="noopener"' if aba_nova else ""
+        links.append(f'{recuo}  <a href="{endereco}"{alvo} title="{e(longo)}">'
+                     f'<span class="ico" aria-hidden="true">{icone}</span>{e(curto)}</a>')
+    return f'{recuo}<div class="imprimir-botoes">\n' + "\n".join(links) + f'\n{recuo}</div>'
+
+
+def faixa_imprimir(id_estoria, cod, itens):
+    """A faixa "Para imprimir" da página da estória, embaixo do botão da
+    Play. Estória sem nada para imprimir (ex.: "em breve") não tem faixa."""
+    if not itens:
+        return ""
+    TI = TEXTOS_IMPRIMIR[cod]
+    return (f'    <div class="imprimir">\n'
+            f'      <p class="imprimir-titulo">🖍️ {e(TI["titulo"])}</p>\n'
+            f'{botoes_de_imprimir(id_estoria, cod, itens, "      ")}\n'
+            f'      <a class="imprimir-mais" href="{CAMINHO_IMPRIMIR[cod]}">{e(TI["grade_h2"])} →</a>\n'
+            f'    </div>')
 
 
 def montar_versao(estoria, idioma):
@@ -473,6 +535,9 @@ def montar_versao(estoria, idioma):
                        f'{e(TEXTOS_HOME[cod]["btn_app_store"])}</a>')
 
     trocas = {
+        "__CSS__": CSS_COMUM,          # primeiro: o estilo entra antes das outras trocas
+        "__IMPRIMIR__": faixa_imprimir(id_estoria, cod, itens_para_imprimir(estoria)),
+        "__YOUTUBE__": canal_youtube(cod),
         "__HTML_LANG__": html_lang,
         "__OG_LOCALE__": og_locale,
         "__TITULO__": e(titulo),
@@ -535,6 +600,465 @@ def gerar_pagina(estoria):
 
 
 # -----------------------------------------------------------------------------
+# BLOCO 3b — PARA IMPRIMIR (D-SITE-11)
+#
+# Em palavras simples, este bloco:
+#   1) copia do app, para imprimir/<id>/, a folha de colorir (PDF), a
+#      miniatura do desenho e, nas grátis, o caderno de atividades;
+#   2) junta todas as folhas de colorir num PDF só (o "imprimir todas");
+#   3) fabrica a galeria "Para imprimir" nos 8 idiomas;
+#   4) fabrica a história na íntegra das grátis, nos 8 idiomas (/ler/<id>/);
+#   5) apaga de imprimir/ e ler/ o que não vale mais (ex.: uma estória que
+#      deixou de ser grátis perde o caderno e o texto inteiro no site).
+# Nada disso mora em /e/: o app do Android abre sozinho tudo o que começa
+# com /e/ (App Links), e o PDF nunca chegaria a abrir.
+# -----------------------------------------------------------------------------
+
+SITE = Path(__file__).parent
+PASTA_IMPRIMIR = SITE / "imprimir"
+PASTA_LER = SITE / "ler"
+
+# Arquivo no app → nome no site, e qual item ele serve.
+ARQUIVOS_DE_IMPRIMIR = [
+    ("colorir", "coloring.pdf", "colorir.pdf"),
+    ("colorir", "colorir_mini.webp", "colorir.webp"),
+    ("atividades", "atividades.pdf", "atividades.pdf"),
+]
+
+
+def copiar_para_imprimir(estoria, itens):
+    """Copia os arquivos de imprimir desta estória e devolve os nomes que
+    ficaram na pasta dela (para a faxina saber o que é sobra)."""
+    pasta = PASTA_IMPRIMIR / estoria["id"]
+    nomes = set()
+    for item, no_app, no_site in ARQUIVOS_DE_IMPRIMIR:
+        origem = arquivo_do_app(estoria, no_app)
+        if item in itens and origem.exists():
+            pasta.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(origem, pasta / no_site)
+            nomes.add(no_site)
+    return nomes
+
+
+# Roda no Python da "caixinha" do app (scripts/.venv), que tem o pypdf.
+# Junta as folhas na ordem dada. O resultado é sempre o mesmo, byte por
+# byte, para as mesmas folhas: rodar de novo sem mudança não muda o arquivo.
+_JUNTAR_PDFS = """
+import sys
+from pypdf import PdfWriter
+destino, origens = sys.argv[1], sys.argv[2:]
+saida = PdfWriter()
+for arquivo in origens:
+    saida.append(arquivo)
+saida.compress_identical_objects()
+saida.write(destino)
+"""
+
+
+def juntar_todas_as_folhas(estorias):
+    """O PDF com TODAS as folhas de colorir (D-SITE-11, item 7), na ordem
+    da galeria. Sem a biblioteca pypdf, o PDF antigo sai (ficaria velho)
+    e o botão "imprimir todas" some do site; o resto continua igual."""
+    import subprocess, tempfile
+    folhas = [str(arquivo_do_app(s, "coloring.pdf")) for s in estorias]
+    python = APP / "scripts" / ".venv" / "bin" / "python"
+    with tempfile.TemporaryDirectory() as tmp:
+        provisorio = Path(tmp) / "todas.pdf"
+        deu_certo = python.exists() and folhas and subprocess.run(
+            [str(python), "-c", _JUNTAR_PDFS, str(provisorio)] + folhas,
+            capture_output=True).returncode == 0
+        if not deu_certo:
+            if ARQUIVO_TODAS.exists():
+                ARQUIVO_TODAS.unlink()
+            print("  ⚠️  não consegui juntar as folhas (falta o pypdf na caixinha?): sem o botão 'imprimir todas'.")
+            print("      Para instalar: scripts/.venv/bin/python -m pip install pypdf==7.4.2  (na pasta do app)")
+            return
+        novo = provisorio.read_bytes()
+    PASTA_IMPRIMIR.mkdir(exist_ok=True)
+    if not ARQUIVO_TODAS.exists() or ARQUIVO_TODAS.read_bytes() != novo:
+        ARQUIVO_TODAS.write_bytes(novo)
+    print(f"  ✅ {ENDERECO_TODAS}: {len(folhas)} folhas, {len(novo) // 1024} KB")
+
+
+def hreflang_de(caminho_de):
+    """As 8 versões de uma página se apontando umas às outras; o inglês é o
+    padrão (x-default), como no resto do site. caminho_de(cod) → endereço."""
+    linhas = [f'<link rel="alternate" hreflang="{i[4]}" href="{DOMINIO}{caminho_de(i[0])}">' for i in IDIOMAS]
+    linhas.append(f'<link rel="alternate" hreflang="x-default" href="{DOMINIO}{caminho_de("en")}">')
+    return "\n".join(linhas)
+
+
+def bandeiras_de(caminho_de, cod):
+    """As bandeiras do topo, levando à mesma página nos outros idiomas."""
+    return "\n".join(
+        f'    <a href="{caminho_de(i[0])}" hreflang="{i[4]}" lang="{i[4]}" data-idioma="{i[0]}" aria-label="{i[6]}"'
+        + (' class="ativa" aria-current="page"' if i[0] == cod else "")
+        + f'>{i[2]}</a>'
+        for i in IDIOMAS)
+
+
+# O estilo que só a galeria e a história na íntegra usam (além do comum).
+CSS_IMPRIMIR = """
+.ceu a.app{color:#fff;text-decoration:none}
+.ceu h1{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;line-height:1.2;margin-top:12px}
+.ceu .intro{max-width:56ch;margin:10px auto 0;opacity:.9;font-size:.98rem;line-height:1.55}
+.largo{width:min(94%,980px);margin:-40px auto 32px}
+.bloco{background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(27,45,79,.10);padding:24px 22px 26px;margin-bottom:22px}
+.bloco h2{font-size:clamp(1.15rem,3vw,1.35rem);font-weight:800;line-height:1.25}
+.bloco .sub{margin-top:6px;font-size:.95rem;line-height:1.5;opacity:.8}
+/* As 3 grátis: uma coluna no celular, três a partir de 600 px. */
+.gratis-grade{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media (min-width:600px){.gratis-grade{grid-template-columns:repeat(3,1fr)}}
+/* No celular, cada grátis é uma linha: capa pequena à esquerda, título e
+   botões à direita (senão as 3 capas enchem a tela e escondem os desenhos).
+   A partir de 600 px, viram três cartões lado a lado, com a capa em cima. */
+.gratis-card{border:1px solid #EFE6DC;border-radius:18px;overflow:hidden;display:grid;
+  grid-template-columns:clamp(72px,22vw,96px) 1fr;gap:12px;align-items:center;padding:12px}
+.gratis-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px}
+.gratis-card .corpo{min-width:0}
+.gratis-card .imprimir-botoes{gap:6px}
+.gratis-card .imprimir-botoes a{font-size:.78rem;min-height:56px;padding:6px 4px}
+@media (min-width:600px){
+  .gratis-card{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0}
+  .gratis-card img{border-radius:0}
+  .gratis-card .corpo{padding:12px 14px 16px}
+}
+.gratis-card h3{font-size:1rem;font-weight:800;line-height:1.3}
+/* Os desenhos: 2 / 3 / 4 colunas (<600 / <800 / ≥800 px), folha branca 3:4. */
+.desenhos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+@media (min-width:600px){.desenhos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:800px){.desenhos{grid-template-columns:repeat(4,1fr)}}
+.desenho{text-decoration:none;color:var(--azul-noite)}
+.desenho .folha{display:block;aspect-ratio:3/4;background:#fff;border:1px solid #E8DDD2;border-radius:12px;
+  overflow:hidden;box-shadow:0 4px 12px rgba(13,27,42,.08)}
+.desenho img{width:100%;height:100%;object-fit:contain;display:block}
+.desenho strong{display:block;font-size:.88rem;font-weight:800;line-height:1.25;margin-top:6px}
+.todas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.botao-contorno{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;
+  border:2px solid var(--verde-pai);border-radius:999px;color:var(--verde-pai);font-weight:800;
+  text-decoration:none;font-size:.98rem;background:#fff;font-family:inherit;cursor:pointer}
+.todas small{font-size:.85rem;opacity:.7}
+/* A história na íntegra */
+.leitura{width:min(92%,680px);background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(27,45,79,.14);
+  margin:-40px auto 32px;padding:24px 24px 30px}
+.leitura .topo{display:flex;gap:16px;align-items:center}
+.leitura .topo img{width:clamp(76px,22vw,110px);height:auto;aspect-ratio:1/1;border-radius:16px;object-fit:cover;flex-shrink:0}
+.leitura .nota{font-size:.88rem;line-height:1.45;opacity:.75;margin-top:6px}
+.acoes-ler{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.botao-cheio{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;
+  border:0;border-radius:999px;background:var(--verde-pai);color:#fff;font-weight:800;font-size:.98rem;
+  font-family:inherit;cursor:pointer;text-decoration:none}
+.pagina{margin-top:22px;padding-top:16px;border-top:1px dashed #E8DDD2}
+.pagina .num{font-size:.75rem;font-weight:800;opacity:.45;letter-spacing:.08em}
+.pagina p{font-size:1.08rem;line-height:1.7;margin-top:6px}
+.pagina p.fala{color:var(--verde-pai)}   /* falas em Verde Pai, como no papel do app (D-IMP-7) */
+.fim-app{margin-top:28px;padding-top:20px;border-top:1px solid #EFE6DC}
+/* Na impressão: só a capa, o título e o texto. Somem o topo azul, os
+   botões e o convite do app; o fundo fica branco para gastar pouca tinta. */
+@media print{
+  .ceu,.acoes-ler,.nao-imprimir,footer{display:none!important}
+  body{background:#fff}
+  .leitura{box-shadow:none;margin:0;width:100%;padding:0}
+  .pagina p{break-inside:avoid}
+}"""
+
+
+MOLDE_GALERIA = """<!DOCTYPE html>
+<!-- Gerado pelo gerar_paginas_estorias.py (D-SITE-11). Não edite à mão. -->
+<html lang="__HTML_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+__HREFLANG__
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="__OG_LOCALE__">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__TITULO__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__DOMINIO__/og-capa.jpg">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+
+<!-- Topo azul: o app, o título da galeria, a explicação e as bandeiras -->
+<header class="ceu">
+  <a class="app" href="__HOME__">SameSTORY</a>
+  <h1>🖍️ __H1__</h1>
+  <p class="intro">__INTRO__</p>
+  <nav class="bandeiras" aria-label="__ROTULO_IDIOMAS__">
+__BANDEIRAS__
+  </nav>
+</header>
+
+<main class="largo">
+  <!-- 1) As 3 grátis, completas: colorir, atividades e a história -->
+  <section class="bloco">
+    <h2>__GRATIS_H2__</h2>
+    <p class="sub">__GRATIS_P__</p>
+    <div class="gratis-grade">
+__GRATIS__
+    </div>
+  </section>
+
+  <!-- 2) O desenho de colorir de todas as publicadas; o toque abre o PDF -->
+  <section class="bloco">
+    <h2>__GRADE_H2__</h2>
+    <p class="sub">__GRADE_P__</p>
+__TODAS__
+    <div class="desenhos">
+__DESENHOS__
+    </div>
+  </section>
+
+  <!-- 3) O convite para o app -->
+  <section class="bloco">
+    <h2>__APP_H2__</h2>
+    <p class="sub">__APP_P__</p>
+    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
+  </section>
+</main>
+
+<footer><a href="__HOME__">__INICIO__</a> · <a href="__YOUTUBE__" rel="noopener" target="_blank">YouTube</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
+__LEMBRAR_IDIOMA__
+</body>
+</html>
+"""
+
+
+MOLDE_LER = """<!DOCTYPE html>
+<!-- Gerado pelo gerar_paginas_estorias.py (D-SITE-11). Não edite à mão. -->
+<html lang="__HTML_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO_ABA__ · __MARCA__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+__HREFLANG__
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SameSTORY">
+<meta property="og:locale" content="__OG_LOCALE__">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__TITULO_ABA__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__DOMINIO__/e/__ID__/cover.webp">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+
+<header class="ceu">
+  <a class="app" href="__HOME__">SameSTORY</a>
+  <div class="tagline">__TAGLINE__</div>
+  <nav class="bandeiras" aria-label="__ROTULO_IDIOMAS__">
+__BANDEIRAS__
+  </nav>
+</header>
+
+<!-- A história: capa pequena, título e o texto completo, página a página.
+     O "Imprimir" usa a impressão do próprio navegador (que também salva em PDF). -->
+<main class="leitura">
+  <div class="topo">
+    <img src="/e/__ID__/cover.webp" alt="" width="1024" height="1024">
+    <div>
+      <h1 lang="__LANG_TEXTO__">__TITULO__</h1>
+      <p class="nota">__NOTA__</p>
+    </div>
+  </div>
+  <div class="acoes-ler">
+    <button class="botao-cheio" type="button" onclick="window.print()">🖨️ __IMPRIMIR__</button>
+__OUTROS_BOTOES__
+  </div>
+  <article lang="__LANG_TEXTO__">
+__PAGINAS__
+  </article>
+  <div class="fim-app nao-imprimir">
+    <p class="como">__COMO__</p>
+    <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
+  </div>
+</main>
+
+<footer><a href="__SOBRE_LINK__">__SOBRE__</a> · <a href="__HOME__">__INICIO__</a> · <a href="__YOUTUBE__" rel="noopener" target="_blank">YouTube</a> · <a href="/__POLITICA_ARQ__">__POLITICA__</a></footer>
+__LEMBRAR_IDIOMA__
+</body>
+</html>
+"""
+
+
+def preencher(molde, trocas):
+    """Troca cada __LACUNA__ do molde pelo valor dela (o estilo primeiro)."""
+    for lacuna, valor in trocas.items():
+        molde = molde.replace(lacuna, valor)
+    return molde
+
+
+def botao_apple(cod, recuo="\n    "):
+    """O botão da App Store, quando o app estiver lá (D-SITE-8)."""
+    if APP_PUBLICADO and LINK_APP_STORE:
+        return f'{recuo}<a class="botao-play" href="{e(LINK_APP_STORE)}">{e(TEXTOS_HOME[cod]["btn_app_store"])}</a>'
+    return ""
+
+
+def gerar_galerias(estorias):
+    """A galeria "Para imprimir" nos 8 idiomas (D-SITE-11)."""
+    com_colorir = sorted((s for s in estorias if "colorir" in itens_para_imprimir(s)), key=ordem_na_vitrine)
+    gratis = [s for s in com_colorir if s.get("tier") == "free"]
+    for idioma in IDIOMAS:
+        cod, sufixo, _b, arquivo_politica, html_lang, og_locale, _n = idioma
+        TI, ui = TEXTOS_IMPRIMIR[cod], TEXTOS_UI[cod]
+        # As 3 grátis: capa, título (que leva à página da estória) e os botões.
+        cartoes_gratis = "\n".join(
+            f'      <div class="gratis-card">\n'
+            f'        <img src="/img/capas/{s["id"]}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">\n'
+            f'        <div class="corpo">\n'
+            f'          <h3>{e(texto_no_idioma(s, "title", sufixo))}</h3>\n'
+            f'{botoes_de_imprimir(s["id"], cod, itens_para_imprimir(s), "          ")}\n'
+            f'        </div>\n'
+            f'      </div>' for s in gratis)
+        # Os desenhos de todas as publicadas: o toque abre o PDF da folha.
+        desenhos = "\n".join(
+            f'      <a class="desenho" href="/imprimir/{s["id"]}/colorir.pdf" target="_blank" rel="noopener">'
+            f'<span class="folha"><img src="{imagem_de_colorir(s)}" alt="" width="360" height="480" loading="lazy" decoding="async"></span>'
+            f'<strong>{e(texto_no_idioma(s, "title", sufixo))}</strong></a>' for s in com_colorir)
+        resumo = resumo_todas(cod, len(com_colorir))
+        todas = "" if not resumo else (
+            f'    <div class="todas"><a class="botao-contorno" href="{ENDERECO_TODAS}" target="_blank" rel="noopener">'
+            f'🖨️ {e(TI["todas"])}</a><small>{e(resumo)}</small></div>')
+        caminho_de = lambda c: CAMINHO_IMPRIMIR[c]
+        pagina = preencher(MOLDE_GALERIA, {
+            "__CSS__": CSS_COMUM + "\n" + CSS_IMPRIMIR,
+            "__HTML_LANG__": html_lang, "__OG_LOCALE__": og_locale,
+            "__TITULO__": e(TI["gal_title"]), "__DESC__": e(TI["gal_desc"]),
+            "__URL__": DOMINIO + CAMINHO_IMPRIMIR[cod], "__DOMINIO__": DOMINIO,
+            "__HREFLANG__": hreflang_de(caminho_de),
+            "__HOME__": ui["home"], "__H1__": e(TI["titulo"]), "__INTRO__": e(TI["gal_intro"]),
+            "__ROTULO_IDIOMAS__": e(ui["idiomas"]), "__BANDEIRAS__": bandeiras_de(caminho_de, cod),
+            "__GRATIS_H2__": e(TI["gratis_h2"]), "__GRATIS_P__": e(TI["gratis_p"]), "__GRATIS__": cartoes_gratis,
+            "__GRADE_H2__": e(TI["grade_h2"]), "__GRADE_P__": e(TI["grade_p"]),
+            "__TODAS__": todas, "__DESENHOS__": desenhos,
+            "__APP_H2__": e(TI["app_h2"]), "__APP_P__": e(TI["app_p"]),
+            "__LINK_PLAY__": e(link_play_da_pagina(cod)), "__BOTAO__": e(ui["botao"]),
+            "__BOTAO_APPLE__": botao_apple(cod),
+            "__INICIO__": e(ui["inicio"]), "__YOUTUBE__": canal_youtube(cod),
+            "__POLITICA_ARQ__": arquivo_politica, "__POLITICA__": e(ui["politica"]),
+            "__LEMBRAR_IDIOMA__": SCRIPT_LEMBRAR_IDIOMA.strip(),
+        })
+        destino = SITE / CAMINHO_IMPRIMIR[cod].strip("/") / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina, encoding="utf-8")
+    print(f"  ✅ galeria \"Para imprimir\" × {len(IDIOMAS)} idiomas: {len(com_colorir)} folhas, {len(gratis)} grátis")
+
+
+# Os marcadores de fala do leitor do app (D-IMP-7): linha que começa com
+# um deles sai em Verde Pai. O texto nunca é mudado: sai como está no arquivo.
+MARCADORES_DE_FALA = ("—", '"', "“", "«", "„")
+
+
+def texto_da_historia(estoria, cod):
+    """As páginas da história no idioma pedido, com o plano B do app
+    (o idioma → inglês → português, IdiomasLeitura.cadeiaDeFallback).
+    Devolve (o código do idioma que veio, a lista de páginas)."""
+    import json
+    for c in (cod, "en", "pt"):
+        arquivo = arquivo_do_app(estoria, f"story_{c}.json")
+        if arquivo.exists():
+            return c, json.loads(arquivo.read_text(encoding="utf-8"))["pages"]
+    return None, []
+
+
+def gerar_historia_inteira(estoria):
+    """A história na íntegra (D-SITE-11), uma página por idioma, em
+    /ler/<id>/ (português) e /ler/<id>/<idioma>/. Só das grátis."""
+    id_estoria = estoria["id"]
+    itens = itens_para_imprimir(estoria)
+    caminho_de = lambda c: caminho_ler(id_estoria, c)
+    lang_do_codigo = {i[0]: i[4] for i in IDIOMAS}
+    for idioma in IDIOMAS:
+        cod, sufixo, _b, arquivo_politica, html_lang, og_locale, _n = idioma
+        TI, ui = TEXTOS_IMPRIMIR[cod], TEXTOS_UI[cod]
+        veio, paginas = texto_da_historia(estoria, cod)
+        if not paginas:
+            print(f"  ⚠️  sem texto da história: {id_estoria} ({cod})")
+            continue
+        titulo = texto_no_idioma(estoria, "title", sufixo)
+        # Cada linha do texto vira um parágrafo; as falas ganham a cor verde.
+        blocos = []
+        for numero, pagina in enumerate(sorted(paginas, key=lambda p: p.get("pageNumber", 0)), start=1):
+            linhas = [l.strip() for l in pagina.get("text", "").split("\n") if l.strip()]
+            paragrafos = "\n".join(
+                f'      <p class="fala">{e(l)}</p>' if l.startswith(MARCADORES_DE_FALA) else f'      <p>{e(l)}</p>'
+                for l in linhas)
+            blocos.append(f'    <section class="pagina">\n      <div class="num" aria-hidden="true">{numero}</div>\n{paragrafos}\n    </section>')
+        # Colorir e atividades também à mão, ao lado do "Imprimir".
+        outros = "\n".join(
+            f'    <a class="botao-contorno" href="/imprimir/{id_estoria}/{arq}" target="_blank" rel="noopener">{icone} {e(TI[chave])}</a>'
+            for chave, icone, arq in (("c_colorir", "🖍️", "colorir.pdf"), ("c_atividades", "✏️", "atividades.pdf"))
+            if chave[2:] in itens)
+        pagina = preencher(MOLDE_LER, {
+            "__CSS__": CSS_COMUM + "\n" + CSS_IMPRIMIR,
+            "__HTML_LANG__": html_lang, "__OG_LOCALE__": og_locale, "__LANG_TEXTO__": lang_do_codigo[veio],
+            "__TITULO_ABA__": e(TI["ler_title"].format(titulo=titulo)), "__MARCA__": e(ui["marca"]),
+            "__DESC__": e(TI["ler_desc"].format(titulo=titulo)),
+            "__URL__": DOMINIO + caminho_de(cod), "__DOMINIO__": DOMINIO, "__ID__": id_estoria,
+            "__HREFLANG__": hreflang_de(caminho_de),
+            "__HOME__": ui["home"], "__TAGLINE__": e(ui["tagline"]),
+            "__ROTULO_IDIOMAS__": e(ui["idiomas"]), "__BANDEIRAS__": bandeiras_de(caminho_de, cod),
+            "__TITULO__": e(titulo), "__NOTA__": e(TI["ler_nota"]), "__IMPRIMIR__": e(TI["imprimir"]),
+            "__OUTROS_BOTOES__": outros, "__PAGINAS__": "\n".join(blocos),
+            "__COMO__": e(ui["como"]), "__LINK_PLAY__": e(link_play_da_estoria(id_estoria, cod)),
+            "__BOTAO__": e(ui["botao"]), "__BOTAO_APPLE__": botao_apple(cod),
+            "__SOBRE_LINK__": caminho(id_estoria, cod), "__SOBRE__": e(TI["sobre"]),
+            "__INICIO__": e(ui["inicio"]), "__YOUTUBE__": canal_youtube(cod),
+            "__POLITICA_ARQ__": arquivo_politica, "__POLITICA__": e(ui["politica"]),
+            "__LEMBRAR_IDIOMA__": SCRIPT_LEMBRAR_IDIOMA.strip(),
+        })
+        destino = SITE / caminho_de(cod).strip("/") / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina, encoding="utf-8")
+    print(f"  📖 /ler/{id_estoria}/ (+{len(IDIOMAS) - 1} idiomas)")
+
+
+def faxina(arquivos_validos, historias_validas):
+    """Apaga de imprimir/ e ler/ o que não vale mais. Essas duas pastas são
+    só deste script, então apagar a sobra é seguro (e o git guarda tudo).
+    Sem isso, uma estória que deixou de ser grátis continuaria com o texto
+    inteiro e o caderno no site."""
+    apagados = []
+    if PASTA_IMPRIMIR.exists():
+        for pasta in PASTA_IMPRIMIR.iterdir():
+            if not pasta.is_dir():
+                continue                      # o PDF de "todas" mora solto aqui
+            if pasta.name not in arquivos_validos:
+                shutil.rmtree(pasta)
+                apagados.append(f"imprimir/{pasta.name}/")
+                continue
+            for arquivo in pasta.iterdir():
+                if arquivo.name not in arquivos_validos[pasta.name]:
+                    arquivo.unlink()
+                    apagados.append(f"imprimir/{pasta.name}/{arquivo.name}")
+    if PASTA_LER.exists():
+        for pasta in PASTA_LER.iterdir():
+            if pasta.is_dir() and pasta.name not in historias_validas:
+                shutil.rmtree(pasta)
+                apagados.append(f"ler/{pasta.name}/")
+    if apagados:
+        print("  🧹 saiu do site (não vale mais):", ", ".join(apagados))
+
+
+# -----------------------------------------------------------------------------
 # BLOCO 4 — O PROGRAMA PRINCIPAL (o que roda de fato)
 # -----------------------------------------------------------------------------
 
@@ -550,6 +1074,7 @@ def main():
     estorias = carregar_estorias()
 
     geradas, puladas = 0, 0
+    arquivos_validos, historias_validas = {}, set()   # para a faxina (D-SITE-11)
     for estoria in estorias:
         # Pula estórias de teste (qualquer id com "dummy" no nome):
         if "dummy" in estoria["id"]:
@@ -558,6 +1083,22 @@ def main():
             continue
         gerar_pagina(estoria)
         geradas += 1
+        # Para imprimir (D-SITE-11): os arquivos e, nas grátis, a história inteira.
+        itens = itens_para_imprimir(estoria)
+        nomes = copiar_para_imprimir(estoria, itens)
+        if nomes:
+            arquivos_validos[estoria["id"]] = nomes
+        if "historia" in itens:
+            gerar_historia_inteira(estoria)
+            historias_validas.add(estoria["id"])
+
+    # O PDF com todas as folhas (antes da galeria: ela mostra o tamanho dele),
+    # a galeria nos 8 idiomas e a faxina do que não vale mais.
+    print()
+    publicadas = sorted((s for s in estorias if "colorir" in itens_para_imprimir(s)), key=ordem_na_vitrine)
+    juntar_todas_as_folhas(publicadas)
+    gerar_galerias(estorias)
+    faxina(arquivos_validos, historias_validas)
 
     # Avisa de pasta em e/ que não é de nenhuma estória do catálogo
     # (ex.: id antigo). O script não apaga nada sozinho: você decide.

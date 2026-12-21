@@ -113,6 +113,17 @@ h1{font-size:1.45rem;font-weight:800;line-height:1.25}
 
 footer{padding:0 16px 28px;font-size:.8rem;opacity:.65}
 footer a{color:var(--azul-noite)}
+
+/* Faixa "Para imprimir" (D-SITE-11): botões compactos lado a lado, como na
+   capa do app (D-IMP-12): ícone em cima, nome curto embaixo. Verde = grátis. */
+.imprimir{margin-top:22px;padding-top:18px;border-top:1px solid #EFE6DC}
+.imprimir-titulo{font-weight:800;font-size:.95rem}
+.imprimir-botoes{display:flex;gap:10px;margin-top:10px}
+.imprimir-botoes a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;text-decoration:none;color:var(--verde-pai);font-weight:800;
+  font-size:.85rem;border:2px solid var(--verde-pai);border-radius:14px;padding:8px 6px;text-align:center}
+.imprimir-botoes .ico{font-size:1.35rem;line-height:1}
+.imprimir-mais{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:800;color:var(--verde-pai)}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -145,10 +156,19 @@ Durante una passeggiata nel bosco, lui e i suoi amici mostri trovano un cervo fe
 L&#x27;amicizia sarà più forte della fame?</p>
     <p class="como">Tu leggi ad alta voce sul tuo dispositivo e tuo figlio segue le immagini sul suo, anche a distanza.</p>
     <a class="botao-play" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&amp;hl=it&amp;referrer=utm_source%3Dsamestoryapp%26utm_medium%3Dstory_page%26utm_content%3Dfernando_o_lobisomem_vegano_01">Scarica su Google Play</a>
+    <div class="imprimir">
+      <p class="imprimir-titulo">🖍️ Da stampare</p>
+      <div class="imprimir-botoes">
+        <a href="/imprimir/fernando_o_lobisomem_vegano_01/colorir.pdf" target="_blank" rel="noopener" title="Pagina da colorare"><span class="ico" aria-hidden="true">🖍️</span>Colorare</a>
+        <a href="/imprimir/fernando_o_lobisomem_vegano_01/atividades.pdf" target="_blank" rel="noopener" title="Quaderno di attività"><span class="ico" aria-hidden="true">✏️</span>Attività</a>
+        <a href="/ler/fernando_o_lobisomem_vegano_01/it/" title="La storia da leggere su carta"><span class="ico" aria-hidden="true">📖</span>Storia</a>
+      </div>
+      <a class="imprimir-mais" href="/it/disegni-da-colorare/">Disegni da colorare di tutte le storie →</a>
+    </div>
   </div>
 </main>
 
-<footer><a href="/it/">Scopri SameSTORY</a> · <a href="/informativa-privacy.html">Informativa sulla privacy</a></footer>
+<footer><a href="/it/">Scopri SameSTORY</a> · <a href="https://www.youtube.com/@samestoryapp" rel="noopener" target="_blank">YouTube</a> · <a href="/informativa-privacy.html">Informativa sulla privacy</a></footer>
 <script>
 // Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
 document.addEventListener('click', function (ev) {

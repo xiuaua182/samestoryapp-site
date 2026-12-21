@@ -136,6 +136,17 @@ h1{font-size:1.45rem;font-weight:800;line-height:1.25}
 
 footer{padding:0 16px 28px;font-size:.8rem;opacity:.65}
 footer a{color:var(--azul-noite)}
+
+/* Faixa "Para imprimir" (D-SITE-11): botões compactos lado a lado, como na
+   capa do app (D-IMP-12): ícone em cima, nome curto embaixo. Verde = grátis. */
+.imprimir{margin-top:22px;padding-top:18px;border-top:1px solid #EFE6DC}
+.imprimir-titulo{font-weight:800;font-size:.95rem}
+.imprimir-botoes{display:flex;gap:10px;margin-top:10px}
+.imprimir-botoes a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;text-decoration:none;color:var(--verde-pai);font-weight:800;
+  font-size:.85rem;border:2px solid var(--verde-pai);border-radius:14px;padding:8px 6px;text-align:center}
+.imprimir-botoes .ico{font-size:1.35rem;line-height:1}
+.imprimir-mais{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:800;color:var(--verde-pai)}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -168,10 +179,17 @@ Daquele dia em diante, o agreste ganhou um defensor de escamas e cauda.
 E ele vai precisar dela: milhares de gafanhotos estão chegando.</p>
     <p class="como">Você lê em voz alta no seu aparelho e seu filho acompanha as imagens no dele — mesmo à distância.</p>
     <a class="botao-play" href="https://play.google.com/store/apps/details?id=com.samestoryapp.app&amp;hl=pt_BR&amp;referrer=utm_source%3Dsamestoryapp%26utm_medium%3Dstory_page%26utm_content%3Dhomem_catenga_01">Baixar no Google Play</a>
+    <div class="imprimir">
+      <p class="imprimir-titulo">🖍️ Para imprimir</p>
+      <div class="imprimir-botoes">
+        <a href="/imprimir/homem_catenga_01/colorir.pdf" target="_blank" rel="noopener" title="Página de colorir"><span class="ico" aria-hidden="true">🖍️</span>Colorir</a>
+      </div>
+      <a class="imprimir-mais" href="/colorir/">Páginas de colorir de todas as histórias →</a>
+    </div>
   </div>
 </main>
 
-<footer><a href="/">Conheça o SameSTORY</a> · <a href="/privacidade.html">Política de privacidade</a></footer>
+<footer><a href="/">Conheça o SameSTORY</a> · <a href="https://www.youtube.com/@samestoryappbr" rel="noopener" target="_blank">YouTube</a> · <a href="/privacidade.html">Política de privacidade</a></footer>
 <script>
 // Lembra o idioma que a pessoa escolheu na faixa (D-SITE-9).
 document.addEventListener('click', function (ev) {

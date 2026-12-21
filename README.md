@@ -19,6 +19,31 @@ navegador; fora dos 8, para o inglês. A escolha feita na faixa de idiomas
 fica lembrada no navegador (D-SITE-9). As políticas, termos e "Sobre nós"
 continuam em 7 idiomas (Portugal usa as do Brasil).
 
+## Para imprimir e YouTube (D-SITE-11 e D-SITE-12)
+
+O `gerar_paginas_estorias.py` também cuida do "Para imprimir", com a mesma
+regra do app:
+
+- **Página de colorir de todas as histórias publicadas** (as "em breve" entram
+  quando forem liberadas e os scripts rodarem de novo). Os arquivos vêm do app
+  para `imprimir/<id>/` (`colorir.pdf`, `colorir.webp`).
+- **Só nas grátis:** o caderno (`imprimir/<id>/atividades.pdf`) e a história
+  inteira, para ler ou imprimir (`/ler/<id>/` e `/ler/<id>/<idioma>/`).
+- **Galeria** nos 8 idiomas: `/colorir/`, `/pt-pt/colorir/`,
+  `/en/coloring-pages/`, `/es/dibujos-para-colorear/`, `/it/disegni-da-colorare/`,
+  `/de/malvorlagen/`, `/fr/coloriages/`, `/nl/kleurplaten/`.
+- **Todas as folhas num PDF só** (`imprimir/samestoryapp-colorir.pdf`, ~1,5 MB).
+  Ele é montado pela biblioteca `pypdf`, que fica na caixinha do app. Se ela
+  faltar, o site sai sem o botão "imprimir todas". Para instalar, rode na
+  pasta do app: `scripts/.venv/bin/python -m pip install pypdf==7.4.2`.
+- **Nada disso fica dentro de `/e/`:** o app do Android abre sozinho tudo o
+  que começa com `/e/`, e aí o PDF não abriria.
+- As pastas `imprimir/` e `ler/` são só do script: ele mesmo apaga o que não
+  vale mais (por exemplo, uma história que deixou de ser grátis).
+
+Canais do YouTube: `@samestoryappbr` no português (Brasil e Portugal) e
+`@samestoryapp` nos outros idiomas (`canal_youtube()` no `gerar_home.py`).
+
 ## Estórias e personagens novos (D-UNI-13)
 
 Entram sozinhos: a estória, quando foi agendada ou liberada pelo
