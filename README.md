@@ -24,11 +24,12 @@ continuam em 7 idiomas (Portugal usa as do Brasil).
 O `gerar_paginas_estorias.py` também cuida do "Para imprimir", com a mesma
 regra do app:
 
-- **Página de colorir de todas as histórias publicadas** (as "em breve" entram
-  quando forem liberadas e os scripts rodarem de novo). Os arquivos vêm do app
-  para `imprimir/<id>/` (`colorir.pdf`, `colorir.webp`).
-- **Só nas grátis:** o caderno (`imprimir/<id>/atividades.pdf`) e a história
-  inteira, para ler ou imprimir (`/ler/<id>/` e `/ler/<id>/<idioma>/`).
+- **Página de colorir e caderno de atividades de todas as histórias publicadas**
+  (D-COLOR-17; as "em breve" entram quando forem liberadas e os scripts rodarem
+  de novo). Os arquivos vêm do app para `imprimir/<id>/` (`colorir.pdf`,
+  `colorir.webp`, `atividades.pdf`).
+- **Só nas grátis:** a história inteira, para ler ou imprimir (`/ler/<id>/` e
+  `/ler/<id>/<idioma>/`). O texto inteiro das pagas fica só no app, para assinante.
 - **Galeria** nos 8 idiomas: `/colorir/`, `/pt-pt/colorir/`,
   `/en/coloring-pages/`, `/es/dibujos-para-colorear/`, `/it/disegni-da-colorare/`,
   `/de/malvorlagen/`, `/fr/coloriages/`, `/nl/kleurplaten/`.

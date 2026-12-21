@@ -146,7 +146,12 @@ footer a{color:var(--azul-noite)}
 .desenhos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
 @media (min-width:600px){.desenhos{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:800px){.desenhos{grid-template-columns:repeat(4,1fr)}}
-.desenho{text-decoration:none;color:var(--azul-noite)}
+.desenho{display:flex;flex-direction:column}   /* o botão do caderno fica sempre no pé do cartão */
+.desenho a{text-decoration:none;color:var(--azul-noite)}
+.desenho > a:first-child{flex:1;margin-bottom:6px}
+/* O botãozinho do caderno embaixo de cada desenho (D-COLOR-17): 48 px de altura para o dedo. */
+.desenho a.desenho-ativ{display:flex;align-items:center;justify-content:center;min-height:48px;
+  border:2px solid var(--verde-pai);border-radius:12px;color:var(--verde-pai);font-weight:800;font-size:.85rem}
 .desenho .folha{display:block;aspect-ratio:3/4;background:#fff;border:1px solid #E8DDD2;border-radius:12px;
   overflow:hidden;box-shadow:0 4px 12px rgba(13,27,42,.08)}
 .desenho img{width:100%;height:100%;object-fit:contain;display:block}

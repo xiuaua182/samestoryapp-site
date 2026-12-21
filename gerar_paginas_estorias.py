@@ -604,12 +604,12 @@ def gerar_pagina(estoria):
 #
 # Em palavras simples, este bloco:
 #   1) copia do app, para imprimir/<id>/, a folha de colorir (PDF), a
-#      miniatura do desenho e, nas grátis, o caderno de atividades;
+#      miniatura do desenho e o caderno de atividades (de todas, D-COLOR-17);
 #   2) junta todas as folhas de colorir num PDF só (o "imprimir todas");
 #   3) fabrica a galeria "Para imprimir" nos 8 idiomas;
 #   4) fabrica a história na íntegra das grátis, nos 8 idiomas (/ler/<id>/);
 #   5) apaga de imprimir/ e ler/ o que não vale mais (ex.: uma estória que
-#      deixou de ser grátis perde o caderno e o texto inteiro no site).
+#      deixou de ser grátis perde o texto inteiro no site).
 # Nada disso mora em /e/: o app do Android abre sozinho tudo o que começa
 # com /e/ (App Links), e o PDF nunca chegaria a abrir.
 # -----------------------------------------------------------------------------
@@ -728,7 +728,12 @@ CSS_IMPRIMIR = """
 .desenhos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
 @media (min-width:600px){.desenhos{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:800px){.desenhos{grid-template-columns:repeat(4,1fr)}}
-.desenho{text-decoration:none;color:var(--azul-noite)}
+.desenho{display:flex;flex-direction:column}   /* o botão do caderno fica sempre no pé do cartão */
+.desenho a{text-decoration:none;color:var(--azul-noite)}
+.desenho > a:first-child{flex:1;margin-bottom:6px}
+/* O botãozinho do caderno embaixo de cada desenho (D-COLOR-17): 48 px de altura para o dedo. */
+.desenho a.desenho-ativ{display:flex;align-items:center;justify-content:center;min-height:48px;
+  border:2px solid var(--verde-pai);border-radius:12px;color:var(--verde-pai);font-weight:800;font-size:.85rem}
 .desenho .folha{display:block;aspect-ratio:3/4;background:#fff;border:1px solid #E8DDD2;border-radius:12px;
   overflow:hidden;box-shadow:0 4px 12px rgba(13,27,42,.08)}
 .desenho img{width:100%;height:100%;object-fit:contain;display:block}
@@ -928,11 +933,20 @@ def gerar_galerias(estorias):
             f'{botoes_de_imprimir(s["id"], cod, itens_para_imprimir(s), "          ")}\n'
             f'        </div>\n'
             f'      </div>' for s in gratis)
-        # Os desenhos de todas as publicadas: o toque abre o PDF da folha.
-        desenhos = "\n".join(
-            f'      <a class="desenho" href="/imprimir/{s["id"]}/colorir.pdf" target="_blank" rel="noopener">'
-            f'<span class="folha"><img src="{imagem_de_colorir(s)}" alt="" width="360" height="480" loading="lazy" decoding="async"></span>'
-            f'<strong>{e(texto_no_idioma(s, "title", sufixo))}</strong></a>' for s in com_colorir)
+        # Os desenhos de todas as publicadas: o toque no desenho abre a folha
+        # de colorir; embaixo, o botão do caderno de atividades, que também é
+        # de todas (D-COLOR-17). Link não pode ficar dentro de link, por isso
+        # o cartão é uma caixa com os dois lado a lado.
+        def cartao_desenho(s):
+            titulo = e(texto_no_idioma(s, "title", sufixo))
+            atividades = ""
+            if "atividades" in itens_para_imprimir(s):
+                atividades = (f'<a class="desenho-ativ" href="/imprimir/{s["id"]}/atividades.pdf" target="_blank" rel="noopener"'
+                              f' title="{e(TI["atividades"])}">✏️ {e(TI["c_atividades"])}</a>')
+            return (f'      <div class="desenho"><a href="/imprimir/{s["id"]}/colorir.pdf" target="_blank" rel="noopener" title="{e(TI["colorir"])}">'
+                    f'<span class="folha"><img src="{imagem_de_colorir(s)}" alt="" width="360" height="480" loading="lazy" decoding="async"></span>'
+                    f'<strong>{titulo}</strong></a>{atividades}</div>')
+        desenhos = "\n".join(cartao_desenho(s) for s in com_colorir)
         resumo = resumo_todas(cod, len(com_colorir))
         todas = "" if not resumo else (
             f'    <div class="todas"><a class="botao-contorno" href="{ENDERECO_TODAS}" target="_blank" rel="noopener">'
@@ -1035,7 +1049,7 @@ def faxina(arquivos_validos, historias_validas):
     """Apaga de imprimir/ e ler/ o que não vale mais. Essas duas pastas são
     só deste script, então apagar a sobra é seguro (e o git guarda tudo).
     Sem isso, uma estória que deixou de ser grátis continuaria com o texto
-    inteiro e o caderno no site."""
+    inteiro no site."""
     apagados = []
     if PASTA_IMPRIMIR.exists():
         for pasta in PASTA_IMPRIMIR.iterdir():
