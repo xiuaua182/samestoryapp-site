@@ -202,6 +202,27 @@ SCRIPT_EM_BREVE = """
 })();
 </script>"""
 
+# =============================================================================
+# IPHONE EM BREVE (D-CAMP-2) — a linha discreta embaixo dos botões do topo
+#
+# Leva à lista de espera, na página /baixar (gerar_baixar.py). O "#iphone" no
+# fim do endereço avisa que a pessoa quer a lista: sem ele, quem tocasse na
+# linha com um Android na mão seria mandado para a Play.
+# Quando LINK_APP_STORE for preenchido, a linha some sozinha (o botão da App
+# Store aparece no lugar).
+# =============================================================================
+LINK_LISTA_IPHONE = "/baixar/?origem=site#iphone"
+TEXTOS_IPHONE = {
+    "pt":    "No iPhone em breve · Avise-me",
+    "pt_PT": "No iPhone em breve · Avisem-me",
+    "en":    "Coming soon to iPhone · Notify me",
+    "es":    "Muy pronto en iPhone · Avísame",
+    "it":    "Presto su iPhone · Avvisami",
+    "de":    "Bald auf dem iPhone · Benachrichtigen",
+    "fr":    "Bientôt sur iPhone · Me prévenir",
+    "nl":    "Binnenkort op iPhone · Houd me op de hoogte",
+}
+
 # Ordem dos idiomas na faixa de troca. O português de Portugal (pt_PT) vem
 # logo depois do do Brasil (D-SITE-9).
 ORDEM = ["pt", "pt_PT", "en", "es", "it", "de", "fr", "nl"]
@@ -1841,6 +1862,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
 .heroi p.chamada {{ font-size:clamp(16px,2.4vw,20px); color:var(--texto-suave); margin:18px 0 28px; max-width:32ch; }}
 .acoes {{ display:flex; flex-wrap:wrap; gap:12px; }}
 .nota-loja {{ font-size:13.5px; color:var(--texto-suave); margin-top:14px; }}
+/* "No iPhone em breve · Avise-me" (D-CAMP-2): discreta, mas fácil de tocar */
+.linha-iphone a {{ display:inline-flex; align-items:center; min-height:48px; font-size:15px; font-weight:700; color:var(--verde-pai); }}
 .heroi-arte img {{ width:100%; filter:drop-shadow(0 18px 30px rgba(13,27,42,.14)); }}
 /* Selo verde do topo que leva às páginas de colorir (D-SITE-11) */
 .selo-topo {{ display:inline-flex; align-items:center; min-height:44px; margin-top:12px; padding:8px 16px;
@@ -2029,7 +2052,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {{ outline:3px soli
         <a class="botao botao-secundario" href="#como-funciona">{btn_como}</a>
       </div>
       <p class="nota-loja">{nota}</p>
-      <!-- D-SITE-11: o destaque das páginas de colorir, já no topo -->
+{linha_iphone}      <!-- D-SITE-11: o destaque das páginas de colorir, já no topo -->
       <a class="selo-topo" href="#imprimir">{imp_selo_topo}</a>
     </div>
     <div class="heroi-arte">
@@ -2356,6 +2379,9 @@ def montar(cod, catalogo):
         # entrada) leva a pessoa para o idioma dela; todas lembram a escolha.
         script_idioma=(script_porta_de_entrada(CAMINHO, cod) + "\n") if CAMINHO[cod] == "/" else "",
         script_lembrar=SCRIPT_LEMBRAR_IDIOMA,
+        # D-CAMP-2: a linha do iPhone, só enquanto o app não está na App Store.
+        linha_iphone="" if LINK_APP_STORE else
+            f'      <p class="linha-iphone"><a href="{LINK_LISTA_IPHONE}">{e(TEXTOS_IPHONE[cod])}</a></p>\n',
         # D-SITE-10: só entra se houver estória agendada na tabela EM_BREVE.
         script_em_breve=SCRIPT_EM_BREVE if EM_BREVE else "",
     )
@@ -2466,6 +2492,8 @@ def gravar_sitemap(catalogo):
                 paginas.append((DOMINIO + caminho_ler(s["id"], c), SITE / caminho_ler(s["id"], c).strip("/") / "index.html"))
     for c in ORDEM_FIXAS:
         paginas += [(f"{DOMINIO}/{arq}", SITE / arq) for arq in ARQ[c].values()]
+    # A /baixar fica de fora de propósito: é noindex (D-CAMP-2), e página que o
+    # Google não deve listar não entra no mapa.
     faltam = [str(a.relative_to(SITE)) for _u, a in paginas if not a.exists()]
     if faltam:
         print("  ⚠️  No sitemap, mas o arquivo não existe:", ", ".join(faltam))

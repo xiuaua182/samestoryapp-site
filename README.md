@@ -10,6 +10,7 @@ no repositório do app.
 ```bash
 python3 gerar_paginas_estorias.py   # as páginas /e/<id>/ das estórias (8 idiomas)
 python3 gerar_home.py               # a página principal (8 idiomas) e o sitemap.xml
+python3 gerar_baixar.py             # a página /baixar (o link da campanha)
 ```
 
 Os 8 idiomas: português do Brasil (na raiz, `/`), português de Portugal
@@ -71,6 +72,49 @@ delas. No dia e hora marcados, o selo e a frase somem sozinhos.
 - Hoje: Fernando 05 (01/01/2027), Bebê Luca 06 (01/02/2027) e Dudu 06
   (01/03/2027), sempre às 07:00 de Brasília.
 
+## O link da campanha: `/baixar` (D-CAMP-2)
+
+Um endereço só para anúncio, criador e matéria. No Android ele abre a Play, no
+iPhone mostra "em breve" e a lista de espera, no computador mostra os botões e
+um QR com a mesma origem:
+
+```
+https://samestoryapp.com/baixar?origem=<nome>&meio=<meio>
+```
+
+- **`origem`:** letras sem acento, números, `_` e `-`. **Use até 30 letras** (é o
+  limite da Apple; o app aceita até 36, e acima disso vira `site`). Não use
+  `samestoryapp`, `google_ads`, `organico`, `desconhecido` nem `outro`: o app já
+  usa esses nomes.
+- **`meio`:** `pago`, `criador`, `imprensa` ou `social`. Sem ele, ou com outra
+  palavra, vira `social`.
+- **Nunca ponha dado pessoal no link** (e-mail, telefone). Para um criador, use
+  o nome público do perfil.
+
+| Onde | Link |
+|---|---|
+| Anúncio do Google (app) | **não usa o `/baixar`**: o Google leva direto à Play e marca sozinho |
+| Impulsionar no Instagram | `samestoryapp.com/baixar?origem=insta_pago&meio=pago` |
+| Bio do Instagram | `samestoryapp.com/baixar?origem=insta_bio&meio=social` |
+| Um criador | `samestoryapp.com/baixar?origem=nome_do_perfil&meio=criador` |
+| Uma matéria | `samestoryapp.com/baixar?origem=nome_do_jornal&meio=imprensa` |
+
+A página não entra na busca do Google (`noindex`) nem no `sitemap.xml`, de
+propósito: ela é só passagem para a loja.
+
+**Lista de espera do iPhone:** enquanto `URL_LISTA_DE_ESPERA` (no topo do
+`gerar_baixar.py`) estiver vazia, o "Avise-me" abre um e-mail já escrito para
+nós. Com o endereço do formulário do Google ali, passa a abrir o formulário.
+
+**No dia em que o app chegar à App Store:**
+
+1. No topo do `gerar_baixar.py`: `IOS_NO_AR = True`, `ID_APP_STORE` com os
+   números do app e `CODIGO_PROVEDOR_APPLE` com o código da nossa conta.
+2. No topo do `gerar_home.py`: `LINK_APP_STORE` com o endereço do app (o botão
+   aparece e a linha "No iPhone em breve" some).
+3. Rode `python3 gerar_baixar.py`, `python3 gerar_paginas_estorias.py` e
+   `python3 gerar_home.py`, confira e publique.
+
 ## No dia do lançamento (D-SITE-8)
 
 ✅ **Feito em 17/12/2026:** o app está público na Google Play e a chave
@@ -84,6 +128,6 @@ Os botões "Disponível no Google Play" aparecem no topo e no fim da página, no
 idioma de cada página. Quem chegou por um link nosso (ex.: a memória
 compartilhada pelo app) leva junto, para a Play, a origem da visita.
 
-**Quando o app chegar à App Store:** ponha o endereço em `LINK_APP_STORE` (no
+**Quando o app chegar à App Store:** siga também a seção do `/baixar`, acima. Ponha o endereço em `LINK_APP_STORE` (no
 mesmo lugar do `gerar_home.py`), rode os dois scripts e publique. O botão
 "App Store" aparece ao lado do da Play.
