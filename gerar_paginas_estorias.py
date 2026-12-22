@@ -138,6 +138,8 @@ TEXTOS_UI = {
         "inicio": "Conheça o SameSTORY",
         "home": "/",
         "marca": "Na Mesma Estória",   # o nome do app em português, no título da aba
+        # O fim do título no Google: as palavras que os pais buscam (D-SITE-13).
+        "aba": ": história infantil | SameSTORY",
         "idiomas": "Idioma",
     },
     # Português de Portugal (D-SITE-9): vocabulário do app_pt_PT.arb.
@@ -152,6 +154,8 @@ TEXTOS_UI = {
         "inicio": "Conheça o SameSTORY",
         "home": "/pt-pt/",
         "marca": "Na Mesma Estória",   # a marca não muda (D-INT-8)
+        # O fim do título no Google: as palavras que os pais buscam (D-SITE-13).
+        "aba": ": história infantil | SameSTORY",
         "idiomas": "Idioma",
     },
     "en": {
@@ -249,7 +253,7 @@ MOLDE_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITULO__ · __MARCA__</title>
+<title>__TITULO____FIM_DA_ABA__</title>
 <meta name="description" content="__DESC_CURTA__">
 
 <!-- O endereço "oficial" desta página e as versões dela nos outros idiomas.
@@ -542,6 +546,8 @@ def montar_versao(estoria, idioma):
         "__OG_LOCALE__": og_locale,
         "__TITULO__": e(titulo),
         "__MARCA__": e(ui["marca"]),
+        # Idioma sem "aba" própria segue como antes: " · " e a marca (D-SITE-13).
+        "__FIM_DA_ABA__": e(ui.get("aba", " · " + ui["marca"])),
         "__DESC_CURTA__": e(desc_curta),
         "__URL__": DOMINIO + caminho(id_estoria, cod),
         "__HREFLANG__": hreflang,
