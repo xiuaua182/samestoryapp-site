@@ -23,7 +23,7 @@
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = {"pt": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/", "pt_PT": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/pt-pt/", "en": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/en/", "es": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/es/", "it": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/it/", "de": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/de/", "fr": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/fr/", "nl": "/e/veloz_a_tartaruga_ligeira_02_e_a_raposa/nl/"}, aqui = "pt", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.

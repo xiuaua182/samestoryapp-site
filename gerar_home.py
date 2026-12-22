@@ -641,8 +641,8 @@ TEXTOS = {
 # ----------------------------------------------------------------- PORTUGUÊS
 "pt": dict(
   html_lang="pt-BR", og_locale="pt_BR",
-  title='SameSTORY — Leia histórias com seu filho, lado a lado ou à distância',
-  description='Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância. Voz e vídeo grátis e ilimitados.',
+  title='Histórias infantis para ler juntos, perto ou à distância | SameSTORY',
+  description='Histórias infantis curtas para ler com seu filho na hora de dormir: lado a lado ou cada um no seu aparelho, na mesma página, de qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_title="SameSTORY — Ler juntos, mesmo distantes",
   og_desc='Você lê em voz alta e seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, de qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_alt="Um pai lê no celular dele e o filho, na cama, acompanha a mesma história no dele",
@@ -689,8 +689,8 @@ TEXTOS = {
         ("Avós que moram longe", "A vó lê, o neto vê as ilustrações e o rosto dela num cantinho da tela. Sem precisar segurar o telefone apontado para o livro."),
         ("Pais e mães separados", "Nas noites em que a criança está na outra casa, a leitura continua sendo um ritual seu — não uma ausência."),
         ("Família em outro país", "As histórias podem ser lidas em 8 idiomas. O adulto escolhe o idioma da leitura, e a criança acompanha as mesmas ilustrações.")],
-  est_sob="Histórias", est_h2="Personagens originais, escritos e ilustrados para este app.",
-  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. Histórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.",
+  est_sob="Histórias", est_h2="Histórias infantis originais, escritas e ilustradas para este app.",
+  est_p="Nada de conteúdo genérico: cada personagem nasceu aqui. São histórias curtas para dormir ou para qualquer pausa do dia: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.",
   parte_de="Parte {p} de {t}", fila_rotulo="Histórias de",
   personagens={
     "bebe_luca": ("Bebê Luca, o Zumbi do Bem", "Um zumbinho não tão doce que só quer fazer o bem, às vezes."),
@@ -1683,7 +1683,7 @@ def script_porta_de_entrada(versoes, aqui):
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = %s, aqui = "%s", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.

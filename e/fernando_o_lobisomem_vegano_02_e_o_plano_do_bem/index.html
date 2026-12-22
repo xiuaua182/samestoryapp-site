@@ -23,7 +23,7 @@
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = {"pt": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/", "pt_PT": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/pt-pt/", "en": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/en/", "es": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/es/", "it": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/it/", "de": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/de/", "fr": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/fr/", "nl": "/e/fernando_o_lobisomem_vegano_02_e_o_plano_do_bem/nl/"}, aqui = "pt", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.

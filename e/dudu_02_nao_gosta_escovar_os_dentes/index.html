@@ -23,7 +23,7 @@
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = {"pt": "/e/dudu_02_nao_gosta_escovar_os_dentes/", "pt_PT": "/e/dudu_02_nao_gosta_escovar_os_dentes/pt-pt/", "en": "/e/dudu_02_nao_gosta_escovar_os_dentes/en/", "es": "/e/dudu_02_nao_gosta_escovar_os_dentes/es/", "it": "/e/dudu_02_nao_gosta_escovar_os_dentes/it/", "de": "/e/dudu_02_nao_gosta_escovar_os_dentes/de/", "fr": "/e/dudu_02_nao_gosta_escovar_os_dentes/fr/", "nl": "/e/dudu_02_nao_gosta_escovar_os_dentes/nl/"}, aqui = "pt", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.

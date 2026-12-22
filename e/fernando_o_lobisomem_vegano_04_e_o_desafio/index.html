@@ -23,7 +23,7 @@
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = {"pt": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/", "pt_PT": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/pt-pt/", "en": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/en/", "es": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/es/", "it": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/it/", "de": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/de/", "fr": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/fr/", "nl": "/e/fernando_o_lobisomem_vegano_04_e_o_desafio/nl/"}, aqui = "pt", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.

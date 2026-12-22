@@ -25,8 +25,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SameSTORY — Leia histórias com seu filho, lado a lado ou à distância</title>
-<meta name="description" content="Leia em voz alta e seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, de qualquer distância. Voz e vídeo grátis e ilimitados.">
+<title>Histórias infantis para ler juntos, perto ou à distância | SameSTORY</title>
+<meta name="description" content="Histórias infantis curtas para ler com seu filho na hora de dormir: lado a lado ou cada um no seu aparelho, na mesma página, de qualquer distância. Voz e vídeo grátis e ilimitados.">
 <link rel="canonical" href="https://samestoryapp.com/">
 <!-- As 7 versões desta página se apontam umas às outras: assim o Google
      mostra a versão certa para quem busca em cada idioma. -->
@@ -43,7 +43,7 @@
 // Porta de entrada (D-SITE-9): leva quem chega de fora para o idioma certo.
 (function () {
   var versoes = {"pt": "/", "pt_PT": "/pt-pt/", "en": "/en/", "es": "/es/", "it": "/it/", "de": "/de/", "fr": "/fr/", "nl": "/nl/"}, aqui = "pt", padrao = "en";
-  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+  var robo = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whatsapp|google-inspectiontool|googleother/i.test(navigator.userAgent);
   var veioDoSite = document.referrer.indexOf(location.origin + "/") === 0;
   if (robo || veioDoSite) return;
   // 1) A escolha que a pessoa já fez na faixa de idiomas, se houver.
@@ -695,8 +695,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 <section class="faixa" id="estorias" style="background:#fff; border-top:1px solid var(--borda)">
   <div class="interno">
     <p class="sobrancelha">Histórias</p>
-    <h2>Personagens originais, escritos e ilustrados para este app.</h2>
-    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Nada de conteúdo genérico: cada personagem nasceu aqui. Histórias curtas: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.</p>
+    <h2>Histórias infantis originais, escritas e ilustradas para este app.</h2>
+    <p style="color:var(--texto-suave); max-width:62ch; margin-top:10px">Nada de conteúdo genérico: cada personagem nasceu aqui. São histórias curtas para dormir ou para qualquer pausa do dia: a maioria se lê em até 5 minutos. Toque numa capa para ver a história.</p>
     <div class="serie">
       <div class="serie-topo">
         <img src="/img/personagens/bebe_luca.webp" alt="" width="240" height="240" class="retrato" loading="lazy" decoding="async">
