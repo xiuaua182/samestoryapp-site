@@ -89,6 +89,10 @@ from gerar_home import (TEXTOS_IMPRIMIR, itens_para_imprimir, imagem_de_colorir,
                         ordem_na_vitrine, arquivo_do_app, CAMINHO_IMPRIMIR, canal_youtube,
                         link_play as link_play_da_pagina, ARQUIVO_TODAS, ENDERECO_TODAS,
                         resumo_todas, APP)
+# "Para conversar depois da história" (D-SITE-14): os textos moram num
+# arquivo só deles, para mudar uma frase sem mexer no código.
+from gerar_home import ainda_em_breve
+from textos_conversa import CONVERSA_PT, MAIS_HISTORIAS_PT
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -277,7 +281,7 @@ __IR_PARA_O_IDIOMA__
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 
 <style>
-__CSS__
+__CSS____CSS_CONVERSA__
 </style>
 </head>
 <body>
@@ -300,7 +304,7 @@ __SELOS__
     <p class="descricao">__DESCRICAO__</p>
     <p class="como">__COMO__</p>
     <a class="botao-play" href="__LINK_PLAY__">__BOTAO__</a>__BOTAO_APPLE__
-__IMPRIMIR__
+__IMPRIMIR____CONVERSA__
   </div>
 </main>
 
@@ -472,6 +476,54 @@ def faixa_imprimir(id_estoria, cod, itens):
             f'    </div>')
 
 
+# O estilo do bloco de conversa. Só entra na página que tem o bloco: assim as
+# outras páginas não mudam nada (nem a data delas no sitemap).
+CSS_CONVERSA = """
+/* "Para conversar depois da história" (D-SITE-14) */
+.conversa{margin-top:22px;padding-top:2px;border-top:1px solid #EFE6DC;line-height:1.55}
+.conversa h2{font-size:1.12rem;font-weight:800;line-height:1.3;margin:20px 0 8px}
+.conversa ul{padding-left:20px}
+.conversa li+li{margin-top:8px}
+.conversa a{color:var(--verde-pai);font-weight:800}
+.conversa .plano{margin-top:20px;font-size:.9rem}"""
+
+
+def outras_do_personagem(estoria, quantas=3):
+    """Até 3 outras histórias do mesmo personagem que já estão no app.
+    Começa pela seguinte na ordem e dá a volta: cada página aponta para
+    histórias diferentes. As "em breve" ficam de fora."""
+    todas = sorted((s for s in carregar_estorias() if s["characterId"] == estoria["characterId"]),
+                   key=lambda s: s.get("episodeNumber") or 0)
+    lugar = [s["id"] for s in todas].index(estoria["id"])
+    seguintes = todas[lugar + 1:] + todas[:lugar]
+    return [s for s in seguintes if not ainda_em_breve(s["id"])][:quantas]
+
+
+def bloco_conversa(estoria, cod):
+    """O bloco "Para conversar depois da história" (D-SITE-14): 3 perguntas,
+    um recado para o adulto, links para outras do personagem e o aviso do
+    plano. Só no português do Brasil; sem texto pronto, devolve vazio."""
+    textos = CONVERSA_PT.get(estoria["id"]) if cod == "pt" else None
+    if not textos:
+        return ""
+    perguntas = "\n".join(f"        <li>{e(p)}</li>" for p in textos["conversa"])
+    bloco = (f'\n    <section class="conversa">\n'
+             f'      <h2>Para conversar depois da história</h2>\n'
+             f'      <ul>\n{perguntas}\n      </ul>\n'
+             f'      <h2>{e(textos["pergunta"])}</h2>\n'
+             f'      <p>{e(textos["recado"])}</p>\n')
+    # Links para outras histórias do mesmo personagem.
+    nome, outras = MAIS_HISTORIAS_PT.get(estoria["characterId"]), outras_do_personagem(estoria)
+    if nome and outras:
+        links = "\n".join(f'        <li><a href="{caminho(s["id"], cod)}">{e(s["title"])}</a></li>' for s in outras)
+        bloco += f'      <h2>Mais histórias {e(nome)}</h2>\n      <ul>\n{links}\n      </ul>\n'
+    # Quem é grátis diz que é grátis; quem é do plano avisa, sem preço.
+    aviso = ("Esta é uma das 3 histórias grátis do app."
+             if estoria.get("tier") == "free" else
+             "Esta história faz parte do plano Estrela Cadente. O app tem 3 histórias grátis para começar.")
+    return bloco + f'      <p class="plano">{aviso}</p>\n    </section>'
+
+
 def montar_versao(estoria, idioma):
     """Monta o HTML de UMA versão (um idioma) de UMA estória."""
     cod, sufixo, _bandeira, arquivo_politica, html_lang, og_locale, _nome = idioma
@@ -538,7 +590,11 @@ def montar_versao(estoria, idioma):
         botao_apple = (f'\n    <a class="botao-play" href="{e(LINK_APP_STORE)}">'
                        f'{e(TEXTOS_HOME[cod]["btn_app_store"])}</a>')
 
+    conversa = bloco_conversa(estoria, cod)
+
     trocas = {
+        "__CSS_CONVERSA__": CSS_CONVERSA if conversa else "",
+        "__CONVERSA__": conversa,
         "__CSS__": CSS_COMUM,          # primeiro: o estilo entra antes das outras trocas
         "__IMPRIMIR__": faixa_imprimir(id_estoria, cod, itens_para_imprimir(estoria)),
         "__YOUTUBE__": canal_youtube(cod),
