@@ -35,8 +35,9 @@
 #   · UM plano só (D-TIER-17, 01/12/2026), pelo nome traduzido (D-INT-7):
 #     Estrela Cadente, Shooting Star, Estrella Fugaz, Stella Cadente,
 #     Sternschnuppe, Étoile Filante, Vallende Ster. Nunca "Lua" nem "Premium";
-#   · grátis = 3 estórias (Bebê Luca 01, Veloz 01, Fernando 01 — D-TIER-30,
-#     13/12/2026), as 3 também em movimento. Universo novo NÃO é grátis
+#   · grátis = 3 estórias (Dudu 01, Bebê Luca 01, Fernando 01 — D-TIER-32,
+#     26/12/2026; a Dudu 01 entrou no lugar da Veloz 01), as 3 também em
+#     movimento. Universo novo NÃO é grátis
 #     automaticamente: nunca dizer "a primeira de cada personagem";
 #   · estórias curtas: "a maioria se lê em até 5 minutos" (D-TIER-31). Não
 #     dizer "todas" nem "de 2 a 5 minutos": 4 das 25 passam de 5 minutos;
@@ -258,9 +259,10 @@ ARQ = {
 ARQ["pt_PT"] = ARQ["pt"]
 
 # Ordem dos personagens na página: primeiro os que têm estória grátis
-# (Bebê Luca, Veloz e Fernando — D-TIER-30). Os personagens NOVOS não entram
+# (Dudu, Bebê Luca e Fernando — D-TIER-32, 26/12/2026; o Dudu vem na frente
+# porque a Dudu 01 é a primeira história do app, D-ONB-12). Os personagens NOVOS não entram
 # aqui: vêm sozinhos da pasta universos/ do app, na frente destes (D-UNI-13).
-PERSONAGENS = ["bebe_luca", "veloz", "fernando_o_lobisomem_vegano", "dudu", "homem_catenga"]
+PERSONAGENS = ["dudu", "bebe_luca", "fernando_o_lobisomem_vegano", "veloz", "homem_catenga"]
 
 # =============================================================================
 # VÍDEOS — um por idioma (D-SITE-6). O mesmo vídeo da Play Store, no YouTube.
