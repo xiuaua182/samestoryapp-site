@@ -102,9 +102,15 @@ https://samestoryapp.com/baixar?origem=<nome>&meio=<meio>
 A página não entra na busca do Google (`noindex`) nem no `sitemap.xml`, de
 propósito: ela é só passagem para a loja.
 
-**Lista de espera do iPhone:** enquanto `URL_LISTA_DE_ESPERA` (no topo do
-`gerar_baixar.py`) estiver vazia, o "Avise-me" abre um e-mail já escrito para
-nós. Com o endereço do formulário do Google ali, passa a abrir o formulário.
+**Lista de espera do iPhone (D-CAMP-3):** a pessoa escreve o e-mail na própria
+página, e ele cai no formulário do Google `SameSTORY - Lista de espera do iPhone`
+(os endereços estão em `FORMULARIO`, no topo do `gerar_baixar.py`).
+
+- **Não mude o texto das opções do formulário** (idiomas e a frase do "sim"): o
+  Google passaria a recusar os envios sem avisar ninguém.
+- **Uma vez por semana, faça um envio de teste** em `/baixar?origem=teste#iphone`,
+  confira em Formulários → Respostas e apague a resposta.
+- **Prazo prometido na política:** apagar a lista em até 30 dias depois do aviso.
 
 **No dia em que o app chegar à App Store:**
 

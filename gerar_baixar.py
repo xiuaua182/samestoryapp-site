@@ -18,7 +18,8 @@
 #
 # REGRAS:
 #   · sem rastreador, sem cookie e sem nada carregado de outro site (nem a
-#     fonte: a página usa a letra do próprio aparelho);
+#     fonte: a página usa a letra do próprio aparelho). A única coisa que SAI
+#     daqui é a lista de espera, e só quando a pessoa aperta "Avise-me";
 #   · sem preço e sem palavra de venda; texto para adulto;
 #   · a origem vai SÓ em utm_source, utm_medium e utm_campaign. O utm_content
 #     é das histórias e o utm_term é dos convites (D-LINK-11).
@@ -46,16 +47,30 @@ ID_APP_STORE = ''
 CODIGO_PROVEDOR_APPLE = ''
 
 # =============================================================================
-# LISTA DE ESPERA — o endereço do formulário do Google
+# LISTA DE ESPERA — o formulário do Google que serve de caixa de entrada
+# (D-CAMP-3)
 #
-#   Vazio = o botão "Avise-me" abre um e-mail já escrito para nós (é como o
-#   antigo "Avise-me quando lançar" funcionava).
-#   Preenchido = o botão abre o formulário. Se o endereço tiver {idioma}, o
-#   script troca pelo nome do idioma da página, e o formulário já abre com o
-#   idioma marcado. Exemplo:
-#     https://docs.google.com/forms/d/e/XXXX/viewform?usp=pp_url&entry.123={idioma}
+#   A pessoa preenche o e-mail na NOSSA página, no idioma dela, e a página
+#   envia para este formulário. Cada "entry.…" é o nome de uma pergunta lá
+#   dentro.
+#
+#   ⚠️ NÃO mude o texto das opções no formulário do Google (os idiomas e a
+#   frase do "sim"). Elas precisam ser iguais às daqui, letra por letra. Se
+#   não forem, o Google recusa o envio e a página não tem como saber.
+#
+#   Para ver e editar o formulário:
+#   https://docs.google.com/forms/d/15mRMml3JDI5OD8RjfUPVvFage_RO6LOQwZ_NtRefoOE/edit
 # =============================================================================
-URL_LISTA_DE_ESPERA = ''
+FORMULARIO = dict(
+    envio="https://docs.google.com/forms/d/e/1FAIpQLSdu07RmqKG7T7Fw3sEApzbZB8M3H4Xbvi6Bo8HuRor7go48Gg/formResponse",
+    email="emailAddress",             # o e-mail que a pessoa digitou
+    idioma="entry.1195332247",        # o idioma da página
+    aceite="entry.1827638885",        # a caixa "tenho 18 anos ou mais e aceito"
+    origem="entry.1677440736",        # de onde a pessoa veio (ex.: insta_bio)
+    sim="I am an adult and I agree / Sou adulto e aceito",
+)
+# As opções de idioma que existem no formulário do Google.
+IDIOMAS_DO_FORMULARIO = {"pt-BR", "pt-PT", "en", "es", "fr", "de", "it", "nl"}
 
 # O nome da campanha no bilhete da Play (é o mesmo para todas as origens).
 CAMPANHA = 'campanha_l'
@@ -66,8 +81,10 @@ CAMPANHA = 'campanha_l'
 #   and_titulo/and_texto .... Android, enquanto a Play abre
 #   ios_titulo/ios_texto .... iPhone, antes de o app chegar lá
 #   ap_titulo/ap_texto ...... iPhone, enquanto a App Store abre (chave ligada)
-#   lista_* , avisar ........ a lista de espera
-#   assunto/corpo ........... o e-mail já escrito
+#   lista_* , avisar ........ a lista de espera (avisar = o botão)
+#   rotulo/aceite ........... o campo do e-mail e a caixa de consentimento
+#   sucesso/erro ............ o recado depois de apertar o botão
+#   assunto/corpo ........... o e-mail já escrito (a reserva do formulário)
 # =============================================================================
 TEXTOS = {
  "pt": dict(
@@ -80,6 +97,9 @@ TEXTOS = {
   lista_titulo="No iPhone, em breve", lista_texto="Mandamos um e-mail quando ele chegar ao iPhone e ao iPad.",
   avisar="Avise-me", consentimento="Só para adultos. Usamos seu e-mail apenas para esse aviso.",
   politica="Política de Privacidade", ou="Ou escreva para", site="Conhecer o SameSTORY",
+  rotulo="Seu e-mail", aceite="Tenho 18 anos ou mais e aceito receber um e-mail quando o SameSTORY chegar ao iPhone e ao iPad.",
+  sucesso="Tudo certo! Avisaremos você quando o SameSTORY chegar à App Store.",
+  erro="Não foi possível enviar. Tente de novo ou escreva para contact@samestoryapp.com.",
   assunto="Avise-me quando o SameSTORY chegar ao iPhone",
   corpo="Quero receber um e-mail quando o SameSTORY chegar ao iPhone. Tenho 18 anos ou mais e autorizo o uso do meu e-mail só para esse aviso."),
  "pt_PT": dict(
@@ -92,6 +112,9 @@ TEXTOS = {
   lista_titulo="No iPhone, em breve", lista_texto="Enviamos um e-mail quando chegar ao iPhone e ao iPad.",
   avisar="Avisem-me", consentimento="Só para adultos. Usamos o seu e-mail apenas para este aviso.",
   politica="Política de Privacidade", ou="Ou escreva para", site="Conhecer o SameSTORY",
+  rotulo="O seu e-mail", aceite="Tenho 18 anos ou mais e aceito receber um e-mail quando o SameSTORY chegar ao iPhone e ao iPad.",
+  sucesso="Tudo certo! Avisaremos quando o SameSTORY chegar à App Store.",
+  erro="Não foi possível enviar. Tente novamente ou escreva para contact@samestoryapp.com.",
   assunto="Avisem-me quando o SameSTORY chegar ao iPhone",
   corpo="Quero receber um e-mail quando o SameSTORY chegar ao iPhone. Tenho 18 anos ou mais e autorizo o uso do meu e-mail apenas para este aviso."),
  "en": dict(
@@ -104,6 +127,9 @@ TEXTOS = {
   lista_titulo="Coming soon to iPhone", lista_texto="We'll send you an email when it arrives on iPhone and iPad.",
   avisar="Notify me", consentimento="Adults only. We use your email for this notice and nothing else.",
   politica="Privacy Policy", ou="Or write to", site="About SameSTORY",
+  rotulo="Your email", aceite="I am 18 or older and agree to receive one email when SameSTORY arrives on iPhone and iPad.",
+  sucesso="You're on the list! We'll email you when SameSTORY is on the App Store.",
+  erro="We couldn't send it. Try again or write to contact@samestoryapp.com.",
   assunto="Notify me when SameSTORY comes to iPhone",
   corpo="I would like to receive an email when SameSTORY comes to iPhone. I am 18 or older and I agree to my email being used for this notice only."),
  "es": dict(
@@ -116,6 +142,9 @@ TEXTOS = {
   lista_titulo="Muy pronto en iPhone", lista_texto="Te enviaremos un correo cuando llegue a iPhone y iPad.",
   avisar="Avísame", consentimento="Solo para adultos. Usamos tu correo únicamente para este aviso.",
   politica="Política de Privacidad", ou="O escribe a", site="Conocer SameSTORY",
+  rotulo="Tu correo electrónico", aceite="Tengo 18 años o más y acepto recibir un correo cuando SameSTORY llegue al iPhone y al iPad.",
+  sucesso="¡Listo! Te avisaremos cuando SameSTORY llegue a la App Store.",
+  erro="No se pudo enviar. Inténtalo de nuevo o escribe a contact@samestoryapp.com.",
   assunto="Avísenme cuando SameSTORY llegue a iPhone",
   corpo="Quiero recibir un correo cuando SameSTORY llegue a iPhone. Tengo 18 años o más y autorizo el uso de mi correo solo para este aviso."),
  "it": dict(
@@ -128,6 +157,9 @@ TEXTOS = {
   lista_titulo="Presto su iPhone", lista_texto="Ti mandiamo un'e-mail quando arriva su iPhone e iPad.",
   avisar="Avvisami", consentimento="Solo per adulti. Usiamo la tua e-mail soltanto per questo avviso.",
   politica="Informativa sulla privacy", ou="Oppure scrivi a", site="Scopri SameSTORY",
+  rotulo="La tua email", aceite="Ho almeno 18 anni e accetto di ricevere un'email quando SameSTORY arriverà su iPhone e iPad.",
+  sucesso="Fatto! Ti avviseremo quando SameSTORY sarà sull'App Store.",
+  erro="Invio non riuscito. Riprova o scrivi a contact@samestoryapp.com.",
   assunto="Avvisatemi quando SameSTORY arriva su iPhone",
   corpo="Vorrei ricevere un'e-mail quando SameSTORY arriva su iPhone. Ho almeno 18 anni e acconsento all'uso della mia e-mail solo per questo avviso."),
  "de": dict(
@@ -140,6 +172,9 @@ TEXTOS = {
   lista_titulo="Bald auf dem iPhone", lista_texto="Wir schreiben Ihnen eine E-Mail, sobald es für iPhone und iPad da ist.",
   avisar="Benachrichtigen", consentimento="Nur für Erwachsene. Wir nutzen Ihre E-Mail-Adresse ausschließlich für diese Nachricht.",
   politica="Datenschutzerklärung", ou="Oder schreiben Sie an", site="SameSTORY kennenlernen",
+  rotulo="Ihre E-Mail-Adresse", aceite="Ich bin mindestens 18 Jahre alt und möchte eine E-Mail erhalten, sobald SameSTORY für iPhone und iPad verfügbar ist.",
+  sucesso="Alles klar! Wir melden uns, sobald SameSTORY im App Store ist.",
+  erro="Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie an contact@samestoryapp.com.",
   assunto="Benachrichtigung: SameSTORY auf dem iPhone",
   corpo="Ich möchte eine E-Mail erhalten, sobald SameSTORY auf dem iPhone verfügbar ist. Ich bin mindestens 18 Jahre alt und willige ein, dass meine E-Mail-Adresse nur für diese Nachricht verwendet wird."),
  "fr": dict(
@@ -152,6 +187,9 @@ TEXTOS = {
   lista_titulo="Bientôt sur iPhone", lista_texto="Nous vous enverrons un e-mail à son arrivée sur iPhone et iPad.",
   avisar="Me prévenir", consentimento="Réservé aux adultes. Votre e-mail sert uniquement à cet avis.",
   politica="Politique de confidentialité", ou="Ou écrivez à", site="Découvrir SameSTORY",
+  rotulo="Votre e-mail", aceite="J'ai 18 ans ou plus et j'accepte de recevoir un e-mail lorsque SameSTORY arrivera sur iPhone et iPad.",
+  sucesso="C'est noté ! Nous vous préviendrons lorsque SameSTORY sera sur l'App Store.",
+  erro="L'envoi a échoué. Réessayez ou écrivez à contact@samestoryapp.com.",
   assunto="Prévenez-moi quand SameSTORY arrive sur iPhone",
   corpo="Je souhaite recevoir un e-mail quand SameSTORY arrivera sur iPhone. J'ai 18 ans ou plus et j'accepte que mon e-mail serve uniquement à cet avis."),
  "nl": dict(
@@ -164,16 +202,17 @@ TEXTOS = {
   lista_titulo="Binnenkort op iPhone", lista_texto="We sturen je een e-mail zodra het er is voor iPhone en iPad.",
   avisar="Houd me op de hoogte", consentimento="Alleen voor volwassenen. We gebruiken je e-mailadres uitsluitend voor dit bericht.",
   politica="Privacybeleid", ou="Of mail naar", site="Meer over SameSTORY",
+  rotulo="Je e-mailadres", aceite="Ik ben 18 jaar of ouder en wil één e-mail ontvangen zodra SameSTORY beschikbaar is voor iPhone en iPad.",
+  sucesso="Gelukt! We mailen je zodra SameSTORY in de App Store staat.",
+  erro="Verzenden is niet gelukt. Probeer het opnieuw of mail naar contact@samestoryapp.com.",
   assunto="Laat me weten wanneer SameSTORY op iPhone komt",
   corpo="Ik wil graag een e-mail ontvangen wanneer SameSTORY op iPhone komt. Ik ben 18 jaar of ouder en ga ermee akkoord dat mijn e-mailadres alleen voor dit bericht wordt gebruikt."),
 }
 
 
-def link_da_lista(cod):
-    """Para onde vai o "Avise-me": o formulário, se houver; senão, um e-mail
-    já escrito, com o pedido e a autorização no idioma da pessoa."""
-    if URL_LISTA_DE_ESPERA:
-        return URL_LISTA_DE_ESPERA.replace("{idioma}", urllib.parse.quote(NOME_IDIOMA[cod]))
+def link_de_reserva(cod):
+    """A reserva do formulário: um e-mail já escrito, com o pedido e a
+    autorização no idioma da pessoa."""
     T = TEXTOS[cod]
     corpo = f'{T["corpo"]}\n\n({NOME_IDIOMA[cod]})'
     return "mailto:%s?subject=%s&body=%s" % (EMAIL, urllib.parse.quote(T["assunto"]), urllib.parse.quote(corpo))
@@ -386,7 +425,7 @@ function gerarQr(texto) {
   for (var i = 0; i < itens.length; i++) itens[i].textContent = T[itens[i].getAttribute('data-t')];
   peca('politica').href = T.link_politica;
   peca('site').href = T.link_site;
-  if (peca('avisar')) peca('avisar').href = T.link_lista;
+  if (peca('reserva-email')) peca('reserva-email').href = T.link_reserva;
 
   // 2) Os botões das lojas ganham a origem.
   var play = linkDaPlay(origem, meio);
@@ -417,6 +456,39 @@ function gerarQr(texto) {
     }
   }
   document.title = peca('titulo').textContent + ' | SameSTORY';
+  if (peca('lista-iphone')) prepararLista();
+
+  // A lista de espera (D-CAMP-3): envia o e-mail sem sair da página.
+  function prepararLista() {
+    var lista = peca('lista-iphone'), aviso = peca('lista-aviso'), botao = peca('avisar');
+    // O que a pessoa não precisa ver: o idioma da página e de onde ela veio.
+    peca('lista-idioma').value = T.lang;
+    peca('lista-origem').value = origem;
+    lista.addEventListener('submit', function (evento) {
+      // Navegador antigo demais: deixa o envio comum, que abre a página do Google.
+      if (!window.fetch || !window.URLSearchParams) return;
+      evento.preventDefault();                // não troca de página
+      if (botao.disabled) return;             // já está enviando
+      botao.disabled = true;                  // evita o clique duplo
+      aviso.textContent = '';
+      // "no-cors": o navegador envia, mas não deixa ler a resposta do Google.
+      // Aqui só sabemos se a internet falhou, não se o Google recusou.
+      // "omit": não manda junto nenhum cookie do Google.
+      fetch(lista.action, {
+        method: 'POST', mode: 'no-cors', credentials: 'omit',
+        body: new URLSearchParams(new FormData(lista))
+      }).then(function () {
+        lista.reset();                        // apaga o e-mail da tela
+        lista.hidden = true;                  // o recado entra no lugar do formulário
+        peca('reserva').hidden = true;
+        aviso.textContent = T.sucesso;
+        aviso.focus();                        // o leitor de tela continua daqui
+      }).catch(function () {                  // sem internet: mostra a reserva
+        aviso.textContent = T.erro;
+        botao.disabled = false;               // deixa tentar de novo
+      });
+    });
+  }
 
   // 4) Direto para a loja. "replace" = o botão Voltar não cai aqui de novo.
   if (ehRobo(agente)) return;
@@ -429,8 +501,22 @@ function gerarQr(texto) {
 BLOCO_LISTA = """<div id="iphone" class="lista">
       <h2 id="lista-titulo" data-t="lista_titulo">__T_lista_titulo__</h2>
       <p data-t="lista_texto">__T_lista_texto__</p>
-      <a class="botao" id="avisar" href="__LISTA__" data-t="avisar">__T_avisar__</a>
-      <p class="miudo"><span data-t="consentimento">__T_consentimento__</span> <a id="politica" href="__LINK_POLITICA__" data-t="politica">__T_politica__</a></p>__OU_EMAIL__
+      <!-- Sem JavaScript também funciona: abre a confirmação do Google. -->
+      <form id="lista-iphone" method="post" action="__F_envio__">
+        <label class="rotulo" for="lista-email" data-t="rotulo">__T_rotulo__</label>
+        <input id="lista-email" type="email" name="__F_email__" required autocomplete="email" maxlength="254">
+        <!-- A caixa começa desmarcada e é obrigatória. -->
+        <label class="aceite"><input type="checkbox" name="__F_aceite__" value="__F_sim__" required>
+          <span data-t="aceite">__T_aceite__</span></label>
+        <!-- Invisíveis: o idioma da página e a origem da visita. -->
+        <input type="hidden" id="lista-idioma" name="__F_idioma__" value="__T_lang__">
+        <input type="hidden" id="lista-origem" name="__F_origem__" value="site">
+        <button class="botao" id="avisar" type="submit" data-t="avisar">__T_avisar__</button>
+      </form>
+      <!-- Aqui aparece o "Tudo certo" ou o erro. Leitores de tela anunciam. -->
+      <p id="lista-aviso" role="status" tabindex="-1"></p>
+      <p class="miudo"><span data-t="consentimento">__T_consentimento__</span> <a id="politica" href="__LINK_POLITICA__" data-t="politica">__T_politica__</a></p>
+      <p class="miudo" id="reserva"><span data-t="ou">__T_ou__</span> <a id="reserva-email" href="__RESERVA__">__EMAIL__</a></p>
     </div>"""
 BLOCO_APPLE = """<div id="iphone"><a class="botao" id="apple" href="__APPLE__" data-t="apple">__T_apple__</a></div>"""
 
@@ -439,10 +525,6 @@ BLOCO_APPLE = """<div id="iphone"><a class="botao" id="apple" href="__APPLE__" d
 POLITICA_RODAPE = """
     <a id="politica" href="__LINK_POLITICA__" data-t="politica">__T_politica__</a>"""
 
-# Só no modo e-mail: o endereço escrito, para quem não tem programa de e-mail.
-OU_EMAIL = f"""
-      <p class="miudo"><span data-t="ou">__T_ou__</span> <a href="mailto:{EMAIL}">{EMAIL}</a></p>"""
-
 MOLDE = """<!DOCTYPE html>
 <!--
   SameSTORY — samestoryapp.com/baixar (D-CAMP-2)
@@ -450,6 +532,7 @@ MOLDE = """<!DOCTYPE html>
   O texto escrito aqui é o inglês (o padrão do site); o script do fim da
   página troca pelo idioma do navegador. Sem JavaScript, os botões são links
   comuns. Nada é carregado de outro site e não há cookie nem rastreador.
+  O e-mail da lista de espera só é enviado quando a pessoa aperta o botão.
 -->
 <html lang="en">
 <head>
@@ -493,9 +576,19 @@ p { font-size:16px; color:var(--texto-suave); }
   border:2px solid var(--verde-pai); border-radius:14px; background:var(--verde-pai); color:#fff; font-size:17px;
   font-weight:800; line-height:1.25; text-decoration:none; }
 .botao-secundario { background:transparent; color:var(--verde-pai); }
-a:focus-visible { outline:3px solid var(--coral); outline-offset:3px; border-radius:6px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--coral); outline-offset:3px; border-radius:6px; }
 .lista { background:#fff; border:1px solid var(--borda); border-radius:18px; padding:20px; }
-.lista .botao { margin:14px 0 10px; }
+.lista .botao { margin:14px 0 10px; font-family:inherit; cursor:pointer; }
+.lista .botao:disabled { opacity:.6; cursor:default; }
+/* O formulário: letra de 17px, porque abaixo de 16px o iPhone dá zoom sozinho. */
+#lista-iphone { margin-top:14px; text-align:start; }
+.rotulo { display:block; font-size:15px; font-weight:800; margin-bottom:6px; }
+#lista-email { width:100%; min-height:52px; padding:12px 14px; border:2px solid #8A7D6E; border-radius:12px;
+  background:#fff; color:var(--texto); font-family:inherit; font-size:17px; }
+.aceite { display:flex; align-items:flex-start; gap:12px; min-height:48px; padding:12px 0 4px; font-size:15px; cursor:pointer; }
+.aceite input { flex:none; width:24px; height:24px; accent-color:var(--verde-pai); }
+#lista-aviso { color:var(--texto); font-weight:800; overflow-wrap:break-word; outline:none; }
+#lista-aviso:not(:empty) { margin:14px 0; }
 .miudo { font-size:14px; }
 .miudo a, .rodape a { color:var(--verde-pai); font-weight:800; display:inline-flex; align-items:center; min-height:48px; }
 #qr { margin:0 auto 24px; }
@@ -538,8 +631,8 @@ def conferir_chaves():
         sys.exit("❌ IOS_NO_AR está ligado, mas ID_APP_STORE não tem o número do app. Nada foi mudado.")
     if CODIGO_PROVEDOR_APPLE and not re.fullmatch(r"\d+", CODIGO_PROVEDOR_APPLE):
         sys.exit("❌ CODIGO_PROVEDOR_APPLE deve ter só números. Nada foi mudado.")
-    if URL_LISTA_DE_ESPERA and not URL_LISTA_DE_ESPERA.startswith("https://"):
-        sys.exit("❌ URL_LISTA_DE_ESPERA deve começar com https://. Nada foi mudado.")
+    if {TEXTOS_HOME[c]["html_lang"] for c in ORDEM} != IDIOMAS_DO_FORMULARIO:
+        sys.exit("❌ Os idiomas do site e os do formulário do Google não batem. Nada foi mudado.")
     if IOS_NO_AR and not CODIGO_PROVEDOR_APPLE:
         print("  ⚠️  Sem CODIGO_PROVEDOR_APPLE: a App Store não vai contar de onde a pessoa veio.")
 
@@ -556,7 +649,7 @@ def montar():
         # O assunto e o corpo do e-mail já estão dentro do link; não se repetem.
         T = {k: v for k, v in TEXTOS[cod].items() if k not in ("assunto", "corpo")}
         T.update(lang=TEXTOS_HOME[cod]["html_lang"], play=TEXTOS_HOME[cod]["btn_play"],
-                 apple=TEXTOS_HOME[cod]["btn_app_store"], link_lista=link_da_lista(cod),
+                 apple=TEXTOS_HOME[cod]["btn_app_store"], link_reserva=link_de_reserva(cod),
                  link_politica="/" + ARQ[cod]["priv"], link_site=CAMINHO[cod])
         textos[cod] = T
     ingles = textos["en"]
@@ -568,9 +661,8 @@ def montar():
 
     html = MOLDE.replace("__BLOCO_IPHONE__", BLOCO_APPLE if IOS_NO_AR else BLOCO_LISTA)
     html = html.replace("__POLITICA_RODAPE__", POLITICA_RODAPE if IOS_NO_AR else "")
-    html = html.replace("__OU_EMAIL__", "" if URL_LISTA_DE_ESPERA else OU_EMAIL)
     trocas = {
-        "__LISTA__": e(ingles["link_lista"]),
+        "__RESERVA__": e(ingles["link_reserva"]), "__EMAIL__": EMAIL,
         "__APPLE__": f"https://apps.apple.com/app/apple-store/id{ID_APP_STORE}",
         "__PLAY__": e(f"{LINK_PLAY}&referrer={bilhete}"),
         "__LINK_SITE__": ingles["link_site"], "__LINK_POLITICA__": ingles["link_politica"],
@@ -578,6 +670,7 @@ def montar():
         "__PAGINA__": pagina, "__DOMINIO__": DOMINIO,
     }
     trocas.update({f"__T_{k}__": e(v) for k, v in ingles.items()})
+    trocas.update({f"__F_{k}__": e(v) for k, v in FORMULARIO.items()})
     for lacuna, valor in trocas.items():
         html = html.replace(lacuna, valor)
     sobra = re.findall(r"__(?!TEXTOS|CONFIG|SCRIPT)[A-Za-z_]+?__", html)
@@ -595,7 +688,7 @@ def main():
     destino.write_text(html, encoding="utf-8")
     print(f"  ✅ /baixar → baixar/index.html ({len(html.encode()) // 1024} KB)")
     print("  iPhone:", "vai para a App Store" if IOS_NO_AR else
-          "lista de espera por " + ("formulário" if URL_LISTA_DE_ESPERA else "e-mail (URL_LISTA_DE_ESPERA está vazia)"))
+          "lista de espera pelo formulário da página")
 
 
 if __name__ == "__main__":
