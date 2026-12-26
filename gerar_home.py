@@ -757,7 +757,7 @@ TEXTOS = {
 # tratamento por "o seu"/"si". Nomes dos personagens = title_pt_PT do catálogo.
 "pt_PT": dict(
   html_lang="pt-PT", og_locale="pt_PT",
-  title='SameSTORY — Leia histórias com o seu filho, lado a lado ou à distância',
+  title='Histórias infantis para ler em conjunto, perto ou à distância | SameSTORY',
   description='Lê em voz alta e o seu filho acompanha as ilustrações: lado a lado no mesmo aparelho ou cada um no seu, na mesma página, ao mesmo tempo, a qualquer distância. Voz e vídeo grátis e ilimitados.',
   og_title="SameSTORY — Ler juntos, mesmo à distância",
   og_desc='Lê em voz alta e o seu filho acompanha as ilustrações: juntinhos no mesmo aparelho ou cada um no seu, na mesma página, a qualquer distância. Voz e vídeo grátis e ilimitados.',
@@ -847,7 +847,7 @@ TEXTOS = {
 # ------------------------------------------------------------------- ENGLISH
 "en": dict(
   html_lang="en", og_locale="en_US",
-  title='SameSTORY — Read stories with your child, side by side or from afar',
+  title='Bedtime stories to read together, near or far | SameSTORY',
   description='Read aloud while your child follows the illustrations: side by side on one device, or each on their own, on the same page at the same moment, from any distance. Free, unlimited voice and video calls.',
   og_title="SameSTORY — Reading together, even apart",
   og_desc='You read aloud and your child follows the illustrations: snuggled up on one device, or each on their own, on the same page, from any distance. Free, unlimited voice and video calls.',
@@ -937,7 +937,7 @@ TEXTOS = {
 # ------------------------------------------------------------------- ESPAÑOL
 "es": dict(
   html_lang="es", og_locale="es_ES",
-  title='SameSTORY — Lee cuentos con tu hijo, juntos o a distancia',
+  title='Cuentos infantiles para leer juntos, cerca o a distancia | SameSTORY',
   description='Lee en voz alta y tu hijo sigue las ilustraciones: juntos en un solo dispositivo o cada uno en el suyo, en la misma página, al mismo tiempo, a cualquier distancia. Voz y video gratis e ilimitados.',
   og_title="SameSTORY — Leer juntos, aunque estén lejos",
   og_desc='Tú lees en voz alta y tu hijo sigue las ilustraciones: juntitos en un solo dispositivo o cada uno en el suyo, en la misma página, a cualquier distancia. Voz y video gratis e ilimitados.',
@@ -1027,7 +1027,7 @@ TEXTOS = {
 # ------------------------------------------------------------------- ITALIANO
 "it": dict(
   html_lang="it", og_locale="it_IT",
-  title='SameSTORY — Leggi storie con tuo figlio, vicini o a distanza',
+  title='Storie per bambini da leggere insieme, vicini o a distanza | SameSTORY',
   description='Leggi ad alta voce e tuo figlio segue le illustrazioni: vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, nello stesso momento, a qualsiasi distanza. Voce e video gratis e illimitati.',
   og_title="SameSTORY — Leggere insieme, anche lontani",
   og_desc='Tu leggi ad alta voce e tuo figlio segue le illustrazioni: vicini vicini su un solo dispositivo o ognuno sul suo, alla stessa pagina, a qualsiasi distanza. Voce e video gratis e illimitati.',
@@ -1117,7 +1117,7 @@ TEXTOS = {
 # -------------------------------------------------------------------- DEUTSCH
 "de": dict(
   html_lang="de", og_locale="de_DE",
-  title='SameSTORY — Gemeinsam vorlesen, nebeneinander oder aus der Ferne',
+  title='Geschichten zum Vorlesen für Kinder, nebeneinander oder aus der Ferne | SameSTORY',
   description='Sie lesen vor, Ihr Kind verfolgt die Bilder: nebeneinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, im selben Moment, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.',
   og_title="SameSTORY — Gemeinsam lesen, auch aus der Ferne",
   og_desc='Sie lesen vor, Ihr Kind verfolgt die Bilder: eng beieinander auf einem Gerät oder jeder auf seinem, auf derselben Seite, aus jeder Entfernung. Sprach- und Videoanrufe kostenlos und unbegrenzt.',
@@ -1207,7 +1207,7 @@ TEXTOS = {
 # ------------------------------------------------------------------- FRANÇAIS
 "fr": dict(
   html_lang="fr", og_locale="fr_FR",
-  title='SameSTORY — Lisez des histoires à votre enfant, côte à côte ou à distance',
+  title='Histoires du soir à lire ensemble, côte à côte ou à distance | SameSTORY',
   description='Lisez à voix haute pendant que votre enfant suit les illustrations : côte à côte sur un seul appareil ou chacun sur le sien, à la même page, au même moment, à toute distance. Voix et vidéo gratuites et illimitées.',
   og_title="SameSTORY — Lire ensemble, même à distance",
   og_desc='Vous lisez à voix haute et votre enfant suit les illustrations : blottis sur un seul appareil ou chacun sur le sien, à la même page, à toute distance. Voix et vidéo gratuites et illimitées.',
@@ -1297,7 +1297,7 @@ TEXTOS = {
 # ----------------------------------------------------------------- NEDERLANDS
 "nl": dict(
   html_lang="nl", og_locale="nl_NL",
-  title='SameSTORY — Voorlezen aan je kind, naast elkaar of op afstand',
+  title='Verhaaltjes voor het slapen gaan, naast elkaar of op afstand | SameSTORY',
   description='Lees hardop voor terwijl je kind de illustraties volgt: naast elkaar op één apparaat of ieder op het zijne, op dezelfde pagina, op hetzelfde moment, op elke afstand. Gratis en onbeperkt bellen met spraak en video.',
   og_title="SameSTORY — Samen lezen, ook op afstand",
   og_desc='Jij leest hardop voor en je kind volgt de illustraties: dicht tegen elkaar aan op één apparaat of ieder op het zijne, op dezelfde pagina, op elke afstand. Gratis en onbeperkt bellen met spraak en video.',

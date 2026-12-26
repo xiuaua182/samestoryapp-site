@@ -92,7 +92,7 @@ from gerar_home import (TEXTOS_IMPRIMIR, itens_para_imprimir, imagem_de_colorir,
 # "Para conversar depois da história" (D-SITE-14): os textos moram num
 # arquivo só deles, para mudar uma frase sem mexer no código.
 from gerar_home import ainda_em_breve
-from textos_conversa import CONVERSA_PT, MAIS_HISTORIAS_PT
+from textos_conversa import CONVERSA, ROTULOS
 
 # O "bilhetinho" (referrer) com o id da estória. O formato NUNCA muda (D-LINK-5).
 # O %3D e %26 são a forma "codificada" de = e & dentro de um link — obrigatório
@@ -173,6 +173,7 @@ TEXTOS_UI = {
         "inicio": "Discover SameSTORY",
         "home": "/en/",
         "marca": "SameSTORY",
+        "aba": ": bedtime story | SameSTORY",   # D-SITE-13
         "idiomas": "Language",
     },
     "es": {
@@ -186,6 +187,7 @@ TEXTOS_UI = {
         "inicio": "Conoce SameSTORY",
         "home": "/es/",
         "marca": "SameSTORY",
+        "aba": ": cuento infantil | SameSTORY",   # D-SITE-13
         "idiomas": "Idioma",
     },
     "it": {
@@ -199,6 +201,7 @@ TEXTOS_UI = {
         "inicio": "Scopri SameSTORY",
         "home": "/it/",
         "marca": "SameSTORY",
+        "aba": ": storia per bambini | SameSTORY",   # D-SITE-13
         "idiomas": "Lingua",
     },
     "de": {
@@ -212,6 +215,7 @@ TEXTOS_UI = {
         "inicio": "SameSTORY entdecken",
         "home": "/de/",
         "marca": "SameSTORY",
+        "aba": ": Geschichte zum Vorlesen | SameSTORY",   # D-SITE-13
         "idiomas": "Sprache",
     },
     "fr": {
@@ -225,6 +229,7 @@ TEXTOS_UI = {
         "inicio": "Découvrir SameSTORY",
         "home": "/fr/",
         "marca": "SameSTORY",
+        "aba": " : histoire du soir | SameSTORY",   # D-SITE-13
         "idiomas": "Langue",
     },
     "nl": {
@@ -238,6 +243,7 @@ TEXTOS_UI = {
         "inicio": "Ontdek SameSTORY",
         "home": "/nl/",
         "marca": "SameSTORY",
+        "aba": ": voorleesverhaal | SameSTORY",   # D-SITE-13
         "idiomas": "Taal",
     },
 }
@@ -499,29 +505,40 @@ def outras_do_personagem(estoria, quantas=3):
     return [s for s in seguintes if not ainda_em_breve(s["id"])][:quantas]
 
 
-def bloco_conversa(estoria, cod):
-    """O bloco "Para conversar depois da história" (D-SITE-14): 3 perguntas,
-    um recado para o adulto, links para outras do personagem e o aviso do
-    plano. Só no português do Brasil; sem texto pronto, devolve vazio."""
-    textos = CONVERSA_PT.get(estoria["id"]) if cod == "pt" else None
+def bloco_conversa(estoria, idioma):
+    """O bloco "Para conversar depois da história" (D-SITE-14), nos 8 idiomas:
+    3 perguntas, um recado para o adulto, links para outras do personagem e o
+    aviso do plano. Sem texto pronto naquele idioma, devolve vazio."""
+    cod, sufixo = idioma[0], idioma[1]
+    textos, R = CONVERSA[cod].get(estoria["id"]), ROTULOS[cod]
     if not textos:
         return ""
-    perguntas = "\n".join(f"        <li>{e(p)}</li>" for p in textos["conversa"])
+
+    def t(texto):
+        """Protege o texto. No francês, cola os sinais ? ! « » na palavra
+        vizinha, para nenhum cair sozinho na linha de baixo."""
+        if cod == "fr":
+            for sinal in ("?", "!", ":", "»"):
+                texto = texto.replace(" " + sinal, "\u00a0" + sinal)
+            texto = texto.replace("« ", "«\u00a0")
+        return e(texto)
+
+    perguntas = "\n".join(f"        <li>{t(p)}</li>" for p in textos["conversa"])
     bloco = (f'\n    <section class="conversa">\n'
-             f'      <h2>Para conversar depois da história</h2>\n'
+             f'      <h2>{t(R["titulo"])}</h2>\n'
              f'      <ul>\n{perguntas}\n      </ul>\n'
-             f'      <h2>{e(textos["pergunta"])}</h2>\n'
-             f'      <p>{e(textos["recado"])}</p>\n')
-    # Links para outras histórias do mesmo personagem.
-    nome, outras = MAIS_HISTORIAS_PT.get(estoria["characterId"]), outras_do_personagem(estoria)
-    if nome and outras:
-        links = "\n".join(f'        <li><a href="{caminho(s["id"], cod)}">{e(s["title"])}</a></li>' for s in outras)
-        bloco += f'      <h2>Mais histórias {e(nome)}</h2>\n      <ul>\n{links}\n      </ul>\n'
+             f'      <h2>{t(textos["pergunta"])}</h2>\n'
+             f'      <p>{t(textos["recado"])}</p>\n')
+    # Links para outras histórias do mesmo personagem, no mesmo idioma.
+    # Personagem novo, ainda sem subtítulo no ROTULOS, fica sem os links.
+    mais, outras = R["mais"].get(estoria["characterId"]), outras_do_personagem(estoria)
+    if mais and outras:
+        links = "\n".join(f'        <li><a href="{caminho(s["id"], cod)}">{e(texto_no_idioma(s, "title", sufixo))}</a></li>'
+                          for s in outras)
+        bloco += f'      <h2>{t(mais)}</h2>\n      <ul>\n{links}\n      </ul>\n'
     # Quem é grátis diz que é grátis; quem é do plano avisa, sem preço.
-    aviso = ("Esta é uma das 3 histórias grátis do app."
-             if estoria.get("tier") == "free" else
-             "Esta história faz parte do plano Estrela Cadente. O app tem 3 histórias grátis para começar.")
-    return bloco + f'      <p class="plano">{aviso}</p>\n    </section>'
+    aviso = R["gratis"] if estoria.get("tier") == "free" else R["plano"]
+    return bloco + f'      <p class="plano">{t(aviso)}</p>\n    </section>'
 
 
 def montar_versao(estoria, idioma):
@@ -590,7 +607,7 @@ def montar_versao(estoria, idioma):
         botao_apple = (f'\n    <a class="botao-play" href="{e(LINK_APP_STORE)}">'
                        f'{e(TEXTOS_HOME[cod]["btn_app_store"])}</a>')
 
-    conversa = bloco_conversa(estoria, cod)
+    conversa = bloco_conversa(estoria, idioma)
 
     trocas = {
         "__CSS_CONVERSA__": CSS_CONVERSA if conversa else "",
