@@ -228,8 +228,8 @@ TEXTOS_IPHONE = {
 # logo depois do do Brasil (D-SITE-9).
 ORDEM = ["pt", "pt_PT", "en", "es", "it", "de", "fr", "nl"]
 # As páginas fixas (políticas, termos, exclusão de conta, crianças, "Sobre
-# nós") existem só nestes 7: a versão de Portugal usa as do Brasil.
-ORDEM_FIXAS = [c for c in ORDEM if c != "pt_PT"]
+# nós") existem nos 8 idiomas (Portugal ganhou as suas no D-SITE-15).
+ORDEM_FIXAS = ORDEM
 NOME_IDIOMA = {"pt": "Português (Brasil)", "pt_PT": "Português (Portugal)", "en": "English",
                "es": "Español", "it": "Italiano", "de": "Deutsch", "fr": "Français", "nl": "Nederlands"}
 # A pasta de cada idioma no site: o português do Brasil fica na raiz (é o
@@ -255,8 +255,8 @@ ARQ = {
     "nl": dict(priv="privacybeleid.html", termos="gebruiksvoorwaarden.html", excluir="account-verwijderen.html",
                criancas="privacy-kinderen.html", sobre="over-ons.html"),
 }
-# Portugal ainda não tem páginas fixas próprias: o rodapé leva às do Brasil.
-ARQ["pt_PT"] = ARQ["pt"]
+# Portugal: os mesmos nomes de arquivo do Brasil, dentro de pt-pt/ (D-SITE-15).
+ARQ["pt_PT"] = {tipo: "pt-pt/" + arq for tipo, arq in ARQ["pt"].items()}
 
 # Ordem dos personagens na página: primeiro os que têm estória grátis
 # (Dudu, Bebê Luca e Fernando — D-TIER-32, 26/12/2026; o Dudu vem na frente
@@ -2432,12 +2432,11 @@ def carimbar_paginas_fixas():
     "carimbo" entre <!-- seo:inicio --> e <!-- seo:fim --> com:
       · a canônica: o endereço oficial dela (o GitHub também abre a mesma
         página sem o .html, e sem canônica o Google acha que são duas);
-      · o hreflang: as 7 versões dela, uma por idioma.
+      · o hreflang: as 8 versões dela, uma por idioma.
     A cada rodada o carimbo antigo sai e entra o novo, então rodar de novo
     nunca duplica nada. Rodou o gerar_sobre_nos.py? Rode este depois."""
     marca = re.compile(r"\n?<!-- seo:inicio.*?<!-- seo:fim -->\n?", re.S)
     trocadas = 0
-    # Só os 7 idiomas que têm página fixa própria (Portugal usa as do Brasil).
     for tipo in ARQ["pt"]:                      # priv, termos, excluir, criancas, sobre
         irmas = "\n".join(f'<link rel="alternate" hreflang="{TEXTOS[c]["html_lang"]}" href="{DOMINIO}/{ARQ[c][tipo]}">' for c in ORDEM_FIXAS)
         irmas += f'\n<link rel="alternate" hreflang="x-default" href="{DOMINIO}/{ARQ["en"][tipo]}">'
@@ -2478,7 +2477,7 @@ def gravar_sitemap(catalogo):
     """Mapa do site para o Google (o robots.txt aponta para ele): as 8 páginas
     principais, as 8 versões de cada estória (D-SITE-5/9), a galeria "Para
     imprimir" e a história na íntegra das grátis (D-SITE-11) e as páginas fixas
-    dos 7 idiomas, cada uma com a data da última mudança de verdade."""
+    dos 8 idiomas, cada uma com a data da última mudança de verdade."""
     paginas = [(DOMINIO + CAMINHO[c], SITE / CAMINHO[c].lstrip("/") / "index.html") for c in ORDEM]
     for s in catalogo:
         for c in ORDEM:

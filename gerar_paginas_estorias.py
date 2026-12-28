@@ -119,7 +119,7 @@ IDIOMAS = [
     # (código, sufixo, bandeira, política, idioma p/ Google, locale, nome)
     ("pt", "",    "🇧🇷", "privacidade.html",         "pt-BR", "pt_BR", "Português (Brasil)"),
     # Portugal (D-SITE-9): a política ainda é a do Brasil (não há versão própria).
-    ("pt_PT", "_pt_PT", "🇵🇹", "privacidade.html",   "pt-PT", "pt_PT", "Português (Portugal)"),
+    ("pt_PT", "_pt_PT", "🇵🇹", "pt-pt/privacidade.html", "pt-PT", "pt_PT", "Português (Portugal)"),
     ("en", "_en", "🇺🇸", "privacy.html",             "en",    "en_US", "English"),
     ("es", "_es", "🇪🇸", "privacidad.html",          "es",    "es_ES", "Español"),
     ("it", "_it", "🇮🇹", "informativa-privacy.html", "it",    "it_IT", "Italiano"),

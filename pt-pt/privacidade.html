@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- Português de Portugal (D-SITE-15). Página feita à mão: mudou a versão do Brasil? Mude esta também. -->
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Política de Privacidade — SameSTORY</title>
+<meta name="description" content="Política de Privacidade da aplicação SameSTORY: que dados recolhemos, como os usamos e quais são os seus direitos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-pai:#1A7A5E;
+    --azul-filho:#2A6DB5;
+    --coral:#E8604C;
+    --dourado:#D4A340;
+    --bege:#FAF4EE;
+    --tinta:#23312c;
+    --tinta-suave:#54635c;
+    --linha:#e7ddd2;
+    --branco:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bege);
+    color:var(--tinta);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--verde-pai);}
+  /* faixa de idioma */
+  .langbar{
+    background:var(--branco);
+    border-bottom:1px solid var(--linha);
+    padding:10px 20px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+  }
+  .langbar a{margin:0 8px;text-decoration:none;color:var(--tinta-suave);}
+  .langbar a.atual{color:var(--verde-pai);text-decoration:underline;}
+  /* cabeçalho */
+  header.topo{
+    background:linear-gradient(135deg,var(--verde-pai),#15614a);
+    color:#fff;
+    padding:54px 24px 46px;
+    text-align:center;
+  }
+  header.topo .marca{
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-size:14px;
+    opacity:.85;
+  }
+  header.topo h1{
+    margin:10px 0 6px;
+    font-size:30px;
+    font-weight:800;
+    line-height:1.2;
+  }
+  header.topo .data{font-size:14px;opacity:.85;}
+  /* corpo */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:36px 24px 80px;
+  }
+  .intro{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:24px 26px;
+    margin-bottom:28px;
+    font-size:17px;
+  }
+  h2{
+    font-size:21px;
+    font-weight:800;
+    color:var(--verde-pai);
+    margin:38px 0 12px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--linha);
+  }
+  h3{font-size:17px;font-weight:700;margin:20px 0 6px;}
+  p{margin:0 0 14px;}
+  ul{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:8px;}
+  strong{font-weight:700;}
+  /* destaque áudio */
+  .destaque{
+    background:#fff4f1;
+    border:1px solid #f6cabe;
+    border-left:5px solid var(--coral);
+    border-radius:12px;
+    padding:20px 22px;
+    margin:26px 0;
+  }
+  .destaque h2{border:none;color:var(--coral);margin:0 0 8px;font-size:19px;}
+  /* sumário */
+  nav.sumario{
+    background:var(--branco);
+    border:1px solid var(--linha);
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:8px;
+  }
+  nav.sumario p{font-weight:800;margin:0 0 10px;color:var(--verde-pai);}
+  nav.sumario ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:15px;}
+  nav.sumario a{text-decoration:none;}
+  nav.sumario a:hover{text-decoration:underline;}
+  /* tabela de dados */
+  table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top;}
+  th{background:#f1e9df;font-weight:700;}
+  /* rodapé */
+  footer{
+    border-top:1px solid var(--linha);
+    padding:28px 24px 40px;
+    text-align:center;
+    color:var(--tinta-suave);
+    font-size:14px;
+  }
+  .placeholder{background:#fff7df;border-bottom:1px dashed var(--dourado);padding:0 3px;font-weight:700;}
+  @media(max-width:560px){
+    nav.sumario ol{columns:1;}
+    header.topo h1{font-size:25px;}
+    body{font-size:16px;}
+  }
+</style>
+<!-- seo:inicio — posto pelo gerar_home.py (D-SITE-5); não edite à mão -->
+<link rel="canonical" href="https://samestoryapp.com/pt-pt/privacidade.html">
+<link rel="alternate" hreflang="pt-BR" href="https://samestoryapp.com/privacidade.html">
+<link rel="alternate" hreflang="pt-PT" href="https://samestoryapp.com/pt-pt/privacidade.html">
+<link rel="alternate" hreflang="en" href="https://samestoryapp.com/privacy.html">
+<link rel="alternate" hreflang="es" href="https://samestoryapp.com/privacidad.html">
+<link rel="alternate" hreflang="it" href="https://samestoryapp.com/informativa-privacy.html">
+<link rel="alternate" hreflang="de" href="https://samestoryapp.com/datenschutz.html">
+<link rel="alternate" hreflang="fr" href="https://samestoryapp.com/confidentialite.html">
+<link rel="alternate" hreflang="nl" href="https://samestoryapp.com/privacybeleid.html">
+<link rel="alternate" hreflang="x-default" href="https://samestoryapp.com/privacy.html">
+<!-- seo:fim -->
+</head>
+
+<body>
+
+<div class="langbar">
+  <a href="/privacidade.html">Português (Brasil)</a> ·
+  <a href="/pt-pt/privacidade.html" class="atual">Português (Portugal)</a> ·
+  <a href="/privacy.html">English</a> ·
+  <a href="/privacidad.html">Español</a> ·
+  <a href="/informativa-privacy.html">Italiano</a> ·
+  <a href="/datenschutz.html">Deutsch</a> ·
+  <a href="/confidentialite.html">Français</a> ·
+  <a href="/privacybeleid.html">Nederlands</a>
+</div>
+
+<header class="topo">
+  <div class="marca">SameSTORY</div>
+  <h1>Política de Privacidade</h1>
+  <div class="data">Última atualização: 28/12/2026</div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <p>O <strong>SameSTORY</strong> é uma aplicação que aproxima famílias à distância: um adulto lê uma história em voz alta enquanto a criança acompanha as ilustrações sincronizadas noutro aparelho. Esta política explica, de forma direta, <strong>que dados a app recolhe, porque os recolhe e quais são os seus direitos</strong>.</p>
+    <p>Levamos a privacidade a sério, em especial por se tratar de uma app usada por famílias com crianças. Não mostramos anúncios e não vendemos os seus dados.</p>
+  </div>
+
+  <nav class="sumario">
+    <p>Conteúdo</p>
+    <ol>
+      <li><a href="#quem">Quem somos</a></li>
+      <li><a href="#dados">Dados que recolhemos</a></li>
+      <li><a href="#audio">Voz e vídeo: não gravamos</a></li>
+      <li><a href="#uso">Como usamos os dados</a></li>
+      <li><a href="#compartilhamento">Com quem partilhamos</a></li>
+      <li><a href="#criancas">Crianças</a></li>
+      <li><a href="#permissoes">Permissões do aparelho</a></li>
+      <li><a href="#retencao">Durante quanto tempo guardamos</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#direitos">Os seus direitos</a></li>
+      <li><a href="#exclusao">Eliminação da conta e dos dados</a></li>
+      <li><a href="#alteracoes">Alterações</a></li>
+      <li><a href="#contato">Contacto</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="quem">1. Quem somos</h2>
+  <p>A aplicação SameSTORY é operada por Gustavo Silva, responsável pelo tratamento dos seus dados (o “responsável pelo tratamento”).</p>
+  <p>Para qualquer assunto relacionado com a privacidade, escreva para <a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a>.</p>
+
+  <h2 id="dados">2. Dados que recolhemos</h2>
+  <p>Recolhemos apenas o necessário para a app funcionar. A maioria das informações fica associada a uma conta (que pode ser anónima).</p>
+  <table>
+    <tr><th>Categoria</th><th>O que é</th></tr>
+    <tr><td><strong>Conta e identidade</strong></td><td>Pode usar a app de forma anónima (sem registo) ou criar uma conta com e-mail ou com a conta Google. Se se registar, guardamos o seu e-mail, opcionalmente um nome, e a sua <strong>data de nascimento</strong>, pedida para confirmar que quem cria a conta tem 18 anos ou mais. Não pedimos a idade nem a data de nascimento da criança. Se optar por indicar o nome da criança, ele é usado apenas para personalizar a experiência e fica guardado somente no aparelho do adulto.</td></tr>
+    <tr><td><strong>Emparelhamento de aparelhos</strong></td><td>Para ligar o aparelho do adulto ao da criança, geramos um código temporário e guardamos uma referência aos aparelhos emparelhados (nome dado ao aparelho, datas e estado da ligação).</td></tr>
+    <tr><td><strong>Atividade de leitura</strong></td><td>Que histórias foram lidas, quando e quantas vezes, e as suas histórias favoritas, para construir o seu histórico e o ecrã inicial.</td></tr>
+    <tr><td><strong>Avaliações de histórias</strong></td><td>Se criar uma conta e avaliar uma história com estrelas (de 1 a 5), guardamos essa nota. As notas dos utilizadores registados são combinadas numa <strong>média da comunidade por história</strong>, mostrada na app de forma agregada (soma e quantidade), <strong>sem identificar quem avaliou</strong>. A avaliação é feita apenas pelo adulto: a criança não avalia.</td></tr>
+    <tr><td><strong>Sessão de leitura em tempo real</strong></td><td>Enquanto leem juntos, sincronizamos a página atual e as reações (emojis) entre os dois aparelhos. Estes dados são temporários, só da sessão.</td></tr>
+    <tr><td><strong>Chamada de voz e vídeo</strong></td><td>Para os dois aparelhos se encontrarem, trocam endereços de rede (IP) através de um registo temporário, apagado quando a chamada termina. A voz e a imagem não passam por esse registo e não são guardadas (ver secção 3).</td></tr>
+    <tr><td><strong>Notificações</strong></td><td>Um identificador de notificação (token) do aparelho e o horário que definir para receber avisos. Guardamos também a informação técnica de as notificações estarem ou não permitidas naquele aparelho, para avisar o adulto quando um aviso não vai chegar.</td></tr>
+    <tr><td><strong>Subscrição e compras</strong></td><td>Se subscrever um plano, recebemos do Google Play e do RevenueCat a confirmação da compra: qual o plano e as datas de início e de validade. Não recebemos nem guardamos os dados do seu cartão.</td></tr>
+    <tr><td><strong>7 dias grátis</strong></td><td>Quando a sua conta começa os 7 dias grátis do plano Estrela Cadente, guardamos as datas de início e de fim, o estado (se já foram ativados) e o idioma da app. Só o nosso servidor lê e grava esse registo. Não pedimos cartão.</td></tr>
+    <tr><td><strong>Avisos de história nova por e-mail</strong></td><td>Guardamos a sua resposta à caixa “Quero saber por e-mail quando sair história nova” (sim ou não), a data e o idioma da app. A caixa começa desmarcada, e marcá-la nunca é condição para receber os 7 dias. Com a caixa marcada, também podemos escrever-lhe depois de os 7 dias acabarem.</td></tr>
+    <tr><td><strong>Localização aproximada</strong></td><td>A app não pede acesso à localização do aparelho. O serviço de análise estima a região (país e cidade aproximada) a partir do endereço de internet, que não fica guardado. Não recolhemos a localização precisa.</td></tr>
+    <tr><td><strong>Histórias guardadas no aparelho</strong></td><td>As histórias do plano pago são transferidas da internet quando as abre e ficam guardadas no aparelho, para abrirem mais depressa e funcionarem com uma ligação fraca. Pode apagá-las em Definições → “Histórias neste aparelho”.</td></tr>
+    <tr><td><strong>Utilização e diagnóstico (análise)</strong></td><td>Eventos anónimos de utilização (por exemplo: uma história foi aberta ou concluída, quanto tempo durou a leitura, que tamanho de texto foi lido, uma chamada de voz começou, a oferta dos 7 dias grátis foi vista, aceite ou iniciada) e relatórios de erro, para perceber o que funciona e melhorar a app. <strong>Não recolhemos o identificador de publicidade</strong> e não usamos estes dados para anúncios. O aparelho do adulto guarda quantas vezes os 7 dias começaram nele; o evento indica apenas se foi a primeira, a segunda ou mais, sem dizer de quem é a conta.</td></tr>
+    <tr><td><strong>Dados técnicos</strong></td><td>Informações básicas geradas automaticamente pelos serviços de base, como um identificador da instalação da app, o tipo de aparelho e o idioma.</td></tr>
+  </table>
+
+  <p id="crash-anonimo"><strong>Os relatórios de falha (crash) são sempre anónimos.</strong> Quando a app fecha inesperadamente, é enviado um relatório técnico automático: o ponto do código em que a falha ocorreu, o modelo do aparelho e a versão do sistema operativo. Esse relatório <strong>não leva o seu nome, o seu e-mail, o nome da criança nem qualquer identificador da sua conta</strong>: não conseguimos ligar um relatório de falha a uma pessoa. Serve apenas para corrigir o que falhou.</p>
+
+  <p id="lista-iphone"><strong>Lista de aviso do iPhone.</strong> Se pedir para ser avisado, guardamos o seu e-mail, o idioma da página, a origem da visita (por exemplo, “instagram”) e a data do pedido. Usamos isto só para enviar um e-mail quando o SameSTORY chegar ao iPhone e ao iPad. Os dados ficam no Google Forms e são apagados até 30 dias depois do aviso. Para sair da lista antes, escreva para <a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a>. A lista é só para adultos.</p>
+
+  <div class="destaque" id="audio">
+    <h2>3. Voz e vídeo: nós não gravamos</h2>
+    <p>A chamada de voz (funcionalidade opcional, <strong>gratuita e ilimitada</strong>) liga o microfone do adulto ao aparelho da criança <strong>ao vivo, em tempo real</strong>, sempre que o adulto quiser durante a utilização da app. Durante a chamada, o adulto pode ligar o <strong>vídeo</strong>: as câmaras dos dois aparelhos ligam-se ao mesmo tempo, e cada um vê o outro numa janela pequena. Só o adulto inicia a chamada e liga o vídeo; a criança não tem esses botões. Enquanto a câmara do aparelho da criança está ligada, ela vê a própria imagem no ecrã.</p>
+    <p>A voz e a imagem vão <strong>diretamente de um aparelho para o outro</strong>, <strong>encriptadas de ponta a ponta</strong>. Não passam pelos nossos servidores, <strong>não são gravadas, não são armazenadas e não são vistas nem ouvidas por nós</strong>. Quando os dois aparelhos não conseguem ligar-se diretamente, um serviço de retransmissão (Cloudflare) encaminha os dados já encriptados, sem conseguir ver nem ouvir o conteúdo.</p>
+    <p>Não guardamos fotografias, fotogramas ou miniaturas do vídeo, e não analisamos a imagem. A câmara desliga-se quando o adulto desliga o vídeo, quando a chamada termina ou quando a app sai do ecrã. Quando a chamada termina, não fica nenhuma cópia do que foi dito ou mostrado.</p>
+  </div>
+
+  <h2 id="uso">4. Como usamos os dados</h2>
+  <ul>
+    <li>Permitir a leitura partilhada e sincronizada entre os aparelhos;</li>
+    <li>Manter a sua conta, o seu histórico e as suas histórias favoritas;</li>
+    <li>Confirmar que quem cria a conta tem 18 anos ou mais;</li>
+    <li>Ativar o plano subscrito ou os 7 dias grátis;</li>
+    <li>Escrever-lhe, por e-mail, sobre os seus 7 dias grátis: antes de acabarem e, depois de acabarem, só se marcou a caixa dos e-mails de história nova;</li>
+    <li>Avisá-lo por e-mail quando sair uma história nova, só se marcou essa caixa;</li>
+    <li>Calcular e mostrar a nota média da comunidade por história, a partir das avaliações dos utilizadores registados;</li>
+    <li>Enviar a notificação de que o seu Sonhador quer ler consigo, dentro do horário que escolher;</li>
+    <li>Possibilitar a chamada de voz e de vídeo ao vivo durante a leitura;</li>
+    <li>Perceber a utilização de forma agregada e anónima, para corrigir problemas e melhorar a app;</li>
+    <li>Cumprir obrigações legais, quando aplicável.</li>
+  </ul>
+  <p>Estes e-mails vão só para o adulto que tem conta. Para deixar de os receber, basta responder a qualquer um deles, quando quiser.</p>
+
+  <h2 id="compartilhamento">5. Com quem partilhamos os dados</h2>
+  <p>Não vendemos os seus dados. Partilhamos o mínimo necessário com fornecedores de tecnologia que operam a infraestrutura da app, segundo os termos de privacidade deles:</p>
+  <ul>
+    <li><strong>Google (Firebase)</strong>: autenticação da conta, base de dados, sincronização em tempo real, notificações e análise. Consulte a privacidade da Google em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+    <li><strong>Cloudflare</strong>: retransmissão da chamada de voz e vídeo quando os dois aparelhos não conseguem ligar-se diretamente. Encaminha os dados já encriptados (sem acesso ao conteúdo) e, para isso, vê o endereço de rede (IP) dos aparelhos. Consulte <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+    <li><strong>RevenueCat</strong>: controlo do acesso ao plano Estrela Cadente, tanto nas subscrições como nos 7 dias grátis. Recebe o identificador da conta (um código) de todos os adultos registados, mesmo de quem não subscreve, e as datas do plano ou dos 7 dias. O aparelho da criança, que é anónimo, nunca é enviado ao RevenueCat. Consulte <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
+    <li><strong>Google Play</strong>: distribuição da app e serviços relacionados.</li>
+  </ul>
+  <p>A <strong>nota média da comunidade</strong> por história é mostrada a outros utilizadores dentro da app, sempre de forma agregada (um número e a quantidade de avaliações): nunca identificamos quem avaliou. Só aparece quando a história atinge um número mínimo de avaliações, para que ninguém fique exposto.</p>
+  <p>Estes fornecedores podem tratar dados fora do seu país. Usamos serviços que oferecem garantias adequadas para transferências internacionais.</p>
+
+  <h2 id="criancas">6. Crianças</h2>
+  <p>A app foi feita para ser <strong>configurada e gerida por um adulto responsável</strong>, que cria a conta e emparelha o aparelho da criança. Não recolhemos conscientemente dados pessoais diretamente de crianças para além do necessário para a leitura partilhada (como o estado da sessão e o emparelhamento do aparelho).</p>
+  <p>O aparelho da criança usa uma identidade anónima: a criança não inicia sessão e não indica nome, e-mail, fotografia nem idade. Nesse aparelho ficam apenas identificadores técnicos (o identificador de notificação e um identificador anónimo da instalação) e eventos anónimos de utilização. A chamada de voz e vídeo só liga aparelhos emparelhados pelo mesmo adulto; não existe contacto com desconhecidos. O vídeo só é ligado pelo adulto, e a imagem da criança existe apenas ao vivo, entre os dois aparelhos da família: não é gravada nem guardada.</p>
+  <p>Não mostramos publicidade, não fazemos anúncios personalizados e mantemos a análise em modo anónimo, com o identificador de publicidade desativado. Se é responsável por uma criança e acredita que recolhemos dados dela sem a devida autorização, contacte-nos para que os possamos eliminar. Os 7 dias grátis e os e-mails dizem respeito só ao adulto: nenhuma oferta aparece no aparelho da criança.</p>
+  <p>Realizámos uma <strong>avaliação de impacto sobre a proteção de dados (AIPD/DPIA)</strong> centrada na proteção de menores. Se é responsável por uma criança e quer mais pormenores sobre essa avaliação, contacte-nos.</p>
+
+  <p id="link-infantil">Preparámos também uma <a href="/pt-pt/privacidade-criancas.html">versão desta política para crianças</a>, escrita em linguagem simples para lerem consigo.</p>
+
+  <h2 id="permissoes">7. Permissões do aparelho</h2>
+  <ul>
+    <li><strong>Microfone</strong>: usado somente durante a chamada de voz ao vivo, quando a inicia. Sem chamada, o microfone não é acedido. Durante a chamada, uma notificação fixa mostra que ela está a decorrer.</li>
+    <li><strong>Notificações</strong>: para avisar o adulto quando a criança quer ler em conjunto.</li>
+    <li><strong>Câmara</strong>: para ler um código QR de emparelhamento, se optar por isso, e para o vídeo da chamada, quando o adulto o liga. Fora destes dois momentos, a câmara não é acedida.</li>
+  </ul>
+
+  <h2 id="retencao">8. Durante quanto tempo guardamos os dados</h2>
+  <p>Mantemos os dados da sua conta enquanto ela existir. Os códigos de emparelhamento são temporários (expiram em poucos minutos). Os dados da sessão em tempo real são efémeros. Quando elimina a sua conta (ver secção 11), removemos os dados associados, exceto os que tivermos de manter por obrigação legal. O registo dos 7 dias grátis e a sua resposta sobre os e-mails seguem a mesma regra. Os dados do aparelho da criança são apagados de imediato quando o adulto usa “Desassociar e apagar dados”. Nos aparelhos apenas desassociados, os dados são apagados automaticamente no prazo de 30 dias.</p>
+
+  <h2 id="seguranca">9. Segurança</h2>
+  <p>Usamos fornecedores reconhecidos, com transmissão encriptada e regras de acesso que limitam cada conta aos seus próprios dados. Nenhum sistema é 100% imune, mas trabalhamos para proteger as suas informações.</p>
+
+  <h2 id="direitos">10. Os seus direitos</h2>
+  <p>Nos termos do RGPD (Regulamento (UE) 2016/679), e de leis equivalentes, como a LGPD brasileira, quando aplicável, pode pedir: a confirmação e o acesso aos seus dados; a retificação de dados incompletos ou desatualizados; a anonimização ou o apagamento; a portabilidade; e informações sobre a partilha. Tem também o direito de apresentar reclamação a uma autoridade de controlo (em Portugal, a CNPD, Comissão Nacional de Proteção de Dados). Para exercer qualquer direito, escreva para <a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a>.</p>
+
+  <h2 id="exclusao">11. Eliminação da conta e dos dados</h2>
+  <p>Pode eliminar a sua conta e todos os dados associados em qualquer momento, de duas formas:</p>
+  <ul>
+    <li><strong>Pela app:</strong> O meu perfil → “Apagar a minha conta” → confirmar. A eliminação é imediata.</li>
+    <li><strong>Pela web:</strong> siga as instruções em <a href="/pt-pt/excluir-conta.html">samestoryapp.com/pt-pt/excluir-conta</a>.</li>
+  </ul>
+  <p>São apagados a conta (nome, e-mail, data de nascimento), a biblioteca, o histórico, as avaliações de histórias, o registo dos 7 dias grátis, a sua resposta sobre os e-mails e os dados de todos os aparelhos emparelhados. As avaliações da conta eliminada deixam de contar para a média da comunidade por história.</p>
+  <p>Para apagar só os dados do aparelho da criança, sem eliminar a sua conta: no aparelho do adulto, abra “Os seus aparelhos” → “Gerir aparelhos” → escolha o aparelho → “Desassociar e apagar dados”.</p>
+  <p>Eliminar a conta <strong>não cancela a subscrição do Google Play</strong>: cancele-a em Google Play → Pagamentos e subscrições, ou em “Gerir subscrição” na app, antes de eliminar a conta. Os registos de compra exigidos pelo Google Play e pela legislação fiscal podem continuar guardados pelo Google Play. Quando elimina a conta, também pedimos ao RevenueCat que apague o registo dela, com o identificador da conta e as datas do plano ou dos 7 dias. As memórias guardadas localmente no aparelho são apagadas ao desinstalar a app.</p>
+
+  <h2 id="alteracoes">12. Alterações a esta política</h2>
+  <p>Podemos atualizar esta política para refletir mudanças na app ou na legislação. Quando isso acontecer, alteramos a data de “última atualização” no topo. As mudanças relevantes poderão ser comunicadas dentro da app.</p>
+
+  <h2 id="contato">13. Contacto</h2>
+  <p>Dúvidas sobre privacidade? Escreva-nos para <a href="mailto:contact@samestoryapp.com">contact@samestoryapp.com</a>.</p>
+
+</main>
+
+<footer>
+  SameSTORY — Gustavo Silva<br>
+<div class="langbar">
+  <a href="/privacidade.html">Português (Brasil)</a> ·
+  <a href="/pt-pt/privacidade.html" class="atual">Português (Portugal)</a> ·
+  <a href="/privacy.html">English</a> ·
+  <a href="/privacidad.html">Español</a> ·
+  <a href="/informativa-privacy.html">Italiano</a> ·
+  <a href="/datenschutz.html">Deutsch</a> ·
+  <a href="/confidentialite.html">Français</a> ·
+  <a href="/privacybeleid.html">Nederlands</a>
+</div>
+</footer>
+
+</body>
+</html>

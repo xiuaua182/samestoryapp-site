@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # ============================================================================
-# gerar_sobre_nos.py — gera as 7 páginas "Sobre nós" do site
+# gerar_sobre_nos.py — gera as 8 páginas "Sobre nós" do site
 #
 # POR QUE UM GERADOR (e não 7 arquivos à mão):
 #   As 7 páginas são IDÊNTICAS na estrutura; só muda o texto traduzido e a
@@ -37,26 +37,28 @@ from pathlib import Path
 # (revisáveis por falante nativo/advogado na onda UE, como as políticas).
 #
 # Ordem dos idiomas na langbar (a MESMA das políticas do site):
-ORDEM = ["pt", "en", "es", "it", "de", "fr", "nl"]
+ORDEM = ["pt", "pt_PT", "en", "es", "it", "de", "fr", "nl"]
 
 # Nome do arquivo de política de cada idioma (para o link do rodapé),
 # batendo com o que já está publicado no site.
 POLITICA = {
+    "pt_PT": "pt-pt/privacidade.html",
     "pt": "privacidade.html", "en": "privacy.html", "es": "privacidad.html",
     "it": "informativa-privacy.html", "de": "datenschutz.html",
     "fr": "confidentialite.html", "nl": "privacybeleid.html",
 }
-# Termos: só PT/EN/ES têm página; os demais caem no de PT (as versões UE
-# de termos entram na onda 2/3, junto do resto).
+# Termos: cada idioma leva aos seus (D-SITE-15; antes, it/de/fr/nl caíam
+# nos termos em português).
 TERMOS = {
     "pt": "termos.html", "en": "terms.html", "es": "terminos.html",
-    "it": "termos.html", "de": "termos.html",
-    "fr": "termos.html", "nl": "termos.html",
+    "pt_PT": "pt-pt/termos.html",
+    "it": "termini.html", "de": "nutzungsbedingungen.html",
+    "fr": "conditions-utilisation.html", "nl": "gebruiksvoorwaarden.html",
 }
 
 TRADUCOES = {
     "pt": {
-        "arquivo": "sobre.html", "lang": "pt-BR", "rotulo": "Português",
+        "arquivo": "sobre.html", "lang": "pt-BR", "rotulo": "Português (Brasil)",
         "titulo": "Sobre nós",
         "meta": "A história por trás do SameSTORY: um pai, um filho e as "
                 "histórias que nasceram do dia a dia para manter a conexão "
@@ -87,6 +89,43 @@ TRADUCOES = {
         "rodape_termos": "Termos de uso",
         "logo_alt": "Logo do Na Mesma Estória: desenho de um pai e um filho "
                     "lendo juntos",
+        "ceu_aria": "Boa noite e boa leitura",
+    },
+    # Português de Portugal (D-SITE-15). O "inicio" é a página principal
+    # deste idioma; sem ele, vale a raiz do site.
+    "pt_PT": {
+        "arquivo": "pt-pt/sobre.html", "lang": "pt-PT",
+        "rotulo": "Português (Portugal)", "inicio": "/pt-pt/",
+        "titulo": "Sobre nós",
+        "meta": "A história por trás do SameSTORY: um pai, um filho e as "
+                "histórias que nasceram do dia a dia para manter a ligação "
+                "mesmo à distância.",
+        "p1": "Sou o Gustavo, o motor por trás da criação do SameSTORY e "
+              "ajudante do meu filho, Luca, que pediu a criação de várias das "
+              "personagens e que me ajuda com ideias para o enredo e até na "
+              "criação de algumas imagens.",
+        "p2": "Estas histórias nasceram de momentos quotidianos em que um "
+              "pai incondicionalmente apaixonado pelo filho tentava "
+              "convencê-lo a lavar os dentes, comer, tomar banho, entre outras "
+              "tarefas simples que têm sempre a capacidade de se tornarem "
+              "extremamente complexas com uma criança pequena.",
+        "p3": "Com a possibilidade iminente de voltar a viajar muito em "
+              "trabalho, decidi transformar as ideias e histórias que "
+              "partilhávamos em algo concreto, que me ajudasse a manter a "
+              "ligação com o meu filho num momento tão íntimo e especial como "
+              "o da leitura antes de dormir, mesmo à distância.",
+        "p4": "Espero que estas histórias tragam momentos especiais para si "
+              "e para o seu pequeno sonhador ou a sua pequena sonhadora. Foi "
+              "para isso que foram criadas: a partir do sonho de um pai que "
+              "queria fazer o máximo para estar sempre perto do seu filho.",
+        "ceu_titulo": "Boa noite… e boa leitura.",
+        "ceu_sub": "Ler em conjunto, mesmo longe: é isso que o Na Mesma "
+                   "Estória faz.",
+        "botao": "Conhecer a app",
+        "rodape_inicio": "Início", "rodape_politica": "Política de privacidade",
+        "rodape_termos": "Termos de utilização",
+        "logo_alt": "Logótipo do Na Mesma Estória: desenho de um pai e um "
+                    "filho a ler juntos",
         "ceu_aria": "Boa noite e boa leitura",
     },
     "en": {
@@ -308,7 +347,7 @@ def montar_langbar(idioma_atual):
     for cod in ORDEM:
         t = TRADUCOES[cod]
         classe = ' class="atual"' if cod == idioma_atual else ""
-        partes.append(f'    <a href="{t["arquivo"]}"{classe}>{t["rotulo"]}</a>')
+        partes.append(f'    <a href="/{t["arquivo"]}"{classe}>{t["rotulo"]}</a>')
     # separador " · " entre os links, igual às políticas
     return "\n    ·\n".join(partes)
 
@@ -319,7 +358,7 @@ MOLDE = """<!DOCTYPE html>
   <!-- ======================================================================
        {arquivo} — Página "Sobre nós" ({rotulo}) — samestoryapp.com
        Gerado por gerar_sobre_nos.py. NÃO edite à mão: edite o script e
-       rode de novo (senão os 7 idiomas saem do sincronismo).
+       rode de novo (senão os 8 idiomas saem do sincronismo).
        Mesma família visual das políticas: Bege, Verde Pai, Nunito.
        Assinatura: o "céu de boa noite" (eco da TelaBoaNoite do app).
        ====================================================================== -->
@@ -440,7 +479,7 @@ MOLDE = """<!DOCTYPE html>
   <main class="coluna">
     <!-- ⚠️ A logo precisa estar publicada como logo.png na raiz do site.
          Se estiver em outra pasta, ajuste o src aqui no script e regere. -->
-    <img class="logo" src="logo.png" alt="{logo_alt}">
+    <img class="logo" src="/logo.png" alt="{logo_alt}">
 
     <h1>{titulo}</h1>
 
@@ -460,15 +499,15 @@ MOLDE = """<!DOCTYPE html>
     <div class="lua" aria-hidden="true"></div>
     <h2>{ceu_titulo}</h2>
     <p>{ceu_sub}</p>
-    <a class="botao" href="/">{botao}</a>
+    <a class="botao" href="{inicio}">{botao}</a>
     <!-- 🔜 NO LANÇAMENTO: trocar/duplicar o botão pelo badge da Google Play:
          https://play.google.com/store/apps/details?id=com.samestoryapp.app -->
   </section>
 
   <footer>
-    <a href="/">{rodape_inicio}</a> ·
-    <a href="{politica}">{rodape_politica}</a> ·
-    <a href="{termos}">{rodape_termos}</a>
+    <a href="{inicio}">{rodape_inicio}</a> ·
+    <a href="/{politica}">{rodape_politica}</a> ·
+    <a href="/{termos}">{rodape_termos}</a>
     <br>© 2026 Na Mesma Estória (SameSTORY)
   </footer>
 
@@ -481,7 +520,7 @@ MOLDE = """<!DOCTYPE html>
 # 3) GERAÇÃO
 # ----------------------------------------------------------------------------
 def gerar():
-    print("── Gerando as 7 páginas 'Sobre nós' ────────────────────────────")
+    print("── Gerando as 8 páginas 'Sobre nós' ────────────────────────────")
     for cod in ORDEM:
         t = TRADUCOES[cod]
         html = MOLDE.format(
@@ -495,6 +534,7 @@ def gerar():
             rodape_termos=t["rodape_termos"],
             politica=POLITICA[cod], termos=TERMOS[cod],
             langbar=montar_langbar(cod),
+            inicio=t.get("inicio", "/"),
         )
         destino = Path(t["arquivo"])
         # Backup se já existir (regerar não perde a versão anterior)
@@ -503,7 +543,7 @@ def gerar():
         destino.write_text(html, encoding="utf-8")
         print(f"✅ {t['arquivo']:24s} ({t['rotulo']})")
     print("────────────────────────────────────────────────────────────────")
-    print("Pronto. Suba os 7 arquivos no repositório do site (GitHub Pages),")
+    print("Pronto. Suba os 8 arquivos no repositório do site (GitHub Pages),")
     print("no mesmo lugar das políticas. Depois, adicione o link 'Sobre nós'")
     print("no rodapé/menu das outras páginas quando quiser.")
 

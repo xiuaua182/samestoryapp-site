@@ -17,8 +17,9 @@ Os 8 idiomas: português do Brasil (na raiz, `/`), português de Portugal
 (`/pt-pt/`), inglês, espanhol, italiano, alemão, francês e holandês. Quem
 chega de fora em `samestoryapp.com/` ou `/e/<id>/` vai para o idioma do
 navegador; fora dos 8, para o inglês. A escolha feita na faixa de idiomas
-fica lembrada no navegador (D-SITE-9). As políticas, termos e "Sobre nós"
-continuam em 7 idiomas (Portugal usa as do Brasil).
+fica lembrada no navegador (D-SITE-9). As políticas, os termos, a exclusão de
+conta, a página das crianças e o "Sobre nós" também existem nos 8 idiomas; as de
+Portugal ficam em `/pt-pt/`, com os mesmos nomes das do Brasil (D-SITE-15).
 
 ## Para imprimir e YouTube (D-SITE-11 e D-SITE-12)
 
