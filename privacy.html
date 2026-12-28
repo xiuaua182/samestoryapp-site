@@ -75,7 +75,7 @@
 <header class="topo">
   <div class="marca">SameSTORY</div>
   <h1>Privacy Policy</h1>
-  <div class="data">Last updated: 12/26/2026</div>
+  <div class="data">Last updated: 12/28/2026</div>
 </header>
 
 <main>
@@ -120,9 +120,11 @@
     <tr><td><strong>Voice and video call</strong></td><td>So that the two devices can find each other, they exchange network addresses (IP) through a temporary record, deleted when the call ends. Voice and images do not go through that record and are not stored (see section 3).</td></tr>
     <tr><td><strong>Notifications</strong></td><td>A device notification identifier (token) and the time window you set for receiving alerts. We also store the technical information of whether notifications are allowed on that device, so we can warn the adult when an alert will not arrive.</td></tr>
     <tr><td><strong>Subscription &amp; purchases</strong></td><td>If you subscribe to a plan, we receive the purchase confirmation from Google Play and RevenueCat: which plan, and the start and expiry dates. We do not receive or store your card details.</td></tr>
+    <tr><td><strong>7 free days</strong></td><td>When your account starts its 7 free days of the Shooting Star plan, we keep the start and end dates, the status (whether they have been unlocked), and the app language. Only our server reads and writes this record. We do not ask for a card.</td></tr>
+    <tr><td><strong>New-story emails</strong></td><td>We keep your answer to the “Email me when there’s a new story” box (yes or no), the date, and the app language. The box starts unticked, and ticking it is never a condition for getting the 7 days. If the box is ticked, we may also email you after the 7 days are over.</td></tr>
     <tr><td><strong>Approximate location</strong></td><td>The app does not ask for access to the device’s location. The analytics service estimates the region (country and approximate city) from the internet address, which is not stored. We do not collect precise location.</td></tr>
     <tr><td><strong>Stories stored on the device</strong></td><td>Stories from the paid plans are downloaded from the internet when you open them and stay stored on the device, so they open faster and work on a weak connection. You can delete them in Settings → “Stories on this device”.</td></tr>
-    <tr><td><strong>Usage &amp; diagnostics (analytics)</strong></td><td>Anonymous usage events (for example: a story was opened or finished, a voice call started) and crash reports, to understand what works and improve the app. <strong>We do not collect an advertising identifier</strong> and we do not use this data for ads.</td></tr>
+    <tr><td><strong>Usage &amp; diagnostics (analytics)</strong></td><td>Anonymous usage events (for example: a story was opened or finished, how long the reading took, which text length was read, a voice call started, the 7-free-days offer was seen, accepted, or started) and crash reports, to understand what works and improve the app. <strong>We do not collect an advertising identifier</strong> and we do not use this data for ads. The adult’s device keeps count of how many times the 7 days have started on it; the event only says whether it was the first, the second, or a later time, without saying whose account it is.</td></tr>
     <tr><td><strong>Technical data</strong></td><td>Basic information generated automatically by the underlying services, such as an app installation identifier, device type, and language.</td></tr>
   </table>
 
@@ -144,20 +146,23 @@
     <li>Enable shared, synchronized reading between devices;</li>
     <li>Keep your account, history, and favorite stories;</li>
     <li>Confirm that the person creating the account is 18 or older;</li>
-    <li>Unlock the plan you subscribed to;</li>
+    <li>Unlock the plan you subscribed to or your 7 free days;</li>
+    <li>Email you about your 7 free days: before they end and, once they are over, only if you ticked the new-story emails box;</li>
+    <li>Email you when there is a new story, only if you ticked that box;</li>
     <li>Compute and show the community average rating per story, from registered users&rsquo; ratings;</li>
     <li>Send the “your Dreamer wants to read with you” notification within the time window you choose;</li>
     <li>Enable the live voice and video call during reading;</li>
     <li>Understand usage in an aggregated, anonymous way to fix issues and improve the app;</li>
     <li>Comply with legal obligations where applicable.</li>
   </ul>
+  <p>These emails go only to the adult who has an account. To stop receiving them, just reply to any of them, whenever you like.</p>
 
   <h2 id="compartilhamento">5. Who we share with</h2>
   <p>We do not sell your data. We share the minimum necessary with technology providers that run the app’s infrastructure, under their privacy terms:</p>
   <ul>
     <li><strong>Google (Firebase)</strong> — account authentication, database, real-time sync, notifications, and analytics. See Google’s privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
     <li><strong>Cloudflare</strong> — relay for the voice and video call when the two devices cannot connect directly. It forwards the already-encrypted data (with no access to the content) and, to do so, sees the network address (IP) of the devices. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
-    <li><strong>RevenueCat</strong> — management of subscriptions (Shooting Star plan). It only processes data from registered adults who subscribe; the child’s device is never sent to RevenueCat. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
+    <li><strong>RevenueCat</strong> — controls access to the Shooting Star plan, both for subscriptions and for the 7 free days. It receives the account identifier (a code) of every registered adult, even those who do not subscribe, and the dates of the plan or of the 7 days. The child’s device, which is anonymous, is never sent to RevenueCat. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</li>
     <li><strong>Google Play</strong> — app distribution and related services.</li>
   </ul>
   <p>The <strong>community average rating</strong> per story is shown to other users within the app, always in aggregate form (a number and the count of ratings) — we never identify who rated. It only appears once a story reaches a minimum number of ratings, so that no one is exposed.</p>
@@ -166,7 +171,7 @@
   <h2 id="criancas">6. Children</h2>
   <p>The app is designed to be <strong>set up and managed by a responsible adult</strong>, who creates the account and pairs the child’s device. We do not knowingly collect personal data directly from children beyond what is needed for shared reading (such as session state and device pairing).</p>
   <p>The child’s device uses an anonymous identity: the child does not sign in and does not provide a name, email, photo, or age. That device holds only technical identifiers (the notification identifier and an anonymous installation identifier) and anonymous usage events. The voice and video call only connects devices paired by the same adult; there is no contact with strangers. Video is turned on only by the adult, and the child’s image exists only live, between the family’s two devices: it is not recorded or stored.</p>
-  <p>We display no advertising, run no personalized ads, and keep analytics in anonymous mode with the advertising identifier disabled. If you are a parent or guardian and believe we have collected a child’s data without proper authorization, contact us so we can remove it.</p>
+  <p>We display no advertising, run no personalized ads, and keep analytics in anonymous mode with the advertising identifier disabled. If you are a parent or guardian and believe we have collected a child’s data without proper authorization, contact us so we can remove it. The 7 free days and the emails concern only the adult: no offer appears on the child’s device.</p>
   <p>We have carried out a <strong>data protection impact assessment (DPIA)</strong> focused on protecting minors. If you are a parent or guardian and would like more details about it, please contact us.</p>
 
   <!-- KID04 · link para a versao infantil -->
@@ -180,7 +185,7 @@
   </ul>
 
   <h2 id="retencao">8. How long we keep it</h2>
-  <p>We keep your account data while the account exists. Pairing codes are temporary (they expire within minutes). Real-time session data is ephemeral. When you delete your account (see section 11), we remove the associated data, except what we must keep due to legal obligations. Data on the child’s device is deleted immediately when the adult uses “Unlink and erase data”. Devices that are only unlinked have their data deleted automatically within 30 days.</p>
+  <p>We keep your account data while the account exists. Pairing codes are temporary (they expire within minutes). Real-time session data is ephemeral. When you delete your account (see section 11), we remove the associated data, except what we must keep due to legal obligations. The record of the 7 free days and your answer about emails follow the same rule. Data on the child’s device is deleted immediately when the adult uses “Unlink and erase data”. Devices that are only unlinked have their data deleted automatically within 30 days.</p>
 
   <h2 id="seguranca">9. Security</h2>
   <p>We use recognized providers with encrypted transmission and access rules that restrict each account to its own data. No system is 100% immune, but we work to protect your information.</p>
@@ -194,9 +199,9 @@
     <li><strong>In the app:</strong> My profile → “Delete my account” → confirm. Deletion is immediate.</li>
     <li><strong>On the web:</strong> follow the instructions at <a href="/delete-account.html">samestoryapp.com/delete-account</a>.</li>
   </ul>
-  <p>Deletion erases the account (name, email, date of birth), the library, the history, story ratings, and the data of all paired devices. Ratings from the deleted account stop counting toward the community average per story.</p>
+  <p>Deletion erases the account (name, email, date of birth), the library, the history, story ratings, the record of the 7 free days, your answer about emails, and the data of all paired devices. Ratings from the deleted account stop counting toward the community average per story.</p>
   <p>To erase only the data on the child’s device, without deleting your account: on the adult’s device, open “Your devices” → “Manage devices” → choose the device → “Unlink and erase data”.</p>
-  <p>Deleting the account <strong>does not cancel your Google Play subscription</strong>: cancel it in Google Play → Payments &amp; subscriptions, or in “Manage subscription” in the app, before deleting. Purchase records required by Google Play and by tax law may continue to be kept by Google Play and by our subscription provider. Memories saved locally on the device are erased when the app is uninstalled.</p>
+  <p>Deleting the account <strong>does not cancel your Google Play subscription</strong>: cancel it in Google Play → Payments &amp; subscriptions, or in “Manage subscription” in the app, before deleting. Purchase records required by Google Play and by tax law may continue to be kept by Google Play. When you delete the account, we also ask RevenueCat to delete its record of it, with the account identifier and the dates of the plan or of the 7 days. Memories saved locally on the device are erased when the app is uninstalled.</p>
 
   <h2 id="alteracoes">12. Changes to this policy</h2>
   <p>We may update this policy to reflect changes in the app or in the law. When that happens, we update the “last updated” date at the top. Material changes may be communicated within the app.</p>
