@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["UH8NTXUUKS.com.samestoryapp.ios"],
+        "components": [
+          { "/": "/j/*", "comment": "convite de pareamento" },
+          { "/": "/e/*", "comment": "pagina de uma historia" }
+        ]
+      }
+    ]
+  }
+}
